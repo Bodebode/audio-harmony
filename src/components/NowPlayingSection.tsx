@@ -2,6 +2,7 @@ import {
   Play, Pause, SkipBack, SkipForward, Volume2, Volume1, VolumeX, 
   Repeat, Repeat1, Heart, ChevronDown, ChevronUp
 } from "lucide-react";
+import { canControlVolume } from "@/lib/platform";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
@@ -207,7 +208,8 @@ export const NowPlayingSection = () => {
               </div>
 
               {/* Volume Control */}
-              <div className="flex items-center gap-4 justify-center">
+              {canControlVolume() && (
+<div className="flex items-center gap-4 justify-center">
                 <Button
                   variant="ghost"
                   size="sm"
@@ -231,6 +233,7 @@ export const NowPlayingSection = () => {
                 </span>
               </div>
 
+)}
               {/* Lyrics Toggle - Smaller and positioned in corner */}
               <div className="flex justify-end">
                 <Button

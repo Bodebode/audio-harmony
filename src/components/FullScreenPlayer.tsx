@@ -1,4 +1,5 @@
 import { X, Play, Pause, SkipBack, SkipForward, Volume2, Volume1, VolumeX, Heart, MoreHorizontal } from "lucide-react";
+import { canControlVolume } from "@/lib/platform";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { useState, useEffect } from "react";
@@ -285,7 +286,8 @@ export const FullScreenPlayer = ({
             </div>
 
             {/* Volume control */}
-            <div 
+            {canControlVolume() && (
+<div 
               className="flex items-center gap-4 mb-8"
               ref={volumeGestureRef as React.RefObject<HTMLDivElement>}
             >
@@ -311,6 +313,7 @@ export const FullScreenPlayer = ({
               />
             </div>
 
+)}
             {/* Lyrics toggle */}
             <Button
               variant="ghost"

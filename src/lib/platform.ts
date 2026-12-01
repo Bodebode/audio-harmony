@@ -8,3 +8,5 @@ export const canAccessPremiumFeature = (isPremiumActive: boolean, native = Capac
 
 export const canOpenPaymentRoute = (path: string, native = Capacitor.isNativePlatform()): boolean =>
   canUseWebPayments(native) || !['/premium', '/support'].includes(path.replace(/\/$/, ''));
+// iOS ignores in-app audio volume changes; listeners use the phone's volume buttons instead.
+export const canControlVolume = (platform = Capacitor.getPlatform()): boolean => platform !== 'ios';

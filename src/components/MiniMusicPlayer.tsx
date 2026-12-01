@@ -11,6 +11,7 @@ import { useGestures } from "@/hooks/useGestures";
 import { useAudio } from "@/contexts/AudioContext";
 import { formatDuration } from "@/utils/formatDuration";
 import { canUseWebPayments } from "@/lib/platform";
+import { canControlVolume } from "@/lib/platform";
 
 export const MiniMusicPlayer = () => {
   const [isFullScreen, setIsFullScreen] = useState(false);
@@ -202,7 +203,8 @@ export const MiniMusicPlayer = () => {
               </div>
 
               {/* Center - Volume Controls */}
-              <div className="flex items-center gap-2">
+              {canControlVolume() && (
+<div className="flex items-center gap-2">
                 <Button
                   variant="ghost"
                   size="sm"
@@ -223,6 +225,7 @@ export const MiniMusicPlayer = () => {
                 />
               </div>
 
+)}
               {/* Right side controls - now empty for balance */}
               <div className="flex items-center gap-2 w-7">
               </div>
