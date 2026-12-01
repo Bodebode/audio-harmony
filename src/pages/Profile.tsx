@@ -81,9 +81,9 @@ const Profile = () => {
                       </div>
                       <div className="flex items-center gap-2">
                         <Badge variant={isPremiumActive ? "default" : "secondary"} className="bg-gradient-to-r from-[#1EAEDB] to-[#0FA0CE]">
-                          {isPremiumActive ? 'Premium Member' : 'Free User'}
+                          {canUseWebPayments() && isPremiumActive ? 'Premium Member' : 'Free User'}
                         </Badge>
-                        {isPremiumActive && profile?.premium_expires_at && (
+                        {canUseWebPayments() && isPremiumActive && profile?.premium_expires_at && (
                           <p className="text-white/70 text-sm">
                             Premium until {new Date(profile.premium_expires_at).toLocaleDateString()}
                           </p>

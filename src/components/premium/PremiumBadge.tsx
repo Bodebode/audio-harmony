@@ -1,6 +1,7 @@
 import { Crown, Sparkles } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { usePremium } from "@/hooks/usePremium";
+import { canUseWebPayments } from "@/lib/platform";
 
 interface PremiumBadgeProps {
   size?: "sm" | "md" | "lg";
@@ -15,7 +16,7 @@ export const PremiumBadge = ({
 }: PremiumBadgeProps) => {
   const { isPremiumActive } = usePremium();
 
-  if (!isPremiumActive) return null;
+  if (!canUseWebPayments() || !isPremiumActive) return null;
 
   const sizeClasses = {
     sm: "px-2 py-1 text-xs",

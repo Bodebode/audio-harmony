@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel } from '@/components/ui/alert-dialog';
+import { canUseWebPayments } from '@/lib/platform';
 
 export const DeleteAccount = () => {
   const { user } = useAuth();
@@ -50,9 +51,10 @@ export const DeleteAccount = () => {
         <AlertDialogHeader>
           <AlertDialogTitle>Delete your AlkePlay account?</AlertDialogTitle>
           <AlertDialogDescription>
-            This permanently deletes your login, profile, uploaded avatar, and payment/support records held by AlkePlay.
+            {canUseWebPayments()
+              ? 'This permanently deletes your login, profile, uploaded avatar, and payment/support records held by AlkePlay. Any existing website subscription must be cancelled separately with its payment provider; deleting your account does not cancel billing.'
+              : 'This permanently deletes your login, profile, and uploaded avatar held by AlkePlay.'}{' '}
             Saved likes on this device will be removed. This cannot be undone.
-            Any existing website subscription must be cancelled separately with its payment provider; deleting your account does not cancel billing.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <div className="space-y-2">

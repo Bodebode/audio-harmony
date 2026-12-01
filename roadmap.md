@@ -14,4 +14,8 @@
 
 # iPhone icon replacement
 - [x] Replace the iOS asset catalog icon with the supplied gold AlkePlay logo and match the favicon.
-- [ ] Upload and select a new iOS build with the replacement icon — requires the user's Mac, Xcode signing and App Store Connect.
+- [x] Upload and select iOS build 3 with the replacement icon.
+
+# Apple Guideline 2.1(b) business-model response
+- [x] Make all native songs and features free, hide remaining native Premium indicators, and prepare iOS build 4.
+- [ ] Upload build 4, replace the review build, and send the six-answer business-model response — requires the user's Mac, Xcode signing and App Store Connect.

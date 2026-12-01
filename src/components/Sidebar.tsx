@@ -82,7 +82,7 @@ export const AppSidebar = () => {
               </h1>
               <PremiumBadge size="sm" variant="glow" showText={false} />
             </div>
-            {isPremiumActive && (
+            {canUseWebPayments() && isPremiumActive && (
               <p className="text-xs text-yellow-500 font-medium">Premium Member</p>
             )}
           </div>

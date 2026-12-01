@@ -1,4 +1,5 @@
 import { useAuth } from './useAuth';
+import { canAccessPremiumFeature } from '@/lib/platform';
 
 export interface PremiumFeatures {
   unlimitedPlaylists: boolean;
@@ -20,23 +21,26 @@ export const usePremium = () => {
     new Date(profile.premium_expires_at) > new Date()
   );
 
-  // Define what features premium users get
+  // Native releases provide the full catalogue and all features for free.
+  const hasFeatureAccess = canAccessPremiumFeature(isPremiumActive);
+
+  // Define what features premium users get on the website.
   const premiumFeatures: PremiumFeatures = {
-    unlimitedPlaylists: isPremiumActive,
-    noAds: isPremiumActive,
-    offlineDownloads: isPremiumActive,
-    unlimitedSkips: isPremiumActive,
-    premiumContent: isPremiumActive,
-    earlyAccess: isPremiumActive,
-    exclusiveSongs: isPremiumActive,
-    vipMerchAccess: isPremiumActive
+    unlimitedPlaylists: hasFeatureAccess,
+    noAds: hasFeatureAccess,
+    offlineDownloads: hasFeatureAccess,
+    unlimitedSkips: hasFeatureAccess,
+    premiumContent: hasFeatureAccess,
+    earlyAccess: hasFeatureAccess,
+    exclusiveSongs: hasFeatureAccess,
+    vipMerchAccess: hasFeatureAccess
   };
 
-  // Free user limits
+  // Website free-user limits do not apply to the free native release.
   const limits = {
-    maxPlaylists: isPremiumActive ? Infinity : 2,
-    skipsPerHour: isPremiumActive ? Infinity : 6,
-    maxOfflineDownloads: isPremiumActive ? Infinity : 0
+    maxPlaylists: hasFeatureAccess ? Infinity : 2,
+    skipsPerHour: hasFeatureAccess ? Infinity : 6,
+    maxOfflineDownloads: hasFeatureAccess ? Infinity : 0
   };
 
   const checkFeatureAccess = (feature: keyof PremiumFeatures): boolean => {

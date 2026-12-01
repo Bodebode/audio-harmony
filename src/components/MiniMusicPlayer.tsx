@@ -10,6 +10,7 @@ import { FullScreenPlayer } from "./FullScreenPlayer";
 import { useGestures } from "@/hooks/useGestures";
 import { useAudio } from "@/contexts/AudioContext";
 import { formatDuration } from "@/utils/formatDuration";
+import { canUseWebPayments } from "@/lib/platform";
 
 export const MiniMusicPlayer = () => {
   const [isFullScreen, setIsFullScreen] = useState(false);
@@ -124,7 +125,7 @@ export const MiniMusicPlayer = () => {
                     <h3 className="font-semibold text-[#FEF7CD] truncate text-sm">
                       {currentSong.title}
                     </h3>
-                    {currentSong.isPremium && <Crown className="h-3 w-3 text-[#1EAEDB] flex-shrink-0" />}
+                    {canUseWebPayments() && currentSong.isPremium && <Crown className="h-3 w-3 text-[#1EAEDB] flex-shrink-0" />}
                   </div>
                   <p className="text-xs text-[#F2FCE2]/70 truncate">{currentSong.artist}</p>
                 </div>

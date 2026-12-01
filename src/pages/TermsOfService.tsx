@@ -1,6 +1,7 @@
 import { AppSidebar } from "@/components/Sidebar";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { canUseWebPayments } from "@/lib/platform";
 
 const TermsOfService = () => {
   return (
@@ -27,8 +28,10 @@ const TermsOfService = () => {
               <section>
                 <h2 className="text-2xl font-semibold mb-4 text-primary">Service Description</h2>
                 <p className="text-muted-foreground leading-relaxed">
-                  Audio Harmony is a music streaming platform that provides access to curated music content. 
-                  We offer both free and premium subscription tiers with different features and capabilities.
+                  Audio Harmony is a music streaming platform that provides access to curated music content.{' '}
+                  {canUseWebPayments()
+                    ? 'We offer both free and premium subscription tiers with different features and capabilities.'
+                    : 'The native app is free and provides its full music catalogue without purchases or subscriptions.'}
                 </p>
               </section>
 
@@ -42,15 +45,24 @@ const TermsOfService = () => {
                 </ul>
               </section>
 
-              <section>
-                <h2 className="text-2xl font-semibold mb-4 text-primary">Subscription and Payments</h2>
-                <ul className="list-disc list-inside text-muted-foreground space-y-2">
-                  <li>Premium subscriptions are billed monthly or annually as selected</li>
-                  <li>Payments are processed securely through Stripe or PayPal</li>
-                  <li>Subscription fees are non-refundable except as required by law</li>
-                  <li>You may cancel your subscription at any time through your account settings</li>
-                </ul>
-              </section>
+              {canUseWebPayments() ? (
+                <section>
+                  <h2 className="text-2xl font-semibold mb-4 text-primary">Subscription and Payments</h2>
+                  <ul className="list-disc list-inside text-muted-foreground space-y-2">
+                    <li>Premium subscriptions are billed monthly or annually as selected</li>
+                    <li>Payments are processed securely through Stripe or PayPal</li>
+                    <li>Subscription fees are non-refundable except as required by law</li>
+                    <li>You may cancel your subscription at any time through your account settings</li>
+                  </ul>
+                </section>
+              ) : (
+                <section>
+                  <h2 className="text-2xl font-semibold mb-4 text-primary">Free Native App</h2>
+                  <p className="text-muted-foreground leading-relaxed">
+                    The native app contains no purchases, subscriptions, paid features, or external payment links.
+                  </p>
+                </section>
+              )}
 
               <section>
                 <h2 className="text-2xl font-semibold mb-4 text-primary">Acceptable Use</h2>

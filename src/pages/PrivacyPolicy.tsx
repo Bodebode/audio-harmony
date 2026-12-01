@@ -13,7 +13,7 @@ export default function PrivacyPolicy() {
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">Purposes and service providers</h2>
         <p>Account information is used to authenticate you, display your profile, and provide the music service. Request logs support service delivery, security, and troubleshooting. Supabase and our hosting providers process information to provide these services.</p>
-        <p>The Android app has no Premium checkout or Stripe/PayPal purchase links. On the website only, Stripe and PayPal process payments; AlkePlay may store subscription identifiers and statuses and supporter names, emails, messages, and transaction references. AlkePlay does not store payment card numbers.</p>
+        <p>The iOS and Android apps are free, with no Premium checkout or Stripe/PayPal purchase links. On the website only, Stripe and PayPal process payments; AlkePlay may store subscription identifiers and statuses and supporter names, emails, messages, and transaction references. AlkePlay does not store payment card numbers.</p>
         <p>Uploaded avatars are publicly accessible to anyone with their link. Payment providers handle their own records under their privacy policies.</p>
       </section>
       <section className="space-y-3">
