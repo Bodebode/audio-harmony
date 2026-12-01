@@ -16,6 +16,7 @@ import { User, Crown, Settings, LogOut, ArrowLeft, MessageCircle, Activity, Menu
 import { PremiumBadge } from "@/components/premium/PremiumBadge";
 import { canUseWebPayments } from '@/lib/platform';
 import { DeleteAccount } from '@/components/DeleteAccount';
+import { AppVersion } from '@/components/AppVersion';
 
 const Profile = () => {
   const { user, profile, isGuest, signOut, loading } = useAuth();
@@ -244,6 +245,7 @@ const Profile = () => {
                       Sign Out
                     </Button>
                     <div className="mt-4"><DeleteAccount /></div>
+                    <AppVersion />
                   </CardContent>
                 </Card>
               </div>
