@@ -82,7 +82,7 @@ const Profile = () => {
                       </div>
                       <div className="flex items-center gap-2">
                         <Badge variant={isPremiumActive ? "default" : "secondary"} className="bg-gradient-to-r from-[#1EAEDB] to-[#0FA0CE]">
-                          {canUseWebPayments() && isPremiumActive ? 'Premium Member' : 'Free User'}
+                          {canUseWebPayments() ? (isPremiumActive ? 'Premium Member' : 'Free User') : 'Listener'}
                         </Badge>
                         {canUseWebPayments() && isPremiumActive && profile?.premium_expires_at && (
                           <p className="text-white/70 text-sm">

@@ -123,7 +123,7 @@ export const Header = () => {
                         <PremiumBadge size="sm" variant="solid" showText={false} />
                       </div>
                       <p className="w-[200px] truncate text-sm text-white/70">
-                        {canUseWebPayments() && profile?.is_premium ? 'Premium Member' : 'Free User'}
+                        {canUseWebPayments() ? (profile?.is_premium ? 'Premium Member' : 'Free User') : 'Listener'}
                       </p>
                     </>
                   )}
