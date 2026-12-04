@@ -18,7 +18,7 @@ export const SignUpBanner = () => {
                 Join Bode Nathaniel's Music
               </h3>
               <p className="text-white/80 text-sm">
-                Create your free account to access all features
+                Create an account to save your favourite songs
               </p>
             </div>
           </div>
@@ -27,7 +27,7 @@ export const SignUpBanner = () => {
             onClick={() => navigate('/auth')}
             className="bg-white text-[#1EAEDB] font-semibold px-6 py-2 hover:bg-white/90 transition-all duration-300 hover:scale-105"
           >
-            Sign Up for Free
+            Create Account
             <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
         </div>

@@ -26,7 +26,7 @@ export const Footer = () => {
               Ready to join the fan-mily?
             </h3>
             <p className="text-white/80 text-lg max-w-2xl mx-auto">
-              Join thousands of music lovers and create your free account today
+              Join other music lovers and create your account today
             </p>
           </div>
           
@@ -36,12 +36,12 @@ export const Footer = () => {
              className="bg-gradient-to-r from-[#1EAEDB] to-[#0FA0CE] text-white font-semibold text-lg px-8 py-3 hover:from-[#1EAEDB]/90 hover:to-[#0FA0CE]/90 transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl"
            >
             <User className="mr-2 h-5 w-5" />
-            Sign Up for Free
+            Create Account
             <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
           
           <p className="text-white/60 text-sm">
-            No credit card required • Free forever
+            Save your favourite songs and manage your profile
           </p>
         </div>
       </div>

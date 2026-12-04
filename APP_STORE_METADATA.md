@@ -17,10 +17,10 @@
 ## App Description
 
 ### Promotional Text (170 characters max)
-Bode Nathaniel's catalogue, lyrics and favourites — free, in one place.
+Bode Nathaniel's catalogue, lyrics and favourites — together in one place.
 
 ### Description (4000 characters max)
-AlkePlay is a free music app for listening to Bode Nathaniel's catalogue.
+AlkePlay brings Bode Nathaniel's catalogue, lyrics and favourites together in one place.
 
 What you can do:
 - Stream the full library with play, pause, skip and seek
@@ -32,8 +32,7 @@ What you can do:
 - Upload a profile photo and manage your profile
 - Delete your account and its data from inside the app
 
-AlkePlay is free to use. There are no subscriptions, no in-app purchases and no
-ads in the iOS app.
+Listen at home or on the move, with the same music library on iPhone and iPad.
 
 ### Keywords (100 characters max, comma separated)
 Bode Nathaniel,music,streaming,lyrics,player,library,favourites,guest,nigerian
@@ -45,16 +44,16 @@ Bode Nathaniel,music,streaming,lyrics,player,library,favourites,guest,nigerian
 - No high-quality/320kbps toggle
 - No ads
 
-Stripe and PayPal checkout exist on the **website only**. `src/lib/platform.ts`
-hides them on every native build (Android **and** iOS), and the `/premium` and
-`/support` routes are blocked before those pages mount.
+New purchases and donations are temporarily disabled on the website and in every
+native build. The `/premium` and `/support` routes redirect to the home page before
+those screens mount, and the complete catalogue is available to every listener.
 
 ## URLs
 - **Privacy Policy**: https://alkeplay.com/privacy-policy
 - **Terms of Service**: https://alkeplay.com/terms-of-service
 - **Account Deletion**: https://alkeplay.com/delete-account
-- **Support URL**: https://alkeplay.com/support (website page — supply a support
-  email in App Store Connect as well)
+- **Support URL**: https://alkeplay.com/#contact (artist contact section — supply
+  a support email in App Store Connect as well)
 
 ## App Store Review notes (paste into "Notes for Reviewer")
 Guest mode is fully functional: browsing, search, playback and lyrics all work

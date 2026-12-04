@@ -13,8 +13,8 @@ export default function DeleteAccountPage() {
       <div className="mx-auto max-w-xl space-y-6">
         <h1 className="text-3xl font-semibold">AlkePlay account deletion</h1>
         <p className="text-muted-foreground">You can permanently delete your AlkePlay account here or in Profile Settings → Delete Account.</p>
-        <p className="text-muted-foreground">Deletion removes your login, profile, uploaded avatar, and AlkePlay payment/support records immediately after a successful request. Likes saved on this device are removed. Copies saved on other devices remain there until you clear their browser or app data.</p>
-        <p className="text-muted-foreground">Stripe or PayPal may retain their own transaction records under their policies and legal obligations. Cancel any existing website subscription with the payment provider before deleting your account; deletion does not cancel that subscription.</p>
+        <p className="text-muted-foreground">Deletion removes your login, profile, uploaded avatar, and AlkePlay support or transaction records immediately after a successful request. Likes saved on this device are removed. Copies saved on other devices remain there until you clear their browser or app data.</p>
+        <p className="text-muted-foreground">Third-party providers may retain their own historical records under their policies and legal obligations.</p>
         {loading ? <p>Loading account…</p> : user ? <DeleteAccount /> : <SignInForDeletion />}
         <Link to="/privacy-policy" className="block text-primary underline">Privacy Policy</Link>
         <Link to="/" className="block text-primary underline">Back to AlkePlay</Link>

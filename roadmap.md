@@ -1,3 +1,9 @@
+# Apple build 8 catalogue and wording audit
+- [x] Disable web purchases and subscription screens temporarily; make the full web catalogue available without a paid tier.
+- [x] Remove visible Premium, upgrade, subscription, and price-related account wording from shared iPhone/iPad and web screens.
+- [x] Run 13 platform tests and browser checks; confirm iOS targets iPhone/iPad and no tvOS target exists.
+- [ ] Verify the signed-in profile and playback on physical iPhone/iPad — requires the user's TestFlight installation.
+
 # Android release preparation
 - [x] Hide native digital checkout and upgrade entry points; preserve browser payments (unit tests and simulated native browser checks).
 - [x] Add authenticated account deletion and public deletion page; run handler tests and verify live unauthorized rejection.

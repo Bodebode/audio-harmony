@@ -18,7 +18,7 @@ const Merch = () => {
       name: "Bode Nathaniel Signature T-Shirt",
       price: "£25.00",
       image: "/lovable-uploads/74cb0a2d-58c7-4be3-a188-27a043b76a3d.png",
-      description: "Premium cotton t-shirt with exclusive Bode Nathaniel artwork",
+      description: "Soft cotton t-shirt with exclusive Bode Nathaniel artwork",
       badge: "Popular",
       sizes: ["S", "M", "L", "XL", "XXL"]
     },
@@ -189,7 +189,7 @@ const Merch = () => {
                 <Card className="glass-card border-white/20 text-center">
                   <CardContent className="p-6">
                     <Star className="h-8 w-8 text-[#1EAEDB] mx-auto mb-3" />
-                    <h3 className="text-white font-semibold mb-2">Premium Quality</h3>
+                    <h3 className="text-white font-semibold mb-2">Quality Materials</h3>
                     <p className="text-white/70 text-sm">High-quality materials and prints</p>
                   </CardContent>
                 </Card>

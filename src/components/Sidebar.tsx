@@ -120,7 +120,7 @@ export const AppSidebar = () => {
                        className="flex items-center gap-2 text-[#1EAEDB] font-medium w-full"
                      >
                       <User className="h-5 w-5 group-hover:scale-110 transition-transform duration-200" />
-                      <span className="group-hover:translate-x-1 transition-transform duration-200">Sign Up for Free</span>
+                      <span className="group-hover:translate-x-1 transition-transform duration-200">Create Account</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
