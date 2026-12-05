@@ -67,9 +67,10 @@ export const Library = () => {
               <div className="flex items-center gap-1 text-xs">
                 {/* Audio quality indicator removed */}
               </div>
-              <Button
+                <Button
                 variant="ghost"
                 size="icon"
+                aria-label={isAlbumPlaying ? "Pause Alkebulan" : "Play Alkebulan"}
                 onClick={handleAlbumPlayPause}
                 disabled={isLoading}
                 className={`h-8 w-8 rounded-full transition-all duration-300 backdrop-blur-sm ${
@@ -88,6 +89,8 @@ export const Library = () => {
             <Button
               variant="ghost"
               size="icon"
+              aria-label={isExpanded ? "Collapse song library" : "Expand song library"}
+              aria-expanded={isExpanded}
               onClick={() => setIsExpanded(!isExpanded)}
               className="h-8 w-8 text-[#FEF7CD] hover:text-[#1EAEDB] hover:bg-[#1EAEDB]/20 transition-all duration-300 backdrop-blur-sm"
             >
@@ -111,6 +114,15 @@ export const Library = () => {
                     className="glass-item group flex items-center justify-between p-3 rounded-lg cursor-pointer transform animate-fade-in gradient-mesh-2"
                     style={{ animationDelay: `${index * 50}ms` }}
                     onClick={() => handleSongPlayPause(song.id)}
+                    onKeyDown={(event) => {
+                      if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        handleSongPlayPause(song.id);
+                      }
+                    }}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`${currentSong?.id === song.id && isPlaying ? 'Pause' : 'Play'} ${song.title}`}
                   >
                     <div className="absolute inset-0 gradient-shimmer opacity-0 group-hover:opacity-100 rounded-lg" />
                     
@@ -118,6 +130,7 @@ export const Library = () => {
                       <Button
                         variant="ghost"
                         size="icon"
+                        aria-label={`${currentSong?.id === song.id && isPlaying ? 'Pause' : 'Play'} ${song.title}`}
                         className={`h-8 w-8 rounded-full transition-all duration-300 backdrop-blur-sm ${
                           currentSong?.id === song.id 
                             ? 'text-[#1EAEDB] bg-[#1EAEDB]/30 shadow-[0_0_15px_rgba(30,174,219,0.4)]' 
@@ -153,6 +166,7 @@ export const Library = () => {
                       <Button
                         variant="ghost"
                         size="icon"
+                        aria-label={isLiked(song.id) ? `Remove ${song.title} from liked songs` : `Like ${song.title}`}
                         className={`h-8 w-8 transition-all duration-300 opacity-30 group-hover:opacity-100 backdrop-blur-sm ${
                           isLiked(song.id) 
                             ? 'text-red-500 hover:text-red-600 !opacity-100' 

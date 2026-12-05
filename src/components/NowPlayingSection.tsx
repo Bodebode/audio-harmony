@@ -140,6 +140,7 @@ export const NowPlayingSection = () => {
               {/* Progress Bar */}
               <div className="space-y-2">
                 <Slider
+                  aria-label="Song progress"
                   value={[songProgress]}
                   onValueChange={handleProgressChange}
                   max={100}
@@ -157,6 +158,7 @@ export const NowPlayingSection = () => {
                 <Button
                   variant="ghost"
                   size="lg"
+                  aria-label={isLiked(currentSong.id) ? `Remove ${currentSong.title} from liked songs` : `Like ${currentSong.title}`}
                   onClick={handleLike}
                   className={`h-12 w-12 p-0 hover:bg-[#1EAEDB]/20 hover:text-[#1EAEDB] ${
                     isLiked(currentSong.id) ? 'text-red-500' : 'text-[#F2FCE2]/70'
@@ -168,6 +170,7 @@ export const NowPlayingSection = () => {
                 <Button
                   variant="ghost"
                   size="lg"
+                  aria-label="Previous song"
                   onClick={previousSong}
                   className="h-12 w-12 p-0 text-[#F2FCE2]/70 hover:bg-[#1EAEDB]/20 hover:text-[#1EAEDB]"
                 >
@@ -177,6 +180,7 @@ export const NowPlayingSection = () => {
                 <Button
                   variant="ghost"
                   size="lg"
+                  aria-label={isPlaying ? `Pause ${currentSong.title}` : `Play ${currentSong.title}`}
                   onClick={togglePlay}
                   className="h-16 w-16 p-0 bg-[#1EAEDB]/20 hover:bg-[#1EAEDB]/30 text-[#1EAEDB] rounded-full transition-all duration-300"
                 >
@@ -186,6 +190,7 @@ export const NowPlayingSection = () => {
                 <Button
                   variant="ghost"
                   size="lg"
+                  aria-label="Next song"
                   onClick={nextSong}
                   className="h-12 w-12 p-0 text-[#F2FCE2]/70 hover:bg-[#1EAEDB]/20 hover:text-[#1EAEDB]"
                 >
@@ -195,6 +200,7 @@ export const NowPlayingSection = () => {
                 <Button
                   variant="ghost"
                   size="lg"
+                  aria-label={`Repeat mode: ${repeatMode}. Activate to change.`}
                   onClick={cycleRepeatMode}
                   className={`h-12 w-12 p-0 hover:bg-[#1EAEDB]/20 hover:text-[#1EAEDB] ${
                     repeatMode !== "none" ? 'text-[#1EAEDB]' : 'text-[#F2FCE2]/70'
@@ -213,6 +219,7 @@ export const NowPlayingSection = () => {
                 <Button
                   variant="ghost"
                   size="sm"
+                  aria-label={volume[0] === 0 ? "Unmute" : "Mute"}
                   onClick={() => setVolume(volume[0] === 0 ? [75] : [0])}
                   className="h-10 w-10 p-0 text-[#F2FCE2]/70 hover:bg-[#1EAEDB]/20 hover:text-[#1EAEDB]"
                 >
@@ -222,6 +229,7 @@ export const NowPlayingSection = () => {
                   })()}
                 </Button>
                 <Slider
+                  aria-label="Volume"
                   value={volume}
                   onValueChange={setVolume}
                   max={100}

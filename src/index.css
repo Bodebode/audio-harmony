@@ -13,6 +13,13 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
+    --menu: 0 0% 7%;
+    --menu-foreground: 0 0% 98%;
+    --menu-muted: 0 0% 72%;
+    --menu-border: 0 0% 22%;
+    --menu-accent: 197 76% 38%;
+    --menu-accent-foreground: 0 0% 100%;
+
     --primary: 222.2 47.4% 11.2%;
     --primary-foreground: 210 40% 98%;
 

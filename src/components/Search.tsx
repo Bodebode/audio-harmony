@@ -98,6 +98,7 @@ export const Search = () => {
                             <Button
                               variant="ghost"
                               size="icon"
+                              aria-label={`Play ${song.title}`}
                               className={`h-8 w-8 rounded-full transition-all duration-200 ${
                                 playingSongId === song.id 
                                   ? 'text-[#1EAEDB] bg-[#1EAEDB]/20 animate-pulse' 
@@ -127,6 +128,7 @@ export const Search = () => {
                                 <Button
                                   variant="ghost"
                                   size="icon"
+                                  aria-label={`Add ${song.title} to a playlist`}
                                   className="h-8 w-8 text-[#F2FCE2] hover:text-[#1EAEDB] hover:bg-[#1EAEDB]/10 transition-all duration-200 opacity-0 group-hover:opacity-100"
                                 >
                                   <Plus className="h-4 w-4" />
@@ -174,6 +176,7 @@ export const Search = () => {
                             <Button
                               variant="ghost"
                               size="icon"
+                              aria-label={`Play ${playlist.name}`}
                               className="h-8 w-8 text-[#F2FCE2] hover:text-[#1EAEDB] hover:bg-[#1EAEDB]/10 transition-all duration-200 opacity-0 group-hover:opacity-100"
                             >
                               <PlayCircle className="h-4 w-4" />

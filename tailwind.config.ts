@@ -51,6 +51,14 @@ export default {
 					DEFAULT: 'hsl(var(--popover))',
 					foreground: 'hsl(var(--popover-foreground))'
 				},
+				menu: {
+					DEFAULT: 'hsl(var(--menu))',
+					foreground: 'hsl(var(--menu-foreground))',
+					muted: 'hsl(var(--menu-muted))',
+					border: 'hsl(var(--menu-border))',
+					accent: 'hsl(var(--menu-accent))',
+					'accent-foreground': 'hsl(var(--menu-accent-foreground))'
+				},
 				card: {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'

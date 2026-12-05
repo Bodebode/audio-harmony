@@ -15,6 +15,7 @@ export default function AboutArtist() {
           <Button 
             variant="ghost" 
             size="icon" 
+            aria-label="Back to home"
             className="text-white hover:text-[#1EAEDB] hover:bg-white/10 transition-colors duration-200 rounded-full"
             onClick={() => navigate('/')}
           >

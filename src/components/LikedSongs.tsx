@@ -46,6 +46,7 @@ export const LikedSongs = () => {
               <Button
                 variant="ghost"
                 size="icon"
+                aria-label={isLikedPlaylistPlaying ? "Pause liked songs" : "Play liked songs"}
                 onClick={handleLikedPlaylistPlayPause}
                 disabled={likedList.length === 0}
                 className={`h-8 w-8 rounded-full transition-all duration-300 backdrop-blur-sm ${
@@ -64,6 +65,8 @@ export const LikedSongs = () => {
             <Button
               variant="ghost"
               size="icon"
+              aria-label={isExpanded ? "Collapse liked songs" : "Expand liked songs"}
+              aria-expanded={isExpanded}
               onClick={() => setIsExpanded(!isExpanded)}
               className="h-8 w-8 text-[#FEF7CD] hover:text-[#1EAEDB] hover:bg-[#1EAEDB]/20 transition-all duration-300 backdrop-blur-sm"
             >
@@ -96,6 +99,7 @@ export const LikedSongs = () => {
                       <Button
                         variant="ghost"
                         size="icon"
+                        aria-label={`Remove ${song.title} from liked songs`}
                         className={`h-8 w-8 transition-all duration-300 backdrop-blur-sm ${
                           isLiked(song.id)
                             ? 'text-red-500 hover:text-red-600'

@@ -107,8 +107,10 @@ export const MiniMusicPlayer = () => {
             <div className="flex items-center justify-between gap-4">
               {/* Song Info & Album Art */}
               <div className="flex items-center gap-3 flex-1 min-w-0">
-                <div 
-                  className="relative group cursor-pointer"
+                <button
+                  type="button"
+                  aria-label={`Open full-screen player for ${currentSong.title}`}
+                  className="relative group cursor-pointer rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   onClick={() => setIsFullScreen(true)}
                 >
                   <img
@@ -119,7 +121,7 @@ export const MiniMusicPlayer = () => {
                   <div className="absolute inset-0 bg-black/20 rounded-lg opacity-0 group-hover:opacity-100 transition-all duration-200 flex items-center justify-center">
                     <Maximize2 className="h-4 w-4 text-white" />
                   </div>
-                </div>
+                </button>
                 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
@@ -138,6 +140,7 @@ export const MiniMusicPlayer = () => {
                 <Button
                   variant="ghost"
                   size="sm"
+                  aria-label="Previous song"
                   onClick={previousSong}
                   className="h-8 w-8 p-0 text-[#F2FCE2]/70 hover:text-[#F2FCE2] hover:bg-[#F2FCE2]/10 hover:bg-accent/0 transition-all duration-200"
                 >
@@ -148,6 +151,7 @@ export const MiniMusicPlayer = () => {
                 <Button
                   variant="ghost"
                   size="sm"
+                  aria-label={isPlaying ? `Pause ${currentSong.title}` : `Play ${currentSong.title}`}
                   onClick={togglePlay}
                   className="h-10 w-10 p-0 bg-[#1EAEDB]/20 hover:bg-[#1EAEDB]/30 text-[#1EAEDB] rounded-full transition-all duration-300"
                 >
@@ -158,6 +162,7 @@ export const MiniMusicPlayer = () => {
                 <Button
                   variant="ghost"
                   size="sm"
+                  aria-label="Next song"
                   onClick={nextSong}
                   className="h-8 w-8 p-0 text-[#F2FCE2]/70 hover:text-[#F2FCE2] hover:bg-[#F2FCE2]/10 hover:bg-accent/0 transition-all duration-200"
                 >
@@ -172,6 +177,7 @@ export const MiniMusicPlayer = () => {
                 {formatTime((duration * songProgress) / 100)}
               </span>
               <Slider
+                aria-label="Song progress"
                 value={[songProgress]}
                 onValueChange={handleProgressChange}
                 max={100}
@@ -190,6 +196,7 @@ export const MiniMusicPlayer = () => {
                 <Button
                   variant="ghost"
                   size="sm"
+                  aria-label={`Repeat mode: ${repeatMode}. Activate to change.`}
                   onClick={cycleRepeatMode}
                   className={`h-7 w-7 p-0 transition-all duration-200 ${
                     repeatMode !== "none" ? 'text-[#1EAEDB]' : 'text-[#F2FCE2]/70 hover:text-[#F2FCE2] hover:bg-[#F2FCE2]/10 hover:bg-accent/0'
@@ -208,6 +215,7 @@ export const MiniMusicPlayer = () => {
                 <Button
                   variant="ghost"
                   size="sm"
+                  aria-label={volume[0] === 0 ? "Unmute" : "Mute"}
                   onClick={() => setVolume(volume[0] === 0 ? [75] : [0])}
                   className="h-7 w-7 p-0 text-[#F2FCE2]/70 hover:text-[#F2FCE2] hover:bg-[#F2FCE2]/10 hover:bg-accent/0 transition-all duration-200"
                 >
@@ -217,6 +225,7 @@ export const MiniMusicPlayer = () => {
                   })()}
                 </Button>
                 <Slider
+                  aria-label="Volume"
                   value={volume}
                   onValueChange={setVolume}
                   max={100}

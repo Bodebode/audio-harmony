@@ -14,6 +14,10 @@ interface Profile {
   updated_at: string;
 }
 
+type ProfileUpdates = Partial<Pick<Profile, 'display_name' | 'avatar_url'>>;
+
+const PROFILE_UPDATED_EVENT = 'alkeplay-profile-updated';
+
 export const useAuth = () => {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
@@ -23,6 +27,11 @@ export const useAuth = () => {
   const { toast } = useToast();
 
   useEffect(() => {
+    const handleProfileUpdated = (event: Event) => {
+      setProfile((event as CustomEvent<Profile>).detail);
+    };
+    window.addEventListener(PROFILE_UPDATED_EVENT, handleProfileUpdated);
+
     // Check for guest mode in localStorage
     const guestMode = localStorage.getItem('guestMode') === 'true';
     setIsGuest(guestMode);
@@ -77,7 +86,10 @@ export const useAuth = () => {
       setLoading(false);
     });
 
-    return () => subscription.unsubscribe();
+    return () => {
+      subscription.unsubscribe();
+      window.removeEventListener(PROFILE_UPDATED_EVENT, handleProfileUpdated);
+    };
   }, []);
 
   const signUp = async (email: string, password: string, displayName?: string) => {
@@ -148,6 +160,27 @@ export const useAuth = () => {
     // Silent guest mode entry
   };
 
+  const updateProfileDetails = async (updates: ProfileUpdates) => {
+    if (!user) {
+      return { error: new Error('Please sign in to update your profile.') };
+    }
+
+    const { data, error } = await supabase
+      .from('profiles')
+      .update(updates)
+      .eq('user_id', user.id)
+      .select()
+      .single();
+
+    if (error) {
+      return { error };
+    }
+
+    setProfile(data);
+    window.dispatchEvent(new CustomEvent<Profile>(PROFILE_UPDATED_EVENT, { detail: data }));
+    return { error: null };
+  };
+
   const signOut = async () => {
     // Stop any playing music immediately when the user signs out
     window.dispatchEvent(new Event('alkeplay-signout'));
@@ -196,6 +229,7 @@ export const useAuth = () => {
     signIn,
     signInWithSocial,
     continueAsGuest,
+    updateProfileDetails,
     signOut,
     isPremium: profile?.is_premium || false,
     isAuthenticated: !!user || isGuest

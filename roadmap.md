@@ -1,3 +1,12 @@
+# Pre-redesign cleanup
+- [x] Remove Shop, Messages, Activity, and all related entry points until those features are ready.
+- [x] Make display names editable and keep the profile name, initial, and photo consistent across screens.
+- [x] Verify photo upload end-to-end, including visible success/failure feedback.
+- [x] Give every icon-only control an accessible name and keep song rows keyboard-operable.
+- [x] Make the account menu opaque and readable over album artwork.
+- [x] Test the cleanup with a disposable account; do not upload a new store build while reviews are active.
+- [x] Mock up Midnight Cyan, Heritage Gold, and Gallery Ivory side by side; saved as alkeplay-design-directions.png in Files.
+
 # Apple build 8 catalogue and wording audit
 - [x] Disable web purchases and subscription screens temporarily; make the full web catalogue available without a paid tier.
 - [x] Remove visible Premium, upgrade, subscription, and price-related account wording from shared iPhone/iPad and web screens.

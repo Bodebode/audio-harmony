@@ -70,6 +70,7 @@ export const MiniAudioPlayer = () => {
           <Button
             variant="ghost"
             size="icon"
+            aria-label="Open full player"
             onClick={() => setShowFullPlayer(true)}
             className="text-[#F2FCE2]/60 hover:text-[#1EAEDB] hover:bg-[#1EAEDB]/10 ml-2"
           >
@@ -80,6 +81,7 @@ export const MiniAudioPlayer = () => {
         {/* Progress */}
         <div className="mb-4">
           <Slider
+            aria-label="Song progress"
             value={progress}
             onValueChange={(vals) => handleProgressChange(vals[0])}
             max={100}
@@ -97,6 +99,7 @@ export const MiniAudioPlayer = () => {
           <Button
             variant="ghost"
             size="icon"
+            aria-label="Previous track"
             className="h-8 w-8 text-[#F2FCE2] hover:text-[#1EAEDB] hover:bg-[#1EAEDB]/20"
           >
             <SkipBack className="h-4 w-4" />
@@ -105,6 +108,7 @@ export const MiniAudioPlayer = () => {
           <Button
             variant="ghost"
             size="icon"
+            aria-label={isPlaying ? "Pause Alkebulan" : "Play Alkebulan"}
             onClick={() => setIsPlaying(!isPlaying)}
             className={`h-12 w-12 rounded-full transition-all duration-300 ${
               isPlaying 
@@ -122,6 +126,7 @@ export const MiniAudioPlayer = () => {
           <Button
             variant="ghost"
             size="icon"
+            aria-label="Next track"
             className="h-8 w-8 text-[#F2FCE2] hover:text-[#1EAEDB] hover:bg-[#1EAEDB]/20"
           >
             <SkipForward className="h-4 w-4" />

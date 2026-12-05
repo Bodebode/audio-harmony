@@ -1,4 +1,4 @@
-import { X, Play, Pause, SkipBack, SkipForward, Volume2, Volume1, VolumeX, Heart, MoreHorizontal } from "lucide-react";
+import { X, Play, Pause, SkipBack, SkipForward, Volume2, Volume1, VolumeX, Heart } from "lucide-react";
 import { canControlVolume } from "@/lib/platform";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
@@ -155,6 +155,7 @@ export const FullScreenPlayer = ({
       <Button
         variant="ghost"
         size="icon"
+        aria-label="Close full-screen player"
         onClick={onClose}
         className="absolute top-6 right-6 z-10 text-white/80 hover:text-white hover:bg-white/10"
       >
@@ -188,6 +189,7 @@ export const FullScreenPlayer = ({
                 <Button
                   variant="ghost"
                   size="icon"
+                  aria-label={isPlaying ? `Pause ${currentSong.title}` : `Play ${currentSong.title}`}
                   onClick={onTogglePlay}
                   className="w-20 h-20 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white hover:bg-white/30 hover:scale-110 transition-all duration-300"
                 >
@@ -217,6 +219,7 @@ export const FullScreenPlayer = ({
             {/* Progress */}
             <div className="mb-8">
               <Slider
+                aria-label="Song progress"
                 value={[progress]}
                 onValueChange={(vals) => onProgressChange(vals[0])}
                 max={100}
@@ -234,6 +237,7 @@ export const FullScreenPlayer = ({
               <Button
                 variant="ghost"
                 size="icon"
+                aria-label="Previous song"
                 onClick={onPrevious}
                 className="text-white/80 hover:text-white hover:bg-white/10 transition-all duration-200 hover:scale-110"
               >
@@ -243,6 +247,7 @@ export const FullScreenPlayer = ({
               <Button
                 variant="ghost"
                 size="icon"
+                aria-label={isPlaying ? `Pause ${currentSong.title}` : `Play ${currentSong.title}`}
                 onClick={onTogglePlay}
                 className="w-16 h-16 rounded-full bg-white text-black hover:bg-white/90 hover:scale-110 transition-all duration-300 shadow-lg"
               >
@@ -256,6 +261,7 @@ export const FullScreenPlayer = ({
               <Button
                 variant="ghost"
                 size="icon"
+                aria-label="Next song"
                 onClick={onNext}
                 className="text-white/80 hover:text-white hover:bg-white/10 transition-all duration-200 hover:scale-110"
               >
@@ -268,6 +274,7 @@ export const FullScreenPlayer = ({
               <Button
                 variant="ghost"
                 size="icon"
+                aria-label={isLiked ? `Remove ${currentSong.title} from liked songs` : `Like ${currentSong.title}`}
                 onClick={handleLike}
                 className={`transition-all duration-200 hover:scale-110 ${
                   isLiked ? 'text-red-500 hover:text-red-400' : 'text-white/60 hover:text-white'
@@ -275,14 +282,7 @@ export const FullScreenPlayer = ({
               >
                 <Heart className={`h-6 w-6 ${isLiked ? 'fill-current' : ''}`} />
               </Button>
-              
-              <Button
-                variant="ghost"
-                size="icon"
-                className="text-white/60 hover:text-white hover:bg-white/10 transition-all duration-200 hover:scale-110"
-              >
-                <MoreHorizontal className="h-6 w-6" />
-              </Button>
+
             </div>
 
             {/* Volume control */}
@@ -294,6 +294,8 @@ export const FullScreenPlayer = ({
               <Button
                 variant="ghost"
                 size="icon"
+                aria-label={volume[0] === 0 ? "Unmute" : "Mute"}
+                onClick={() => onVolumeChange(volume[0] === 0 ? [75] : [0])}
                 className="text-white/60 hover:text-white"
               >
                 {volume[0] > 50 ? (
@@ -305,6 +307,7 @@ export const FullScreenPlayer = ({
                 )}
               </Button>
               <Slider
+                aria-label="Volume"
                 value={volume}
                 onValueChange={onVolumeChange}
                 max={100}

@@ -12,7 +12,6 @@ import Premium from "./pages/Premium";
 import Support from "./pages/Support";
 import Auth from "./pages/Auth";
 import Profile from "./pages/Profile";
-import Merch from "./pages/Merch";
 import NotFound from "./pages/NotFound";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
@@ -52,7 +51,7 @@ const App = () => {
               <Route path="/support" element={canUseWebPayments() ? <Support /> : <Navigate to="/" replace />} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/profile" element={<Profile />} />
-              <Route path="/merch" element={<Merch />} />
+              <Route path="/merch" element={<Navigate to="/" replace />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/delete-account" element={<DeleteAccountPage />} />
               <Route path="/terms-of-service" element={<TermsOfService />} />
