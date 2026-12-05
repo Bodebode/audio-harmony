@@ -110,6 +110,7 @@ export const Library = () => {
                     key={song.id}
                     className="glass-item group flex items-center justify-between p-3 rounded-lg cursor-pointer transform animate-fade-in gradient-mesh-2"
                     style={{ animationDelay: `${index * 50}ms` }}
+                    onClick={() => handleSongPlayPause(song.id)}
                   >
                     <div className="absolute inset-0 gradient-shimmer opacity-0 group-hover:opacity-100 rounded-lg" />
                     
@@ -122,7 +123,10 @@ export const Library = () => {
                             ? 'text-[#1EAEDB] bg-[#1EAEDB]/30 shadow-[0_0_15px_rgba(30,174,219,0.4)]' 
                             : 'text-[#F2FCE2] hover:text-[#1EAEDB] hover:bg-[#1EAEDB]/20 opacity-0 group-hover:opacity-100'
                         }`}
-                        onClick={() => handleSongPlayPause(song.id)}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleSongPlayPause(song.id);
+                        }}
                       >
                         {song.isPremium && !checkFeatureAccess('premiumContent') ? (
                           <Lock className="h-4 w-4" />
