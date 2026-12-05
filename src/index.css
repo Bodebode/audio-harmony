@@ -446,3 +446,122 @@
     content: '';
   }
 }
+/* Listener appearance: semantic tokens shared by all screens. */
+:root[data-theme] {
+  --background: 195 17% 5%;
+  --foreground: 0 0% 98%;
+  --card: 195 12% 8%;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: 190 68% 56%;
+  --primary-foreground: 195 35% 7%;
+  --secondary: 195 10% 13%;
+  --secondary-foreground: var(--foreground);
+  --muted: var(--secondary);
+  --muted-foreground: 195 6% 65%;
+  --accent: var(--secondary);
+  --accent-foreground: var(--foreground);
+  --border: 195 9% 22%;
+  --input: var(--border);
+  --ring: var(--primary);
+  --menu: var(--card);
+  --menu-foreground: var(--foreground);
+  --menu-muted: var(--muted-foreground);
+  --menu-border: var(--border);
+  --menu-accent: var(--primary);
+  --menu-accent-foreground: var(--primary-foreground);
+  --sidebar-background: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-ring: var(--ring);
+}
+:root[data-theme="heritage"] {
+  color-scheme: dark;
+  --background: 30 24% 8%;
+  --foreground: 39 58% 91%;
+  --card: 30 20% 11%;
+  --secondary: 30 17% 15%;
+  --muted-foreground: 35 20% 70%;
+  --primary: 39 65% 63%;
+  --primary-foreground: 30 28% 10%;
+  --border: 35 19% 25%;
+}
+:root[data-theme="ivory"] {
+  color-scheme: light;
+  --background: 42 27% 94%;
+  --foreground: 195 21% 12%;
+  --card: 42 25% 97%;
+  --secondary: 40 20% 88%;
+  --muted-foreground: 195 8% 39%;
+  --primary: 190 90% 30%;
+  --primary-foreground: 42 30% 98%;
+  --border: 40 15% 81%;
+}
+:root[data-theme="night"] { color-scheme: dark; }
+.theme-switch-indicator {
+  width: calc((100% - 8px) / 3);
+  transition: transform 220ms ease;
+}
+[data-theme-choice="heritage"] .theme-switch-indicator { transform: translateX(100%); }
+[data-theme-choice="ivory"] .theme-switch-indicator { transform: translateX(200%); }
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch-indicator { transition: none; }
+}
+
+/* Compatibility for existing screens; the concept studio stays isolated. */
+:root:is([data-theme="heritage"], [data-theme="ivory"]) :is(
+  [class*="from-[#0FA0CE]"], [class*="from-[#0A0A0A]"],
+  [class*="bg-gradient-to-br"][class*="from-black"]
+) { background: hsl(var(--background)); }
+:root:is([data-theme="heritage"], [data-theme="ivory"]) :is(.glass-card, .gradient-mesh-1, .gradient-mesh-2) {
+  background: hsl(var(--card));
+  border-color: hsl(var(--border));
+  color: hsl(var(--foreground));
+  box-shadow: none;
+}
+:root:is([data-theme="heritage"], [data-theme="ivory"]) :is(.gradient-aurora, .gradient-shimmer) { background: none; }
+:root:is([data-theme="heritage"], [data-theme="ivory"]) .glass-item {
+  background: hsl(var(--secondary));
+  border-color: hsl(var(--border));
+}
+:root:is([data-theme="heritage"], [data-theme="ivory"]) .glass-item:hover { background: hsl(var(--primary) / .12); }
+:root:is([data-theme="heritage"], [data-theme="ivory"]) :is([class^="bg-black"], [class*=" bg-black"], [class^="bg-white/"], [class*=" bg-white/"]) {
+  background-color: hsl(var(--card));
+}
+:root:is([data-theme="heritage"], [data-theme="ivory"]) :is([class*="text-white"], [class*="text-[#F2FCE2]"], [class*="text-[#FEF7CD]"]) {
+  color: hsl(var(--foreground));
+}
+:root:is([data-theme="heritage"], [data-theme="ivory"]) :is([class*="text-white/"], [class*="text-[#F2FCE2]/"]) {
+  color: hsl(var(--muted-foreground));
+}
+:root:is([data-theme="heritage"], [data-theme="ivory"]) :is([class~="text-[#1EAEDB]"], [class~="text-[#0FA0CE]"]) {
+  color: hsl(var(--primary));
+}
+:root:is([data-theme="heritage"], [data-theme="ivory"]) :is([class~="bg-[#1EAEDB]"], [class~="bg-[#0FA0CE]"]) {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+:root:is([data-theme="heritage"], [data-theme="ivory"]) :is([class*=" bg-[#1EAEDB]/"], [class^="bg-[#1EAEDB]/"], [class*=" bg-[#0FA0CE]/"], [class^="bg-[#0FA0CE]/"]) {
+  background-color: hsl(var(--primary) / .12);
+}
+:root:is([data-theme="heritage"], [data-theme="ivory"]) :is([class*="border-white"], [class*="border-[#1EAEDB]"], [class*="border-[#F2FCE2]"]) {
+  border-color: hsl(var(--border));
+}
+:root:is([data-theme="heritage"], [data-theme="ivory"]) [class*="bg-clip-text"] {
+  background: none;
+  color: hsl(var(--foreground));
+}
+:root:is([data-theme="heritage"], [data-theme="ivory"]) [class*="bg-gradient-to-r"][class*="from-[#1EAEDB]"]:not([class*="bg-clip-text"]) {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+:root:is([data-theme="heritage"], [data-theme="ivory"]) :is([class*="hover:bg-[#1EAEDB]"], [class*="hover:bg-white"]):hover {
+  background-color: hsl(var(--secondary));
+}
+:root:is([data-theme="heritage"], [data-theme="ivory"]) [class*="hover:text-[#1EAEDB]"]:hover { color: hsl(var(--primary)); }
+:root[data-theme="heritage"] :is(h1, h2, h3):not(.concept-phone *, [class*="text-studio"] *) { font-family: Georgia, serif; }

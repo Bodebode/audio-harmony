@@ -1,4 +1,6 @@
 # Architecture rules
+- Manage listener appearance through ThemeContext and root data-theme tokens; persist only the theme locally so guests and accounts share the same device preference without backend writes.
+- Keep legacy presentation colour compatibility in global CSS until those screens are migrated to semantic utilities; this lets theme switching cover existing screens without changing playback logic.
 - Centralize native payment visibility in src/lib/platform.ts and block payment routes before mounting them, so native releases never initialize website checkout.
 - Delete accounts through an authenticated Edge Function using the validated caller ID only; remove owned storage and associated application data before deleting the Auth user.
 - Keep Android release signing credentials outside the repository and sign through Android Studio or local environment variables.

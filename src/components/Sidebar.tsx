@@ -1,5 +1,5 @@
 
-import { PlayCircle, User, Mail, Library, Heart, Crown, ChevronDown } from "lucide-react";
+import { PlayCircle, User, Mail, Library, Heart, Crown, ChevronDown, Settings } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { canUseWebPayments } from '@/lib/platform';
@@ -46,6 +46,12 @@ const sidebarItems = [
     title: "Contact",
     icon: Mail,
     url: "#contact"
+  },
+  {
+    title: "Settings",
+    icon: Settings,
+    url: "/settings",
+    isRoute: true
   }
 ];
 

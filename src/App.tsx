@@ -18,6 +18,8 @@ import TermsOfService from "./pages/TermsOfService";
 import DesignPreview from "./pages/DesignPreview";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { AudioProvider } from "./contexts/AudioContext";
+import { ThemeProvider } from "./contexts/ThemeContext";
+import Settings from "./pages/Settings";
 
 const queryClient = new QueryClient();
 
@@ -39,6 +41,7 @@ const App = () => {
 
   return (
   <QueryClientProvider client={queryClient}>
+    <ThemeProvider>
     <TooltipProvider>
       <AudioProvider>
         <ErrorBoundary>
@@ -52,6 +55,7 @@ const App = () => {
               <Route path="/support" element={canUseWebPayments() ? <Support /> : <Navigate to="/" replace />} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/profile" element={<Profile />} />
+              <Route path="/settings" element={<Settings />} />
               <Route path="/merch" element={<Navigate to="/" replace />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/delete-account" element={<DeleteAccountPage />} />
@@ -64,6 +68,7 @@ const App = () => {
         </ErrorBoundary>
       </AudioProvider>
     </TooltipProvider>
+    </ThemeProvider>
   </QueryClientProvider>
   );
 };

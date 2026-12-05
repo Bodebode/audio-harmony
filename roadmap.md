@@ -1,4 +1,5 @@
 # Pre-redesign cleanup
+- [x] Add and verify three-position Night / Heritage Gold / Gallery Ivory settings with a remembered choice and Night default.
 - [x] Remove Shop, Messages, Activity, and all related entry points until those features are ready.
 - [x] Make display names editable and keep the profile name, initial, and photo consistent across screens.
 - [x] Verify photo upload end-to-end, including visible success/failure feedback.

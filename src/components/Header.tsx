@@ -95,6 +95,12 @@ export const Header = () => {
               </div>
             </div>
             <DropdownMenuSeparator className="bg-menu-border" />
+            <DropdownMenuItem
+              onClick={() => navigate('/settings')}
+              className="cursor-pointer text-menu-foreground focus:bg-menu-accent focus:text-menu-accent-foreground"
+            >
+              Appearance Settings
+            </DropdownMenuItem>
             {!isGuest && (
               <>
                 <DropdownMenuItem
