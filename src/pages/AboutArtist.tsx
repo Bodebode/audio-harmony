@@ -1,5 +1,4 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { MiniAudioPlayer } from "@/components/MiniAudioPlayer";
 import { Button } from "@/components/ui/button";
 import { Home } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -66,8 +65,6 @@ export default function AboutArtist() {
           </CardContent>
         </Card>
 
-        {/* Mini Audio Player with Visualizer */}
-        <MiniAudioPlayer />
       </div>
     </div>
   );
