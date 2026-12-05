@@ -9,6 +9,7 @@
 - [x] Mock up Midnight Cyan, Heritage Gold, and Gallery Ivory side by side; saved as alkeplay-design-directions.png in Files.
 - [x] Build and verify an interactive comparison page for the three design concepts without changing the app's current design.
 - [x] Rename the first theme to Default, make About Alkebulan collapsible, and correct the footer wording to "family".
+- [x] Fix opaque artwork hover overlays and invisible Create Account text in Heritage Gold and Gallery Ivory; verify both themes and unchanged Default on mobile and desktop.
 
 # Apple build 8 catalogue and wording audit
 - [x] Disable web purchases and subscription screens temporarily; make the full web catalogue available without a paid tier.

@@ -530,7 +530,8 @@
   border-color: hsl(var(--border));
 }
 :root:is([data-theme="heritage"], [data-theme="ivory"]) .glass-item:hover { background: hsl(var(--primary) / .12); }
-:root:is([data-theme="heritage"], [data-theme="ivory"]) :is([class^="bg-black"], [class*=" bg-black"], [class^="bg-white/"], [class*=" bg-white/"]) {
+/* Artwork hover overlays retain their original transparency instead of becoming opaque surfaces. */
+:root:is([data-theme="heritage"], [data-theme="ivory"]) :is([class^="bg-black"], [class*=" bg-black"], [class^="bg-white/"], [class*=" bg-white/"]):not([class~="absolute"][class~="inset-0"][class~="bg-black/20"]) {
   background-color: hsl(var(--card));
 }
 :root:is([data-theme="heritage"], [data-theme="ivory"]) :is([class*="text-white"], [class*="text-[#F2FCE2]"], [class*="text-[#FEF7CD]"]) {
@@ -556,7 +557,8 @@
   background: none;
   color: hsl(var(--foreground));
 }
-:root:is([data-theme="heritage"], [data-theme="ivory"]) [class*="bg-gradient-to-r"][class*="from-[#1EAEDB]"]:not([class*="bg-clip-text"]) {
+/* Match a base gradient, not a hover-only gradient that contains an accent-coloured link. */
+:root:is([data-theme="heritage"], [data-theme="ivory"]) [class~="bg-gradient-to-r"][class*="from-[#1EAEDB]"]:not([class*="bg-clip-text"]) {
   background: hsl(var(--primary));
   color: hsl(var(--primary-foreground));
 }
