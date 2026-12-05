@@ -114,29 +114,24 @@ export const NowPlayingSection = () => {
   return (
     <section id="now-playing-section" className="p-6">
       <Card className="glass-card bg-gradient-to-br from-[#0A0A0A]/40 to-[#1A1A2E]/40 backdrop-blur-xl border border-white/10">
-        <CardContent className="p-5 md:p-8" ref={gestureRef as React.RefObject<HTMLDivElement>}>
+        <CardContent className="p-4 md:p-6" ref={gestureRef as React.RefObject<HTMLDivElement>}>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Left Side - Album Art and Song Info */}
             <div className="flex flex-col items-center">
-              <div className="relative mb-6 w-full max-w-[22rem] md:max-w-[26rem]">
-                <img
-                  src={currentSong.artwork}
-                  alt=""
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 h-full w-full scale-110 rounded-3xl object-cover opacity-50 blur-3xl"
-                />
+              <div className="relative group mb-6">
                 <img
                   src={currentSong.artwork}
                   alt={currentSong.title}
-                  className="relative aspect-square w-full rounded-2xl object-cover shadow-2xl"
+                  className="w-64 h-64 md:w-80 md:h-80 rounded-2xl object-cover shadow-2xl transition-transform group-hover:scale-105"
                 />
+                <div className="absolute inset-0 bg-black/20 rounded-2xl opacity-0 group-hover:opacity-100 transition-all duration-300"></div>
               </div>
-
+              
               <div className="text-center">
-                <h1 className="text-2xl md:text-3xl font-bold text-[#FEF7CD] mb-1">
+                <h1 className="text-2xl md:text-3xl font-bold text-[#FEF7CD] mb-2">
                   {currentSong.title}
                 </h1>
-                <p className="text-base text-[#F2FCE2]/70">{currentSong.artist}</p>
+                <p className="text-lg text-[#F2FCE2]/70">{currentSong.artist}</p>
               </div>
             </div>
 
