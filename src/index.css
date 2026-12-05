@@ -20,6 +20,16 @@
     --menu-accent: 197 76% 38%;
     --menu-accent-foreground: 0 0% 100%;
 
+    /* Isolated design-concept comparison page */
+    --studio-canvas: 220 12% 7%;
+    --studio-surface: 220 10% 10%;
+    --studio-text: 45 25% 96%;
+    --studio-muted: 220 7% 65%;
+    --studio-border: 220 8% 20%;
+    --studio-accent: 190 72% 58%;
+    --studio-active: 190 72% 58%;
+    --studio-active-foreground: 195 45% 9%;
+
     --primary: 222.2 47.4% 11.2%;
     --primary-foreground: 210 40% 98%;
 
@@ -139,6 +149,73 @@
     -moz-user-select: none;
     -ms-user-select: none;
     user-select: none;
+  }
+}
+
+@layer components {
+  .concept-midnight {
+    --concept-frame: 220 6% 24%;
+    --concept-canvas: 195 17% 5%;
+    --concept-surface: 195 12% 8%;
+    --concept-elevated: 195 10% 13%;
+    --concept-text: 0 0% 98%;
+    --concept-muted: 195 6% 65%;
+    --concept-faint: 195 5% 47%;
+    --concept-accent: 190 68% 56%;
+    --concept-accent-foreground: 195 35% 7%;
+    --concept-border: 195 9% 17%;
+    --concept-nav: 195 15% 7%;
+  }
+
+  .concept-heritage {
+    --concept-frame: 35 12% 27%;
+    --concept-canvas: 30 24% 8%;
+    --concept-surface: 30 20% 11%;
+    --concept-elevated: 30 17% 15%;
+    --concept-text: 39 58% 91%;
+    --concept-muted: 35 20% 65%;
+    --concept-faint: 35 13% 48%;
+    --concept-accent: 39 65% 63%;
+    --concept-accent-foreground: 30 28% 10%;
+    --concept-border: 35 19% 21%;
+    --concept-nav: 30 23% 9%;
+  }
+
+  .concept-ivory {
+    --concept-frame: 40 9% 66%;
+    --concept-canvas: 42 27% 94%;
+    --concept-surface: 42 25% 97%;
+    --concept-elevated: 40 20% 88%;
+    --concept-text: 195 21% 12%;
+    --concept-muted: 195 8% 39%;
+    --concept-faint: 195 7% 52%;
+    --concept-accent: 190 90% 30%;
+    --concept-accent-foreground: 42 30% 98%;
+    --concept-border: 40 15% 81%;
+    --concept-nav: 42 27% 91%;
+  }
+
+  .concept-range {
+    appearance: none;
+    border-radius: 999px;
+    background: hsl(var(--concept-elevated));
+    accent-color: hsl(var(--concept-accent));
+  }
+
+  .concept-range::-webkit-slider-thumb {
+    width: 10px;
+    height: 10px;
+    appearance: none;
+    border-radius: 999px;
+    background: hsl(var(--concept-accent));
+  }
+
+  .concept-range::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    border: 0;
+    border-radius: 999px;
+    background: hsl(var(--concept-accent));
   }
 }
 

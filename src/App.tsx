@@ -15,6 +15,7 @@ import Profile from "./pages/Profile";
 import NotFound from "./pages/NotFound";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
+import DesignPreview from "./pages/DesignPreview";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { AudioProvider } from "./contexts/AudioContext";
 
@@ -55,6 +56,7 @@ const App = () => {
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/delete-account" element={<DeleteAccountPage />} />
               <Route path="/terms-of-service" element={<TermsOfService />} />
+              <Route path="/design-preview" element={<DesignPreview />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>

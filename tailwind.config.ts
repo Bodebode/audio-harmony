@@ -59,6 +59,29 @@ export default {
 					accent: 'hsl(var(--menu-accent))',
 					'accent-foreground': 'hsl(var(--menu-accent-foreground))'
 				},
+				studio: {
+					canvas: 'hsl(var(--studio-canvas))',
+					surface: 'hsl(var(--studio-surface))',
+					text: 'hsl(var(--studio-text))',
+					muted: 'hsl(var(--studio-muted))',
+					border: 'hsl(var(--studio-border))',
+					accent: 'hsl(var(--studio-accent))',
+					active: 'hsl(var(--studio-active))',
+					'active-foreground': 'hsl(var(--studio-active-foreground))'
+				},
+				concept: {
+					frame: 'hsl(var(--concept-frame))',
+					canvas: 'hsl(var(--concept-canvas))',
+					surface: 'hsl(var(--concept-surface))',
+					elevated: 'hsl(var(--concept-elevated))',
+					text: 'hsl(var(--concept-text))',
+					muted: 'hsl(var(--concept-muted))',
+					faint: 'hsl(var(--concept-faint))',
+					accent: 'hsl(var(--concept-accent))',
+					'accent-foreground': 'hsl(var(--concept-accent-foreground))',
+					border: 'hsl(var(--concept-border))',
+					nav: 'hsl(var(--concept-nav))'
+				},
 				card: {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
