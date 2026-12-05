@@ -8,6 +8,7 @@
 - [x] Test the cleanup with a disposable account; do not upload a new store build while reviews are active.
 - [x] Mock up Midnight Cyan, Heritage Gold, and Gallery Ivory side by side; saved as alkeplay-design-directions.png in Files.
 - [x] Build and verify an interactive comparison page for the three design concepts without changing the app's current design.
+- [x] Rename the first theme to Default, make About Alkebulan collapsible, and correct the footer wording to "family".
 
 # Apple build 8 catalogue and wording audit
 - [x] Disable web purchases and subscription screens temporarily; make the full web catalogue available without a paid tier.

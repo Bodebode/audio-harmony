@@ -6,7 +6,7 @@ import { useAppTheme } from "@/contexts/ThemeContext";
 import { resolveTheme } from "@/lib/theme";
 
 const choices = [
-  { id: "night", label: "Night", icon: Moon },
+  { id: "night", label: "Default", icon: Moon },
   { id: "heritage", label: "Heritage Gold", icon: Sparkles },
   { id: "ivory", label: "Gallery Ivory", icon: Sun },
 ] as const;

@@ -23,7 +23,7 @@ export const Footer = () => {
           
           <div className="space-y-2">
             <h3 className="text-2xl font-bold text-white">
-              Ready to join the fan-mily?
+              Ready to join the family?
             </h3>
             <p className="text-white/80 text-lg max-w-2xl mx-auto">
               Join other music lovers and create your account today
