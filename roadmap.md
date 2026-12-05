@@ -10,9 +10,13 @@
 - [x] Set com.alkeplay.app, version 1.0.0, target API 36, and complete Android scaffolding.
 - [x] Repair privacy page and prepare truthful Google Play Data Safety/submission instructions.
 - [x] Verify preview build and native policy behavior; document release blockers.
-- [ ] Verify account deletion end-to-end using a disposable signed-in account — external Supabase has no available browser test session.
+- [x] Verify account deletion end-to-end using a disposable signed-in account — signed up, deleted through the Profile dialog, re-login rejected with no session; avatar-folder storage cleanup not exercised (no avatar uploaded).
 - [ ] Build and sign Android AAB and complete Play Console setup — needs local JDK/Android SDK, user's upload keystore and Play Console account.
-- [ ] Publish and verify live privacy/deletion URLs — user must publish the updated website.
+- [x] Publish and verify live privacy/deletion URLs — alkeplay.com confirmed serving commit b14ffaa behind a neutral sign-in gate with no price, Premium, or subscription wording.
+
+# Apple resubmission, build 8
+- [x] Demo video re-recorded on build 8 and App Review notes updated; submitted for review.
+- [ ] Await Apple's decision on build 1.0 (8).
 
 # Captioned App Store screenshots
 - [x] Prepare and inspect captioned player and library images at 1290 × 2796 pixels, RGB PNG, with full screens preserved.
