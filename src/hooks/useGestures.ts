@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 
 interface GestureOptions {
   onSwipeLeft?: () => void;
@@ -10,104 +10,83 @@ interface GestureOptions {
   velocityThreshold?: number;
 }
 
-interface TouchPoint {
-  x: number;
-  y: number;
-  timestamp: number;
-}
+// Touches that begin on a control (buttons, sliders, inputs, links) belong to
+// that control, never to a swipe — otherwise dragging the progress bar or
+// tapping near Play could skip tracks.
+const INTERACTIVE_SELECTOR =
+  'button, a, input, textarea, select, [role="slider"], [role="switch"], [role="button"], [data-no-gesture]';
+
+const startsOnControl = (target: EventTarget | null) =>
+  target instanceof Element && !!target.closest(INTERACTIVE_SELECTOR);
 
 export const useGestures = (options: GestureOptions) => {
-  const {
-    onSwipeLeft,
-    onSwipeRight,
-    onSwipeUp,
-    onSwipeDown,
-    onPinch,
-    threshold = 50,
-    velocityThreshold = 0.3
-  } = options;
-
   const ref = useRef<HTMLElement>(null);
-  const [touchStart, setTouchStart] = useState<TouchPoint | null>(null);
-  const [lastTouches, setLastTouches] = useState<TouchList | null>(null);
+  const optionsRef = useRef(options);
+  optionsRef.current = options;
 
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
 
+    let start: { x: number; y: number; t: number } | null = null;
+    let lastTouches: TouchList | null = null;
+
     const handleTouchStart = (e: TouchEvent) => {
+      if (e.touches.length > 1 || startsOnControl(e.target)) {
+        start = null;
+        return;
+      }
       const touch = e.touches[0];
-      setTouchStart({
-        x: touch.clientX,
-        y: touch.clientY,
-        timestamp: Date.now()
-      });
-      setLastTouches(e.touches);
+      start = { x: touch.clientX, y: touch.clientY, t: Date.now() };
+      lastTouches = e.touches;
     };
 
     const handleTouchMove = (e: TouchEvent) => {
+      const { onPinch } = optionsRef.current;
       if (e.touches.length === 2 && lastTouches?.length === 2 && onPinch) {
-        // Handle pinch gesture
-        const currentDistance = getDistance(e.touches[0], e.touches[1]);
-        const lastDistance = getDistance(lastTouches[0], lastTouches[1]);
-        const scale = currentDistance / lastDistance;
-        onPinch(scale);
+        onPinch(getDistance(e.touches[0], e.touches[1]) / getDistance(lastTouches[0], lastTouches[1]));
       }
-      setLastTouches(e.touches);
+      lastTouches = e.touches;
     };
 
     const handleTouchEnd = (e: TouchEvent) => {
-      if (!touchStart || e.touches.length > 0) return;
-
+      if (!start || e.touches.length > 0) return;
+      const { onSwipeLeft, onSwipeRight, onSwipeUp, onSwipeDown, threshold = 50, velocityThreshold = 0.3 } =
+        optionsRef.current;
       const touch = e.changedTouches[0];
-      const deltaX = touch.clientX - touchStart.x;
-      const deltaY = touch.clientY - touchStart.y;
-      const deltaTime = Date.now() - touchStart.timestamp;
-      const velocity = Math.sqrt(deltaX * deltaX + deltaY * deltaY) / deltaTime;
+      const dx = touch.clientX - start.x;
+      const dy = touch.clientY - start.y;
+      const velocity = Math.hypot(dx, dy) / Math.max(1, Date.now() - start.t);
+      start = null;
+      lastTouches = null;
 
-      // Only trigger if gesture meets threshold and velocity requirements
-      if (Math.abs(deltaX) > threshold || Math.abs(deltaY) > threshold) {
-        if (velocity > velocityThreshold) {
-          if (Math.abs(deltaX) > Math.abs(deltaY)) {
-            // Horizontal swipe
-            if (deltaX > 0 && onSwipeRight) {
-              onSwipeRight();
-            } else if (deltaX < 0 && onSwipeLeft) {
-              onSwipeLeft();
-            }
-          } else {
-            // Vertical swipe
-            if (deltaY > 0 && onSwipeDown) {
-              onSwipeDown();
-            } else if (deltaY < 0 && onSwipeUp) {
-              onSwipeUp();
-            }
-          }
+      if ((Math.abs(dx) > threshold || Math.abs(dy) > threshold) && velocity > velocityThreshold) {
+        if (Math.abs(dx) > Math.abs(dy)) {
+          (dx > 0 ? onSwipeRight : onSwipeLeft)?.();
+        } else {
+          (dy > 0 ? onSwipeDown : onSwipeUp)?.();
         }
       }
-
-      setTouchStart(null);
-      setLastTouches(null);
     };
 
-    // Add passive listeners for better performance
-    element.addEventListener('touchstart', handleTouchStart, { passive: true });
-    element.addEventListener('touchmove', handleTouchMove, { passive: true });
-    element.addEventListener('touchend', handleTouchEnd, { passive: true });
+    const cancel = () => {
+      start = null;
+      lastTouches = null;
+    };
 
+    element.addEventListener("touchstart", handleTouchStart, { passive: true });
+    element.addEventListener("touchmove", handleTouchMove, { passive: true });
+    element.addEventListener("touchend", handleTouchEnd, { passive: true });
+    element.addEventListener("touchcancel", cancel, { passive: true });
     return () => {
-      element.removeEventListener('touchstart', handleTouchStart);
-      element.removeEventListener('touchmove', handleTouchMove);
-      element.removeEventListener('touchend', handleTouchEnd);
+      element.removeEventListener("touchstart", handleTouchStart);
+      element.removeEventListener("touchmove", handleTouchMove);
+      element.removeEventListener("touchend", handleTouchEnd);
+      element.removeEventListener("touchcancel", cancel);
     };
-  }, [touchStart, lastTouches, onSwipeLeft, onSwipeRight, onSwipeUp, onSwipeDown, onPinch, threshold, velocityThreshold]);
+  }, []);
 
   return ref;
 };
 
-// Helper function to calculate distance between two touch points
-const getDistance = (touch1: Touch, touch2: Touch): number => {
-  const dx = touch1.clientX - touch2.clientX;
-  const dy = touch1.clientY - touch2.clientY;
-  return Math.sqrt(dx * dx + dy * dy);
-};
+const getDistance = (a: Touch, b: Touch) => Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);

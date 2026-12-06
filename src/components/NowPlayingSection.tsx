@@ -1,11 +1,12 @@
 import { 
   Play, Pause, SkipBack, SkipForward, Volume2, Volume1, VolumeX, 
-  Repeat, Repeat1, Heart, ChevronDown, ChevronUp
+  Repeat, Repeat1, Heart, 
 } from "lucide-react";
 import { canControlVolume } from "@/lib/platform";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Slider } from "@/components/ui/slider";
+import { Switch } from "@/components/ui/switch";
 import { useState, useEffect } from "react";
 import { LyricsDisplay } from "./LyricsDisplay";
 import { useAudio } from "@/contexts/AudioContext";
@@ -63,8 +64,6 @@ export const NowPlayingSection = () => {
   const gestureRef = useGestures({
     onSwipeLeft: nextSong,
     onSwipeRight: previousSong,
-    onSwipeUp: () => setShowLyrics(true),
-    onSwipeDown: () => setShowLyrics(false)
   });
 
   const formatTime = (seconds: number) => {
@@ -242,18 +241,16 @@ export const NowPlayingSection = () => {
               </div>
 
 )}
-              {/* Lyrics Toggle - Smaller and positioned in corner */}
+              {/* Lyrics switch - a deliberate on/off control so it isn't opened by accident */}
               <div className="flex justify-end">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setShowLyrics(!showLyrics)}
-                  className="text-[#F2FCE2]/50 hover:bg-[#1EAEDB]/10 hover:text-[#1EAEDB] px-2 py-1 text-xs h-8 opacity-60 hover:opacity-100 transition-opacity"
-                  title={showLyrics ? "Hide Lyrics" : "Show Lyrics"}
-                >
-                  {showLyrics ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
-                  <span className="ml-1">Lyrics</span>
-                </Button>
+                <label className="flex items-center gap-3 rounded-full border border-white/10 px-4 py-2 text-sm text-[#F2FCE2]/70 cursor-pointer select-none">
+                  <span>Lyrics</span>
+                  <Switch
+                    aria-label="Show lyrics"
+                    checked={showLyrics}
+                    onCheckedChange={setShowLyrics}
+                  />
+                </label>
               </div>
             </div>
           </div>

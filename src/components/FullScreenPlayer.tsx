@@ -6,6 +6,7 @@ import { useState, useEffect } from "react";
 
 import { LyricsDisplay } from "./LyricsDisplay";
 import { useGestures } from "@/hooks/useGestures";
+import { Switch } from "@/components/ui/switch";
 import { useLikedSongs } from "@/hooks/useLikedSongs";
 import { useToast } from "@/components/ui/use-toast";
 
@@ -59,7 +60,6 @@ export const FullScreenPlayer = ({
   const gestureRef = useGestures({
     onSwipeLeft: onNext,
     onSwipeRight: onPrevious,
-    onSwipeUp: () => setShowLyrics(!showLyrics),
     onSwipeDown: onClose,
     threshold: 75,
     velocityThreshold: 0.4
@@ -318,13 +318,10 @@ export const FullScreenPlayer = ({
 
 )}
             {/* Lyrics toggle */}
-            <Button
-              variant="ghost"
-              onClick={() => setShowLyrics(!showLyrics)}
-              className="self-center mb-4 text-white/60 hover:text-white hover:bg-white/10"
-            >
-              {showLyrics ? 'Hide Lyrics' : 'Show Lyrics'}
-            </Button>
+            <label className="self-center mb-4 flex items-center gap-3 rounded-full border border-white/15 px-4 py-2 text-sm text-white/70 cursor-pointer select-none">
+              <span>Lyrics</span>
+              <Switch aria-label="Show lyrics" checked={showLyrics} onCheckedChange={setShowLyrics} />
+            </label>
 
             {/* Lyrics display */}
             {showLyrics && (

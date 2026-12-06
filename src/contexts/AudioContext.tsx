@@ -54,6 +54,7 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const { preloadSongDurations } = useSongDurations();
   
   const audioRef = useRef<HTMLAudioElement>(null);
+  const nextSongRef = useRef<() => void>(() => {});
   const currentSong = songs[currentSongIndex];
 
   // Initialize audio element events
@@ -92,7 +93,7 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         
         if (repeatMode === "all" || !isLastSong) {
           // Continue to next song
-          nextSong();
+          nextSongRef.current();
         } else {
           // End of playlist in "none" mode
           setIsPlaying(false);
@@ -286,10 +287,13 @@ export const AudioProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [currentPlaylist, currentSong, currentSongIndex, isPlaying]);
 
+  nextSongRef.current = nextSong;
+
   const handleProgressChange = useCallback((value: number[]) => {
     const audio = audioRef.current;
     if (audio && duration > 0) {
-      const newTime = (value[0] / 100) * duration;
+      // Never seek onto the very end: that fires "ended" and jumps to another track.
+      const newTime = Math.min((value[0] / 100) * duration, Math.max(0, duration - 1));
       audio.currentTime = newTime;
       setSongProgress(value[0]);
     }
