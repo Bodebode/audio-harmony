@@ -11,6 +11,7 @@
 - [x] Rename the first theme to Default, make About Alkebulan collapsible, and correct the footer wording to "family".
 - [x] Fix opaque artwork hover overlays and invisible Create Account text in Heritage Gold and Gallery Ivory; verify both themes and unchanged Default on mobile and desktop.
 - [x] Replace the browser favicon with the AlkePlay vinyl-record app icon, change the author label to AlkePlay, and remove the unused default Lovable social image.
+- [x] Audit web and native metadata and manifests; replace platform-hosted share URLs with a 1200 × 630 AlkePlay preview on alkeplay.com and add AlkePlay web-install metadata.
 
 # Apple build 8 catalogue and wording audit
 - [x] Disable web purchases and subscription screens temporarily; make the full web catalogue available without a paid tier.
