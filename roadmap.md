@@ -32,8 +32,9 @@
 # Apple resubmission, build 8
 - [x] Demo video re-recorded on build 8 and App Review notes updated; submitted for review.
 - [x] Apple approved build 1.0 (8) on Dec 10, 2026 — submission a747f727-d096-417c-b22f-fe44a83445a2 is eligible for distribution.
-- [ ] Release the approved version in App Store Connect and confirm the public App Store listing.
-- [ ] Declare EU Digital Services Act trader status in App Store Connect (Business → Agreements → Compliance → Digital Services Act) — the 27 EU storefronts stay blocked until this is done.
+- [x] Release the approved version in App Store Connect and confirm the public App Store listing — AlkePlay 1.0 is live and free in the US, UK, Canada, Australia, Japan, Brazil, India, Nigeria and South Africa as of Dec 10, 2026.
+- [x] Declare EU Digital Services Act trader status in App Store Connect — submitted Dec 10, 2026, status "In Review".
+- [ ] Confirm the 27 EU storefronts switch to Available once Apple finishes reviewing the trader declaration.
 - [ ] Declare trader status in Google Play Console at the account level before the Android release (due 1 February 2027).
 
 # Captioned App Store screenshots
