@@ -17,7 +17,7 @@
 - [x] Disable web purchases and subscription screens temporarily; make the full web catalogue available without a paid tier.
 - [x] Remove visible Premium, upgrade, subscription, and price-related account wording from shared iPhone/iPad and web screens.
 - [x] Run 13 platform tests and browser checks; confirm iOS targets iPhone/iPad and no tvOS target exists.
-- [ ] Verify the signed-in profile and playback on physical iPhone/iPad — requires the user's TestFlight installation.
+- [x] Verify the signed-in profile and playback on physical iPhone/iPad — owner played all 12 songs and checked the other features on their phone.
 
 # Android release preparation
 - [x] Hide native digital checkout and upgrade entry points; preserve browser payments (unit tests and simulated native browser checks).
@@ -31,7 +31,8 @@
 
 # Apple resubmission, build 8
 - [x] Demo video re-recorded on build 8 and App Review notes updated; submitted for review.
-- [ ] Await Apple's decision on build 1.0 (8).
+- [x] Apple approved build 1.0 (8) on Dec 10, 2026 — submission a747f727-d096-417c-b22f-fe44a83445a2 is eligible for distribution.
+- [ ] Release the approved version in App Store Connect and confirm the public App Store listing.
 
 # Captioned App Store screenshots
 - [x] Prepare and inspect captioned player and library images at 1290 × 2796 pixels, RGB PNG, with full screens preserved.
