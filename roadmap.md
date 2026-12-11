@@ -26,7 +26,8 @@
 - [x] Repair privacy page and prepare truthful Google Play Data Safety/submission instructions.
 - [x] Verify preview build and native policy behavior; document release blockers.
 - [x] Verify account deletion end-to-end using a disposable signed-in account — signed up, deleted through the Profile dialog, re-login rejected with no session; avatar-folder storage cleanup not exercised (no avatar uploaded).
-- [ ] Build and sign Android AAB and complete Play Console setup — needs local JDK/Android SDK, user's upload keystore and Play Console account.
+- [x] Build and sign the Android app bundle — app-release.aab generated for version 1.0.2, version code 5, on Dec 11, 2026.
+- [ ] Upload app-release.aab to Google Play Console under Production → Create a new release, then send it for review — needs the user's Play Console account.
 - [x] Publish and verify live privacy/deletion URLs — alkeplay.com confirmed serving commit b14ffaa behind a neutral sign-in gate with no price, Premium, or subscription wording.
 
 # Apple resubmission, build 8
