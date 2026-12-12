@@ -6,6 +6,39 @@ interface LyricsDisplayProps {
   songId: number;
 }
 
+// Owner-supplied lyrics without timestamps: do not invent playback cues.
+const igbagboMiLyrics = [
+  "Igbagbo mi nwo iwọ Eledumare,",
+  "Odọ agutan Olọrun",
+  "Jesu Kristi ti we gbogbo ese mi nu",
+  "L'ori igi, agbelebu",
+  "Ogo Iyin ọla ni fun ọ Oluwa",
+  "Oba to wa lati ku fun araye",
+  "Igbala de funwa t'ori agbelebu",
+  "Ogo ni f'oruko re",
+  "Isegun de fun gbogbo eni to gbagbọ",
+  "To si deni atunbi",
+  "Jesu ti Segun gbogbo ipa satani",
+  "Awa ju Asegun lọ",
+  "Ogo Iyin ọla ni fun ọ Oluwa",
+  "Oba to wa lati ku fun araye",
+  "Igbala de funwa t'ori agbelebu",
+  "Ogo ni f'oruko re",
+  "[instrumental solo interlude & drumset break]",
+  "Alare wa onirobinuje mabọ",
+  "Ewa m'omi iye na",
+  "Oluwa fun wa ni isimi Re",
+  "Ayo Re yoo mu wa yọ",
+  "Ogo Iyin ọla ni fun ọ Oluwa",
+  "ọba to wa lati ku fun araye",
+  "Igbala de funwa t'ori agbelebu",
+  "Ogo ni f'orukọ re",
+  "Ogo Iyin ọla ni fun ọ Oluwa",
+  "ọba to wa lati ku fun araye",
+  "Igbala de funwa t'ori agbelebu",
+  "Ogo ni f'orukọ re",
+];
+
 // Lyrics data for all songs
 const lyricsData: Record<number, Array<{ time: number; text: string }>> = {
   1: [ // Alkebulan by Bode Nathaniel
@@ -397,6 +430,20 @@ export const LyricsDisplay = ({ isPlaying, songId }: LyricsDisplayProps) => {
       setCurrentLineIndex(newLineIndex);
     }
   }, [currentTime, currentLineIndex, currentLyrics]);
+
+  if (songId === 13) {
+    return (
+      <div className="h-32 overflow-y-auto bg-black/20 rounded p-4 scrollbar-thin scrollbar-thumb-[#1EAEDB]/50 scrollbar-track-transparent">
+        <div className="space-y-3">
+          {igbagboMiLyrics.map((text, index) => (
+            <p key={index} className="text-center leading-8 text-[#F2FCE2] opacity-70">
+              {text}
+            </p>
+          ))}
+        </div>
+      </div>
+    );
+  }
 
   // Show message if no lyrics available
   if (currentLyrics.length === 0) {

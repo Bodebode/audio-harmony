@@ -31,7 +31,7 @@ export const songs: Song[] = [
   // Grace & Gravity (working title) — newest album, shown first
   {
     id: 13,
-    title: "Igbagbo mi (My Faith)",
+    title: "Igbagbo mi",
     artist: "Bode Nathaniel",
     artwork: igbagboArt.url,
     audioUrl: igbagboAudio.url,

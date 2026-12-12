@@ -5,3 +5,4 @@
 - Delete accounts through an authenticated Edge Function using the validated caller ID only; remove owned storage and associated application data before deleting the Auth user.
 - Keep Android release signing credentials outside the repository and sign through Android Studio or local environment variables.
 - Bind support submission inserts to the authenticated caller, allowing null user IDs only for unauthenticated guests, so supporters cannot attribute submissions to other accounts.
+- Render owner-supplied lyrics without timestamps as manually scrollable text in LyricsDisplay; only use timed highlighting when actual cues are available, to avoid false synchronization.
