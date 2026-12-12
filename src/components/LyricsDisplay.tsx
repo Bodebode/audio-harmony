@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useAudio } from "@/contexts/AudioContext";
 
-import { getActiveLyricIndex, getIgbagboMiActiveIndex, igbagboMiCues } from "@/lib/lyrics";
+import { getActiveLyricIndex, getIgbagboMiActiveIndex, igbagboMiCues, irorunCues } from "@/lib/lyrics";
 export { igbagboMiLyrics } from "@/lib/lyrics";
 
 interface LyricsDisplayProps {
@@ -11,6 +11,7 @@ interface LyricsDisplayProps {
 
 // Lyrics data for all songs
 const lyricsData: Record<number, Array<{ time: number; text: string }>> = {
+  12: irorunCues,
   13: igbagboMiCues,
   1: [ // Alkebulan by Bode Nathaniel
     { time: 0, text: "Alkebulan" },

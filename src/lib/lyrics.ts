@@ -1,5 +1,42 @@
 export interface LyricCue { time: number; text: string }
 
+// Exact words and line-start times supplied by the owner for song 12.
+export const irorunCues: LyricCue[] = [
+  { time: 13.5, text: "I'm tired, are you tired" },
+  { time: 18.8, text: "Never let a situation kill your fire" },
+  { time: 23.8, text: "Stay inspired, what's your inspiration" },
+  { time: 28.8, text: "It's all inside of you, you're your own motivation" },
+  { time: 33.2, text: "Apa lara o, ebi le dani" },
+  { time: 37.8, text: "No matter condition, ola nbo wa dun gan ni" },
+  { time: 42.6, text: "Padi mi stay on Motion, maa lo moto pinpin" },
+  { time: 47.5, text: "T'ori'le aye t'awa yi o ba'kan meji kan ni" },
+  { time: 52.2, text: "Yio r'orun funmi" },
+  { time: 56.6, text: "Yio r'orun funmi" },
+  { time: 61.8, text: "Ni'rin ajo mi, irorun l'obade" },
+  { time: 66.5, text: "Yio r'orun funmi (amin atiwo naa o)" },
+  { time: 71.2, text: "Yio r'orun funmi" },
+  { time: 75.8, text: "Yio r'orun funmi" },
+  { time: 80.6, text: "Ni'rin ajo mi, irorun l'obade" },
+  { time: 85.6, text: "Yio r'orun funmi (amin atiwo naa o)" },
+  { time: 94.9, text: "(Interlude)" },
+  { time: 99.8, text: "Wake up soldier, time for battle" },
+  { time: 104.5, text: "I know it seems like they keep coming, don't get rattled" },
+  { time: 109.3, text: "Eyes on future, see the bigger picture" },
+  { time: 114.4, text: "I know it's hard sometimes but don't fret it gets easier" },
+  { time: 119.3, text: "Irorun igi ni Irorun eye" },
+  { time: 124.8, text: "Ayo mbe l'ona oju l'o le pesi o" },
+  { time: 129.1, text: "So don't worry, cause you'll smile" },
+  { time: 132.9, text: "In time you'll smile (for sure)" },
+  { time: 137.6, text: "Yio r'orun funmi" },
+  { time: 142.3, text: "Yio r'orun funmi" },
+  { time: 147, text: "Ni'rin ajo mi, irorun l'obade" },
+  { time: 151.8, text: "Yio rorun funmi (amin atiwo naa o)" },
+  { time: 156.6, text: "Yio r'orun funmi" },
+  { time: 161.3, text: "Yio r'orun funmi" },
+  { time: 166.1, text: "Nirin ajo mi, irorun l'obade" },
+  { time: 179.1, text: "Yio r'orun funmi (amin atiwo naa o)" },
+];
+
 // Owner-supplied words and cue times for song 13.
 export const igbagboMiLyrics = [
   "Igbagbo mi nwo iwọ Eledumare,",
