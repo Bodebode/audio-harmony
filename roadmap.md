@@ -51,4 +51,4 @@
 
 # Apple Guideline 2.1(b) business-model response
 - [x] Make all native songs and features free, hide remaining native Premium indicators, and prepare iOS build 4.
-- [ ] Upload build 4, replace the review build, and send the six-answer business-model response — requires the user's Mac, Xcode signing and App Store Connect.
+- [ ] Upload build 4, replace the review build, and send the six-answer business-model response — requires the user's Mac, Xcode signing and App Store Connect.- [ ] Add cover artwork for Irorun and Igbagbo mi (waiting on owner's image files)

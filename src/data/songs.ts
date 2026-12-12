@@ -1,3 +1,6 @@
+import irorunAudio from "@/assets/Irorun.mp3.asset.json";
+import igbagboAudio from "@/assets/Igbagbo-Mi.mp3.asset.json";
+
 export interface Song {
   id: number;
   title: string;
@@ -9,13 +12,14 @@ export interface Song {
 }
 
 export const songs: Song[] = [
+  // Alkebulan album
   {
-    id: 1,
-    title: "Alkebulan",
+    id: 12,
+    title: "Irorun",
     artist: "Bode Nathaniel",
-    artwork: "/lovable-uploads/alkebulan-artwork-new.jpeg",
-    audioUrl: "/songs/Alkebulan.mp3",
-    duration: "0:00" // Will be updated by audio element
+    artwork: "/lovable-uploads/alkebulan-artwork-new.jpeg", // Temporary until the owner supplies cover art
+    audioUrl: irorunAudio.url,
+    duration: "0:00"
   },
   {
     id: 9,
@@ -26,20 +30,28 @@ export const songs: Song[] = [
     duration: "0:00"
   },
   {
-    id: 8,
-    title: "Life",
-    artist: "Bode Nathaniel",
-    artwork: "/lovable-uploads/life-artwork.png",
-    audioUrl: "/songs/Life.mp3",
-    duration: "0:00"
-  },
-  {
     id: 5,
     title: "Give Thanks",
     artist: "Bode Nathaniel",
     artwork: "/lovable-uploads/give-thanks-artwork.png",
     audioUrl: "/songs/Give-Thanks.mp3",
     duration: "0:00" // Will be updated by audio element
+  },
+  {
+    id: 1,
+    title: "Alkebulan",
+    artist: "Bode Nathaniel",
+    artwork: "/lovable-uploads/alkebulan-artwork-new.jpeg",
+    audioUrl: "/songs/Alkebulan.mp3",
+    duration: "0:00" // Will be updated by audio element
+  },
+  {
+    id: 8,
+    title: "Life",
+    artist: "Bode Nathaniel",
+    artwork: "/lovable-uploads/life-artwork.png",
+    audioUrl: "/songs/Life.mp3",
+    duration: "0:00"
   },
   {
     id: 4,
@@ -66,15 +78,6 @@ export const songs: Song[] = [
     duration: "0:00" // Will be updated by audio element
   },
   {
-    id: 6,
-    title: "Ma f'ayo fo",
-    artist: "Bode Nathaniel",
-    artwork: "/lovable-uploads/ma-fayo-fo-artwork.png",
-    audioUrl: "/songs/Ma-Fayo-Fo.mp3?v=" + Date.now(),
-    duration: "0:00", // Will be updated by audio element
-    isPremium: true
-  },
-  {
     id: 3,
     title: "Love",
     artist: "Bode Nathaniel",
@@ -84,20 +87,21 @@ export const songs: Song[] = [
     isPremium: true
   },
   {
-    id: 7,
-    title: "Better",
+    id: 6,
+    title: "Ma f'ayo fo",
     artist: "Bode Nathaniel",
-    artwork: "/lovable-uploads/you-make-me-better-artwork.png",
-    audioUrl: "/songs/You-Make-Me-Better.mp3",
+    artwork: "/lovable-uploads/ma-fayo-fo-artwork.png",
+    audioUrl: "/songs/Ma-Fayo-Fo.mp3?v=" + Date.now(),
     duration: "0:00", // Will be updated by audio element
     isPremium: true
   },
+  // New album (title not decided yet)
   {
-    id: 11,
-    title: "Alkebulan Outro",
+    id: 13,
+    title: "Igbagbo mi (My Faith)",
     artist: "Bode Nathaniel",
-    artwork: "/lovable-uploads/alkebulan-outro-artwork.png",
-    audioUrl: "/songs/Alkebulan-Outro.mp3",
+    artwork: "/lovable-uploads/alkebulan-artwork-new.jpeg", // Temporary until the owner supplies cover art
+    audioUrl: igbagboAudio.url,
     duration: "0:00"
   },
 ];
