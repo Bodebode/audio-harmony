@@ -42,3 +42,10 @@ export function getActiveLyricIndex(cues: LyricCue[], currentTime: number): numb
   }
   return -1;
 }
+
+// Owner confirmed song 13's captured taps lag the singing by one lyric line.
+// Keep the original timestamps intact and advance only this song's display.
+export function getIgbagboMiActiveIndex(currentTime: number): number {
+  const capturedIndex = getActiveLyricIndex(igbagboMiCues, currentTime);
+  return capturedIndex < 0 ? -1 : Math.min(capturedIndex + 1, igbagboMiCues.length - 1);
+}

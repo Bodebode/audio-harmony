@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useAudio } from "@/contexts/AudioContext";
 
-import { getActiveLyricIndex, igbagboMiCues } from "@/lib/lyrics";
+import { getActiveLyricIndex, getIgbagboMiActiveIndex, igbagboMiCues } from "@/lib/lyrics";
 export { igbagboMiLyrics } from "@/lib/lyrics";
 
 interface LyricsDisplayProps {
@@ -384,14 +384,21 @@ export const LyricsDisplay = ({ isPlaying, songId }: LyricsDisplayProps) => {
   // Calculate real current time from audio progress
   const currentTime = (songProgress * duration) / 100;
 
-  const currentLineIndex = getActiveLyricIndex(currentLyrics, currentTime);
+  const currentLineIndex = songId === 13
+    ? getIgbagboMiActiveIndex(currentTime)
+    : getActiveLyricIndex(currentLyrics, currentTime);
 
   useEffect(() => {
     const container = containerRef.current;
     const line = activeLineRef.current;
     if (container && line) {
+      // offsetTop values can have different offset parents. Use viewport
+      // rectangles plus the current scroll position to stay in one coordinate space.
+      const lineRect = line.getBoundingClientRect();
+      const containerRect = container.getBoundingClientRect();
       container.scrollTo({
-        top: line.offsetTop - container.offsetTop - container.clientHeight / 2 + line.clientHeight / 2,
+        top: Math.max(0, container.scrollTop + lineRect.top - containerRect.top
+          - container.clientHeight / 2 + lineRect.height / 2),
         behavior: "smooth",
       });
     } else if (container) {

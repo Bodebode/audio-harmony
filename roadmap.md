@@ -53,6 +53,7 @@
 - [x] Make all native songs and features free, hide remaining native Premium indicators, and prepare iOS build 4.
 
 # New songs and album grouping
+- [x] Correct Igbagbo mi's confirmed one-line lag; verify active-line scrolling during normal playback and forward/backward seeking on wide and phone-sized screens.
 - [x] Add "Irorun" (opens Alkebulan) and "Igbagbo mi (My Faith)" with owner-supplied covers; remove "Better" and "Alkebulan Outro".
 - [x] Group the Library by album with "Grace & Gravity" (working title) above "Alkebulan"; verify each album's play button starts and advances within that album.
 - [ ] Confirm the final title for the new album currently labelled "Grace & Gravity".
