@@ -7,7 +7,7 @@ interface LyricsDisplayProps {
 }
 
 // Owner-supplied lyrics without timestamps: do not invent playback cues.
-const igbagboMiLyrics = [
+export const igbagboMiLyrics = [
   "Igbagbo mi nwo iwọ Eledumare,",
   "Odọ agutan Olọrun",
   "Jesu Kristi ti we gbogbo ese mi nu",
