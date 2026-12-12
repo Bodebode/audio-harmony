@@ -6,3 +6,4 @@
 - Keep Android release signing credentials outside the repository and sign through Android Studio or local environment variables.
 - Bind support submission inserts to the authenticated caller, allowing null user IDs only for unauthenticated guests, so supporters cannot attribute submissions to other accounts.
 - Render owner-supplied lyrics without timestamps as manually scrollable text in LyricsDisplay; only use timed highlighting when actual cues are available, to avoid false synchronization.
+- Keep supplied lyric cues in src/lib/lyrics.ts and derive the active line from live playback time; this keeps the timing tool and player consistent and handles backward seeks without stale highlighting.

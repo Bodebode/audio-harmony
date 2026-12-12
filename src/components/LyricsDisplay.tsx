@@ -1,46 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useAudio } from "@/contexts/AudioContext";
+
+import { getActiveLyricIndex, igbagboMiCues } from "@/lib/lyrics";
+export { igbagboMiLyrics } from "@/lib/lyrics";
 
 interface LyricsDisplayProps {
   isPlaying: boolean;
   songId: number;
 }
 
-// Owner-supplied lyrics without timestamps: do not invent playback cues.
-export const igbagboMiLyrics = [
-  "Igbagbo mi nwo iwọ Eledumare,",
-  "Odọ agutan Olọrun",
-  "Jesu Kristi ti we gbogbo ese mi nu",
-  "L'ori igi, agbelebu",
-  "Ogo Iyin ọla ni fun ọ Oluwa",
-  "Oba to wa lati ku fun araye",
-  "Igbala de funwa t'ori agbelebu",
-  "Ogo ni f'oruko re",
-  "Isegun de fun gbogbo eni to gbagbọ",
-  "To si deni atunbi",
-  "Jesu ti Segun gbogbo ipa satani",
-  "Awa ju Asegun lọ",
-  "Ogo Iyin ọla ni fun ọ Oluwa",
-  "Oba to wa lati ku fun araye",
-  "Igbala de funwa t'ori agbelebu",
-  "Ogo ni f'oruko re",
-  "[instrumental solo interlude & drumset break]",
-  "Alare wa onirobinuje mabọ",
-  "Ewa m'omi iye na",
-  "Oluwa fun wa ni isimi Re",
-  "Ayo Re yoo mu wa yọ",
-  "Ogo Iyin ọla ni fun ọ Oluwa",
-  "ọba to wa lati ku fun araye",
-  "Igbala de funwa t'ori agbelebu",
-  "Ogo ni f'orukọ re",
-  "Ogo Iyin ọla ni fun ọ Oluwa",
-  "ọba to wa lati ku fun araye",
-  "Igbala de funwa t'ori agbelebu",
-  "Ogo ni f'orukọ re",
-];
-
 // Lyrics data for all songs
 const lyricsData: Record<number, Array<{ time: number; text: string }>> = {
+  13: igbagboMiCues,
   1: [ // Alkebulan by Bode Nathaniel
     { time: 0, text: "Alkebulan" },
     { time: 5, text: "You're special, don't forget I told you" },
@@ -403,7 +374,8 @@ const lyricsData: Record<number, Array<{ time: number; text: string }>> = {
 };
 
 export const LyricsDisplay = ({ isPlaying, songId }: LyricsDisplayProps) => {
-  const [currentLineIndex, setCurrentLineIndex] = useState(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const activeLineRef = useRef<HTMLParagraphElement>(null);
   const { songProgress, duration } = useAudio();
 
   // Get lyrics for the current song
@@ -412,38 +384,20 @@ export const LyricsDisplay = ({ isPlaying, songId }: LyricsDisplayProps) => {
   // Calculate real current time from audio progress
   const currentTime = (songProgress * duration) / 100;
 
-  // Reset when song changes
-  useEffect(() => {
-    setCurrentLineIndex(0);
-  }, [songId]);
+  const currentLineIndex = getActiveLyricIndex(currentLyrics, currentTime);
 
   useEffect(() => {
-    // Find current line based on time - compatible with older TS versions
-    let newLineIndex = -1;
-    for (let i = currentLyrics.length - 1; i >= 0; i--) {
-      if (currentTime >= currentLyrics[i].time) {
-        newLineIndex = i;
-        break;
-      }
+    const container = containerRef.current;
+    const line = activeLineRef.current;
+    if (container && line) {
+      container.scrollTo({
+        top: line.offsetTop - container.offsetTop - container.clientHeight / 2 + line.clientHeight / 2,
+        behavior: "smooth",
+      });
+    } else if (container) {
+      container.scrollTo({ top: 0 });
     }
-    if (newLineIndex !== -1 && newLineIndex !== currentLineIndex) {
-      setCurrentLineIndex(newLineIndex);
-    }
-  }, [currentTime, currentLineIndex, currentLyrics]);
-
-  if (songId === 13) {
-    return (
-      <div className="h-32 overflow-y-auto bg-black/20 rounded p-4 scrollbar-thin scrollbar-thumb-[#1EAEDB]/50 scrollbar-track-transparent">
-        <div className="space-y-3">
-          {igbagboMiLyrics.map((text, index) => (
-            <p key={index} className="text-center leading-8 text-[#F2FCE2] opacity-70">
-              {text}
-            </p>
-          ))}
-        </div>
-      </div>
-    );
-  }
+  }, [currentLineIndex, songId]);
 
   // Show message if no lyrics available
   if (currentLyrics.length === 0) {
@@ -455,11 +409,13 @@ export const LyricsDisplay = ({ isPlaying, songId }: LyricsDisplayProps) => {
   }
 
   return (
-    <div className="h-32 overflow-y-auto bg-black/20 rounded p-4 scrollbar-thin scrollbar-thumb-[#1EAEDB]/50 scrollbar-track-transparent">
+    <div ref={containerRef} className="relative h-32 overflow-y-auto bg-black/20 rounded p-4 scrollbar-thin scrollbar-thumb-[#1EAEDB]/50 scrollbar-track-transparent">
       <div className="space-y-3">
         {currentLyrics.map((line, index) => (
           <p
             key={index}
+            ref={index === currentLineIndex ? activeLineRef : undefined}
+            aria-current={index === currentLineIndex ? "true" : undefined}
             className={`text-center transition-all duration-300 leading-8 ${
               index === currentLineIndex 
                 ? 'text-[#1EAEDB] font-semibold text-lg scale-105' 
