@@ -1,4 +1,6 @@
 import irorunAudio from "@/assets/Irorun.mp3.asset.json";
+import irorunArt from "@/assets/irorun-artwork.jpg.asset.json";
+import igbagboArt from "@/assets/igbagbo-mi-artwork.jpg.asset.json";
 import igbagboAudio from "@/assets/Igbagbo-Mi.mp3.asset.json";
 
 export interface Song {
@@ -17,7 +19,7 @@ export const songs: Song[] = [
     id: 12,
     title: "Irorun",
     artist: "Bode Nathaniel",
-    artwork: "/lovable-uploads/alkebulan-artwork-new.jpeg", // Temporary until the owner supplies cover art
+    artwork: irorunArt.url,
     audioUrl: irorunAudio.url,
     duration: "0:00"
   },
@@ -100,7 +102,7 @@ export const songs: Song[] = [
     id: 13,
     title: "Igbagbo mi (My Faith)",
     artist: "Bode Nathaniel",
-    artwork: "/lovable-uploads/alkebulan-artwork-new.jpeg", // Temporary until the owner supplies cover art
+    artwork: igbagboArt.url,
     audioUrl: igbagboAudio.url,
     duration: "0:00"
   },
