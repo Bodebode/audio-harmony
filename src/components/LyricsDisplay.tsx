@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useAudio } from "@/contexts/AudioContext";
 
-import { getActiveLyricIndex, getIgbagboMiActiveIndex, igbagboMiCues, irorunCues } from "@/lib/lyrics";
+import { getActiveLyricIndex, getIgbagboMiActiveIndex, getIrorunActiveIndex, igbagboMiCues, irorunCues } from "@/lib/lyrics";
 export { igbagboMiLyrics } from "@/lib/lyrics";
 
 interface LyricsDisplayProps {
@@ -387,7 +387,9 @@ export const LyricsDisplay = ({ isPlaying, songId }: LyricsDisplayProps) => {
 
   const currentLineIndex = songId === 13
     ? getIgbagboMiActiveIndex(currentTime)
-    : getActiveLyricIndex(currentLyrics, currentTime);
+    : songId === 12
+      ? getIrorunActiveIndex(currentTime)
+      : getActiveLyricIndex(currentLyrics, currentTime);
 
   useEffect(() => {
     const container = containerRef.current;
