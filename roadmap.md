@@ -61,6 +61,7 @@
 
 # iPhone 1.1 release
 - [x] Raise the iOS build to version 1.1, build 9, in the Xcode project.
-- [ ] Archive build 9 from the owner's Mac and upload it to App Store Connect.
+- [x] Archive build 9 from the owner's Mac — archive succeeded on Dec 13, 2026.
+- [ ] Upload the 1.1 (9) archive to App Store Connect from the Xcode Organizer.
 - [ ] Create version 1.1 in App Store Connect, select the uploaded build, add "What's New" text, and submit for review.
 - [ ] Re-check App Store search indexing for "AlkePlay".
