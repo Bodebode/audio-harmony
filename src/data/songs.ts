@@ -1,7 +1,3 @@
-import irorunAudio from "@/assets/Irorun.mp3.asset.json";
-import irorunArt from "@/assets/irorun-artwork.jpg.asset.json";
-import igbagboArt from "@/assets/igbagbo-mi-artwork.jpg.asset.json";
-import igbagboAudio from "@/assets/Igbagbo-Mi.mp3.asset.json";
 
 export interface Song {
   id: number;
@@ -33,8 +29,8 @@ export const songs: Song[] = [
     id: 13,
     title: "Igbagbo mi",
     artist: "Bode Nathaniel",
-    artwork: igbagboArt.url,
-    audioUrl: igbagboAudio.url,
+    artwork: "/lovable-uploads/igbagbo-mi-artwork.jpg",
+    audioUrl: "/songs/Igbagbo-Mi.mp3",
     duration: "0:00",
     album: "grace-and-gravity"
   },
@@ -43,8 +39,8 @@ export const songs: Song[] = [
     id: 12,
     title: "Irorun",
     artist: "Bode Nathaniel",
-    artwork: irorunArt.url,
-    audioUrl: irorunAudio.url,
+    artwork: "/lovable-uploads/irorun-artwork.jpg",
+    audioUrl: "/songs/Irorun.mp3",
     duration: "0:00",
     album: "alkebulan"
   },

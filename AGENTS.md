@@ -8,3 +8,4 @@
 - Render owner-supplied lyrics without timestamps as manually scrollable text in LyricsDisplay; only use timed highlighting when actual cues are available, to avoid false synchronization.
 - Keep supplied lyric cues in src/lib/lyrics.ts and derive the active line from live playback time; this keeps the timing tool and player consistent and handles backward seeks without stale highlighting.
 - Apply owner-confirmed lyric alignment corrections per song without modifying captured cue data, and center lines using scroll-container-relative geometry so nested layouts cannot break automatic scrolling.
+- Bundle catalogue audio and artwork under public/ (not CDN asset pointers) so the native apps play them offline from capacitor://localhost.
