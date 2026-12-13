@@ -58,3 +58,9 @@
 - [x] Group the Library by album with "Grace & Gravity" (working title) above "Alkebulan"; verify each album's play button starts and advances within that album.
 - [ ] Confirm the final title for the new album currently labelled "Grace & Gravity".
 - [ ] Add scrolling lyrics for the two new songs if the owner supplies the words.
+
+# iPhone 1.1 release
+- [x] Raise the iOS build to version 1.1, build 9, in the Xcode project.
+- [ ] Archive build 9 from the owner's Mac and upload it to App Store Connect.
+- [ ] Create version 1.1 in App Store Connect, select the uploaded build, add "What's New" text, and submit for review.
+- [ ] Re-check App Store search indexing for "AlkePlay".
