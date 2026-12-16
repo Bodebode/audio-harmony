@@ -57,11 +57,12 @@
 - [x] Add "Irorun" (opens Alkebulan) and "Igbagbo mi (My Faith)" with owner-supplied covers; remove "Better" and "Alkebulan Outro".
 - [x] Group the Library by album with "Grace & Gravity" (working title) above "Alkebulan"; verify each album's play button starts and advances within that album.
 - [ ] Confirm the final title for the new album currently labelled "Grace & Gravity".
-- [ ] Add scrolling lyrics for the two new songs if the owner supplies the words.
+- [x] Add scrolling lyrics for the two new songs — both have owner-supplied timings.
 
 # iPhone 1.1 release
 - [x] Raise the iOS build to version 1.1, build 9, in the Xcode project.
 - [x] Archive build 9 from the owner's Mac — archive succeeded on Dec 13, 2026.
-- [ ] Upload the 1.1 (9) archive to App Store Connect from the Xcode Organizer.
-- [ ] Create version 1.1 in App Store Connect, select the uploaded build, add "What's New" text, and submit for review.
+- [x] Upload 1.1 (9) and release it — "Ready for Distribution" on Dec 13, 2026; its two new songs and covers do not load on iPhone.
+- [x] Pack the two new songs and covers inside the app (public/), with a test that every catalogue file is bundled.
+- [ ] Owner's 1.1.1 (10) still shows the new songs missing — waiting on the owner to confirm their Mac has the bundled files (git pull was likely blocked by local Xcode changes), then rebuild as 1.1.1 build 11 and test on an iPhone before uploading.
 - [ ] Re-check App Store search indexing for "AlkePlay".
