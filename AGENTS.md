@@ -9,3 +9,4 @@
 - Keep supplied lyric cues in src/lib/lyrics.ts and derive the active line from live playback time; this keeps the timing tool and player consistent and handles backward seeks without stale highlighting.
 - Apply owner-confirmed lyric alignment corrections per song without modifying captured cue data, and center lines using scroll-container-relative geometry so nested layouts cannot break automatic scrolling.
 - Bundle catalogue audio and artwork under public/ (not CDN asset pointers) so the native apps play them offline from capacitor://localhost.
+- Verify iOS media with scripts/verify-ios-bundle.sh after resource copying on every Xcode build; compare source, web output, synced resources and built bundle so missing or stale media blocks archiving.
