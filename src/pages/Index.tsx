@@ -1,5 +1,5 @@
 
-import { Navigate } from "react-router-dom";
+import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { canUseWebPayments } from '@/lib/platform';
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/Sidebar";
@@ -16,14 +16,23 @@ import { useAuth } from "@/hooks/useAuth";
 import { usePremium } from "@/hooks/usePremium";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Button } from "@/components/ui/button";
+import { useEffect } from "react";
 import { Crown, Zap, SkipForward, Star, Loader2 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
 
 const Index = () => {
   const { isAuthenticated, loading, isGuest } = useAuth();
   const { isPremiumActive } = usePremium();
   const isMobile = useIsMobile();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    if (loading || !location.hash) return;
+    const frame = requestAnimationFrame(() => {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: "start" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [location.hash, loading]);
 
   // Show loading spinner while checking auth state
   if (loading) {

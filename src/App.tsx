@@ -21,6 +21,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { AudioProvider } from "./contexts/AudioContext";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Settings from "./pages/Settings";
+import Arcade from "./pages/Arcade";
 
 const queryClient = new QueryClient();
 
@@ -57,6 +58,7 @@ const App = () => {
               <Route path="/auth" element={<Auth />} />
               <Route path="/profile" element={<Profile />} />
               <Route path="/settings" element={<Settings />} />
+              <Route path="/arcade" element={<Arcade />} />
               <Route path="/merch" element={<Navigate to="/" replace />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/delete-account" element={<DeleteAccountPage />} />

@@ -66,3 +66,9 @@
 - [x] Pack the two new songs and covers inside the app (public/), with a test that every catalogue file is bundled.
 - [ ] Owner's 1.1.1 (10) still shows the new songs missing — waiting on the owner to confirm their Mac has the bundled files (git pull was likely blocked by local Xcode changes), then rebuild as 1.1.1 build 11 and test on an iPhone before uploading.
 - [ ] Re-check App Store search indexing for "AlkePlay".
+
+# Arcade
+- [x] Add a public Arcade menu entry and /arcade route for guests and signed-in listeners.
+- [x] Add silent Brick Breaker, Connect Four, and Tic-Tac-Toe with touch, keyboard, and computer-opponent controls as appropriate.
+- [x] Add an explicit music-start prompt and compact player that never covers the mobile game controls.
+- [x] Run the game-rule tests and mobile browser checks for gameplay, music continuity, and navigation.

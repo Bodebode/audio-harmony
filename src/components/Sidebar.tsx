@@ -1,6 +1,6 @@
 
-import { PlayCircle, User, Mail, Library, Heart, Crown, ChevronDown, Settings } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { PlayCircle, User, Mail, Library, Heart, Crown, ChevronDown, Settings, Gamepad2 } from "lucide-react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useState } from "react";
 import { canUseWebPayments } from '@/lib/platform';
 import { PremiumBadge } from "./premium/PremiumBadge";
@@ -59,6 +59,7 @@ export const AppSidebar = () => {
   const { isPremiumActive } = usePremium();
   const { isGuest } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   const handlePremiumClick = () => {
@@ -105,7 +106,7 @@ export const AppSidebar = () => {
                         <item.icon className="h-5 w-5 group-hover:scale-110 transition-transform duration-200" />
                         <span className="group-hover:translate-x-1 transition-transform duration-200">{item.title}</span>
                       </Link>
-                    ) : (
+                    ) : location.pathname === "/" ? (
                       <a 
                         href={item.url} 
                         className="flex items-center gap-2 text-white hover:text-[#1EAEDB] font-medium transition-all duration-300"
@@ -113,6 +114,14 @@ export const AppSidebar = () => {
                         <item.icon className="h-5 w-5 group-hover:scale-110 transition-transform duration-200" />
                         <span className="group-hover:translate-x-1 transition-transform duration-200">{item.title}</span>
                       </a>
+                    ) : (
+                      <Link
+                        to={`/${item.url}`}
+                        className="flex items-center gap-2 text-white hover:text-[#1EAEDB] font-medium transition-all duration-300"
+                      >
+                        <item.icon className="h-5 w-5 group-hover:scale-110 transition-transform duration-200" />
+                        <span className="group-hover:translate-x-1 transition-transform duration-200">{item.title}</span>
+                      </Link>
                     )}
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -186,6 +195,18 @@ export const AppSidebar = () => {
                   </Collapsible>
                 </SidebarMenuItem>
                )}
+
+              <SidebarMenuItem className="animate-fade-in" style={{ animationDelay: `${sidebarItems.length * 0.1 + 0.1}s` }}>
+                <SidebarMenuButton className="hover:bg-[#1EAEDB]/20 hover-scale transition-all duration-300 group">
+                  <Link
+                    to="/arcade"
+                    className="flex items-center gap-2 text-white hover:text-[#1EAEDB] font-medium w-full transition-all duration-300"
+                  >
+                    <Gamepad2 className="h-5 w-5 group-hover:scale-110 transition-transform duration-200" />
+                    <span className="group-hover:translate-x-1 transition-transform duration-200">Arcade</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
                
                {/* Support the Artist Section */}
                {canUseWebPayments() && <SidebarMenuItem className="animate-fade-in mt-2" style={{ animationDelay: `${sidebarItems.length * 0.1 + 0.1}s` }}>
