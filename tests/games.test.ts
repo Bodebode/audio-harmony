@@ -14,7 +14,9 @@ import {
 import {
   circleTouchesRect,
   createBreakerBricks,
+  getBrickBreakerLevelConfig,
   getPaddleBounceVelocity,
+  hitBreakerBrick,
 } from '../src/lib/games/brickBreaker';
 
 describe('Tic-Tac-Toe', () => {
@@ -34,6 +36,16 @@ describe('Tic-Tac-Toe', () => {
     expect(chooseTicTacToeMove(board)).toBe(4);
     expect(board.every(cell => cell === null)).toBe(true);
     expect(chooseTicTacToeMove(Array(9).fill('X'))).toBeNull();
+  });
+
+  it('plays optimally on hard difficulty and leaves openings on easy difficulty', () => {
+    // Opposite-corner fork trap: X at 0 and 8, O at 4. Hard must play an edge (1, 3, 5, or 7) to avoid a fork.
+    const forkBoard = ['X', null, null, null, 'O', null, null, null, 'X'];
+    expect([1, 3, 5, 7]).toContain(chooseTicTacToeMove(forkBoard, 'O', 'hard'));
+
+    // Easy does not block an immediate player win on 2 when 1 is open
+    const easyBoard = ['X', 'X', null, null, null, null, null, null, null];
+    expect(chooseTicTacToeMove(easyBoard, 'O', 'easy')).not.toBe(2);
   });
 });
 
@@ -83,6 +95,20 @@ describe('Connect Four', () => {
     for (let column = 0; column < 3; column += 1) block[5][column] = 1;
     expect(chooseConnectFourMove(block)).toBe(3);
   });
+
+  it('scales Connect Four computer strength across easy, medium, and hard', () => {
+    // On easy, the computer does not block an immediate player threat
+    const threat = createConnectFourBoard();
+    for (let column = 0; column < 3; column += 1) threat[5][column] = 1;
+    expect(chooseConnectFourMove(threat, 2, 'easy')).not.toBe(3);
+
+    // On hard, the computer avoids dropping in a column that hands the player an immediate win above it
+    const trap = createConnectFourBoard();
+    // Player 1 has row 4 cols 0,1,2 ready if col 3 row 5 is filled
+    trap[5][0] = 2; trap[5][1] = 2; trap[5][2] = 1;
+    trap[4][0] = 1; trap[4][1] = 1; trap[4][2] = 1;
+    expect(chooseConnectFourMove(trap, 2, 'hard')).not.toBe(3);
+  });
 });
 
 describe('Brick Breaker', () => {
@@ -92,6 +118,27 @@ describe('Brick Breaker', () => {
     expect(bricks.every(brick => brick.alive && brick.width > 0)).toBe(true);
     expect(bricks[0].y).toBe(44);
     expect(bricks[27].row).toBe(3);
+  });
+
+  it('scales Brick Breaker speed, paddle width, and multi-hit bricks on higher levels', () => {
+    const level1 = getBrickBreakerLevelConfig(1);
+    const level3 = getBrickBreakerLevelConfig(3);
+    const level8 = getBrickBreakerLevelConfig(8);
+    expect(level3.ballSpeed).toBeGreaterThan(level1.ballSpeed);
+    expect(level3.paddleWidth).toBeLessThan(level1.paddleWidth);
+    expect(level8.paddleWidth).toBeGreaterThanOrEqual(72);
+    expect(level8.ballSpeed).toBeLessThanOrEqual(9.2);
+
+    const level2Bricks = createBreakerBricks(2);
+    expect(level2Bricks.length).toBe(35);
+    expect(level2Bricks.some(brick => brick.hits === 2)).toBe(true);
+
+    const toughBrick = { ...level2Bricks[0] };
+    expect(hitBreakerBrick(toughBrick)).toBe(10);
+    expect(toughBrick.alive).toBe(true);
+    expect(toughBrick.hits).toBe(1);
+    expect(hitBreakerBrick(toughBrick)).toBe(20);
+    expect(toughBrick.alive).toBe(false);
   });
 
   it('bounces upward and steers according to the paddle contact point', () => {

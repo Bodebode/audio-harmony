@@ -7,30 +7,41 @@ import {
   BreakerBrick,
   circleTouchesRect,
   createBreakerBricks,
+  getBrickBreakerLevelConfig,
   getPaddleBounceVelocity,
+  hitBreakerBrick,
 } from "@/lib/games/brickBreaker";
 
-type GameStatus = "ready" | "playing" | "paused" | "won" | "lost";
+type GameStatus = "ready" | "playing" | "paused" | "level-clear" | "lost";
 interface Ball { x: number; y: number; vx: number; vy: number; radius: number }
-interface GameState { ball: Ball; paddleX: number; bricks: BreakerBrick[] }
+interface GameState { level: number; ball: Ball; paddleX: number; paddleWidth: number; ballSpeed: number; bricks: BreakerBrick[] }
 
-const PADDLE_WIDTH = 112;
 const PADDLE_HEIGHT = 12;
 const PADDLE_Y = BRICK_BREAKER_HEIGHT - 30;
 
-function createBall(): Ball {
-  return { x: BRICK_BREAKER_WIDTH / 2, y: BRICK_BREAKER_HEIGHT - 58, vx: 3.6, vy: -5.2, radius: 7 };
+function createBall(speed: number): Ball {
+  const launch = getPaddleBounceVelocity(0.42, speed);
+  return { x: BRICK_BREAKER_WIDTH / 2, y: BRICK_BREAKER_HEIGHT - 58, vx: launch.x, vy: launch.y, radius: 7 };
 }
 
-function createGame(): GameState {
-  return { ball: createBall(), paddleX: (BRICK_BREAKER_WIDTH - PADDLE_WIDTH) / 2, bricks: createBreakerBricks() };
+function createGame(level = 1): GameState {
+  const config = getBrickBreakerLevelConfig(level);
+  return {
+    level: config.level,
+    ball: createBall(config.ballSpeed),
+    paddleX: (BRICK_BREAKER_WIDTH - config.paddleWidth) / 2,
+    paddleWidth: config.paddleWidth,
+    ballSpeed: config.ballSpeed,
+    bricks: createBreakerBricks(config.level),
+  };
 }
 
 export const BrickBreakerGame = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const gameRef = useRef<GameState>(createGame());
+  const gameRef = useRef<GameState>(createGame(1));
   const livesRef = useRef(3);
   const [status, setStatus] = useState<GameStatus>("ready");
+  const [level, setLevel] = useState(1);
   const [score, setScore] = useState(0);
   const [lives, setLives] = useState(3);
 
@@ -56,10 +67,18 @@ export const BrickBreakerGame = () => {
     game.bricks.filter(brick => brick.alive).forEach(brick => {
       context.fillStyle = brick.row % 2 === 0 ? primary : gold;
       context.fillRect(brick.x, brick.y, brick.width, brick.height);
+      if (brick.hits > 1) {
+        context.strokeStyle = foreground;
+        context.lineWidth = 2;
+        context.strokeRect(brick.x + 1, brick.y + 1, brick.width - 2, brick.height - 2);
+        context.fillStyle = foreground;
+        const pipWidth = brick.hits >= 3 ? 22 : 12;
+        context.fillRect(brick.x + (brick.width - pipWidth) / 2, brick.y + brick.height / 2 - 2, pipWidth, 4);
+      }
     });
 
     context.fillStyle = foreground;
-    context.fillRect(game.paddleX, PADDLE_Y, PADDLE_WIDTH, PADDLE_HEIGHT);
+    context.fillRect(game.paddleX, PADDLE_Y, game.paddleWidth, PADDLE_HEIGHT);
     context.beginPath();
     context.arc(game.ball.x, game.ball.y, game.ball.radius, 0, Math.PI * 2);
     context.fillStyle = primary;
@@ -67,20 +86,33 @@ export const BrickBreakerGame = () => {
   }, []);
 
   const resetBall = () => {
-    gameRef.current.ball = createBall();
-    gameRef.current.paddleX = (BRICK_BREAKER_WIDTH - PADDLE_WIDTH) / 2;
+    const game = gameRef.current;
+    game.ball = createBall(game.ballSpeed);
+    game.paddleX = (BRICK_BREAKER_WIDTH - game.paddleWidth) / 2;
   };
 
   const reset = () => {
-    gameRef.current = createGame();
+    gameRef.current = createGame(1);
     livesRef.current = 3;
+    setLevel(1);
     setLives(3);
     setScore(0);
     setStatus("ready");
   };
 
+  const startNextLevel = () => {
+    const nextLevel = gameRef.current.level + 1;
+    gameRef.current = createGame(nextLevel);
+    setLevel(nextLevel);
+    setStatus("playing");
+  };
+
   const start = () => {
-    if (status === "won" || status === "lost") {
+    if (status === "level-clear") {
+      startNextLevel();
+      return;
+    }
+    if (status === "lost") {
       reset();
     }
     setStatus("playing");
@@ -113,20 +145,21 @@ export const BrickBreakerGame = () => {
         ball.vy = Math.abs(ball.vy);
       }
 
-      const paddle = { x: game.paddleX, y: PADDLE_Y, width: PADDLE_WIDTH, height: PADDLE_HEIGHT };
+      const paddle = { x: game.paddleX, y: PADDLE_Y, width: game.paddleWidth, height: PADDLE_HEIGHT };
       if (ball.vy > 0 && circleTouchesRect(ball, paddle)) {
         ball.y = PADDLE_Y - ball.radius;
-        const velocity = getPaddleBounceVelocity((ball.x - (game.paddleX + PADDLE_WIDTH / 2)) / (PADDLE_WIDTH / 2));
+        const offset = (ball.x - (game.paddleX + game.paddleWidth / 2)) / (game.paddleWidth / 2);
+        const velocity = getPaddleBounceVelocity(offset, game.ballSpeed);
         ball.vx = velocity.x;
         ball.vy = velocity.y;
       }
 
       for (const brick of game.bricks) {
         if (!brick.alive || !circleTouchesRect(ball, brick)) continue;
-        brick.alive = false;
+        const points = hitBreakerBrick(brick);
         ball.vy = -ball.vy;
-        setScore(current => current + 10);
-        if (game.bricks.every(item => !item.alive)) setStatus("won");
+        setScore(current => current + points);
+        if (game.bricks.every(item => !item.alive)) setStatus("level-clear");
         break;
       }
 
@@ -153,8 +186,9 @@ export const BrickBreakerGame = () => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const rect = canvas.getBoundingClientRect();
+    const paddleWidth = gameRef.current.paddleWidth;
     const x = (clientX - rect.left) * (BRICK_BREAKER_WIDTH / rect.width);
-    gameRef.current.paddleX = Math.max(0, Math.min(BRICK_BREAKER_WIDTH - PADDLE_WIDTH, x - PADDLE_WIDTH / 2));
+    gameRef.current.paddleX = Math.max(0, Math.min(BRICK_BREAKER_WIDTH - paddleWidth, x - paddleWidth / 2));
     if (status !== "playing") draw();
   };
 
@@ -162,7 +196,8 @@ export const BrickBreakerGame = () => {
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
       const direction = event.key === "ArrowLeft" ? -1 : 1;
-      gameRef.current.paddleX = Math.max(0, Math.min(BRICK_BREAKER_WIDTH - PADDLE_WIDTH, gameRef.current.paddleX + direction * 34));
+      const paddleWidth = gameRef.current.paddleWidth;
+      gameRef.current.paddleX = Math.max(0, Math.min(BRICK_BREAKER_WIDTH - paddleWidth, gameRef.current.paddleX + direction * 34));
       if (status !== "playing") draw();
     } else if (event.key === " ") {
       event.preventDefault();
@@ -172,16 +207,17 @@ export const BrickBreakerGame = () => {
   };
 
   const statusText = status === "ready" ? (lives < 3 ? `${lives} ${lives === 1 ? "life" : "lives"} left — tap to continue.` : "Tap the game or press Start.")
-    : status === "playing" ? "Clear every brick."
+    : status === "playing" ? (level > 1 ? `Level ${level} — bordered bricks take extra hits.` : "Clear every brick.")
     : status === "paused" ? "Game paused."
-    : status === "won" ? "You cleared the wall!"
-    : "Game over — try again.";
+    : status === "level-clear" ? `Level ${level} cleared! Ready for Level ${level + 1}.`
+    : `Game over on Level ${level} — try again.`;
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-3 text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
         <p className="text-muted-foreground" aria-live="polite">{statusText}</p>
         <div className="flex shrink-0 gap-3 text-xs text-muted-foreground">
+          <span>Level <strong className="text-foreground">{level}</strong></span>
           <span>Score <strong className="text-foreground">{score}</strong></span>
           <span>Lives <strong className="text-foreground">{lives}</strong></span>
         </div>
@@ -198,7 +234,7 @@ export const BrickBreakerGame = () => {
         onPointerDown={event => {
           event.currentTarget.setPointerCapture(event.pointerId);
           movePaddle(event.clientX);
-          if (status === "ready" || status === "paused") start();
+          if (status === "ready" || status === "paused" || status === "level-clear") start();
         }}
         onPointerMove={event => {
           if (event.pointerType === "mouse" || event.buttons > 0) movePaddle(event.clientX);
@@ -210,7 +246,7 @@ export const BrickBreakerGame = () => {
           <Button variant="outline" size="sm" onClick={reset}><RotateCcw className="h-4 w-4" /> Reset</Button>
           <Button size="sm" onClick={() => status === "playing" ? setStatus("paused") : start()}>
             {status === "playing" ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-            {status === "playing" ? "Pause" : status === "paused" ? "Resume" : status === "won" || status === "lost" ? "Play again" : "Start"}
+            {status === "playing" ? "Pause" : status === "paused" ? "Resume" : status === "level-clear" ? "Next level" : status === "lost" ? "Play again" : "Start"}
           </Button>
         </div>
       </div>
