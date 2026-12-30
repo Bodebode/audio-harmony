@@ -28,8 +28,8 @@
 - [x] Verify account deletion end-to-end using a disposable signed-in account — signed up, deleted through the Profile dialog, re-login rejected with no session; avatar-folder storage cleanup not exercised (no avatar uploaded).
 - [x] Build and sign the Android app bundle — app-release.aab generated for version 1.0.2, version code 5, on Dec 11, 2026.
 - [x] Increase Android version code to 6 after Google Play rejected the duplicate code 5; retain version name 1.0.2 and verify the release test.
-- [ ] Rebuild and sign the version-code-6 bundle on the owner's computer using the existing upload key — requires the user's Android Studio and signing credentials.
-- [ ] Upload app-release.aab to Google Play Console under Production → Create a new release, then send it for review — needs the user's Play Console account.
+- [x] Rebuild and sign the Android bundle on the owner's computer using the existing upload key.
+- [x] Upload app-release.aab to Google Play Console under Production → Create a new release, then send it for review.
 - [x] Publish and verify live privacy/deletion URLs — alkeplay.com confirmed serving commit b14ffaa behind a neutral sign-in gate with no price, Premium, or subscription wording.
 
 # Apple resubmission, build 8
@@ -72,3 +72,8 @@
 - [x] Add silent Brick Breaker, Connect Four, and Tic-Tac-Toe with touch, keyboard, and computer-opponent controls as appropriate.
 - [x] Add an explicit music-start prompt and compact player that never covers the mobile game controls.
 - [x] Run the game-rule tests and mobile browser checks for gameplay, music continuity, and navigation.
+
+# Android 1.1.2 release
+- [x] Raise Android version code to 7 and version name to 1.1.2 in the repository, with the release test updated.
+- [x] Owner uploaded and submitted the 7 (1.1.2) bundle to Google Play Production on Dec 30, 2026 — quick checks running, then review.
+- [ ] Confirm the 7 (1.1.2) release is approved and live, and that Irorun, Igbagbo mi, their covers, and Arcade work on a phone.
