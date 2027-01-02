@@ -81,3 +81,7 @@
 # Arcade next-level controls
 - [x] Extend next-level, replay, and final-level controls to Connect Four and the cleared-stage games.
 - [x] Test progression limits and check the controls in desktop and phone-sized previews using completed-stage fixtures; exercise actual Connect Four winning moves and computer replies.
+
+# Arcade thumbstick controls
+- [x] Add shared thumbstick to Maze Chase, Snake, Block Drop, and 2048 with safe release and keyboard support.
+- [x] Test direction selection, holding, release, cancellation, and phone-sized layout.

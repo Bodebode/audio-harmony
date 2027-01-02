@@ -3,7 +3,7 @@ import { Pause, Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ARCADE_MAX_LEVEL, Direction, getSwipeDirection } from "@/lib/games/shared";
 import { createSnakeGame, queueSnakeDirection, SNAKE_SIZE, stepSnake } from "@/lib/games/snake";
-import { CompletedLevelControls, DirectionPad, GameStats, getKeyDirection } from "./GameControls";
+import { CompletedLevelControls, Thumbstick, GameStats, getKeyDirection } from "./GameControls";
 import { readGameColors } from "./gameTheme";
 
 type Status = "ready" | "playing" | "paused" | "level-clear" | "lost" | "won";
@@ -92,7 +92,7 @@ export const SnakeGame = () => {
     queueSnakeDirection(gameRef.current, direction);
   };
 
-  const statusText = status === "ready" ? "Press Start, then steer with swipes, the arrows, or the buttons."
+  const statusText = status === "ready" ? "Press Start, then steer with swipes, the arrows, or the thumbstick."
     : status === "playing" ? `Collect ${gameRef.current.target} notes to clear Level ${level}.`
     : status === "paused" ? "Game paused."
     : status === "level-clear" ? `Level ${level} cleared! Ready for Level ${level + 1}.`
@@ -132,7 +132,7 @@ export const SnakeGame = () => {
           if (direction) steer(direction);
         }}
       />
-      <DirectionPad onDirection={steer} label="Snake direction" />
+      <Thumbstick disabled={status === "lost" || status === "won" || status === "level-clear"} onDirection={steer} label="Snake direction" />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-muted-foreground">Avoid the walls, blocks, and your own tail. No sound effects.</p>
         {status === "level-clear" || status === "won" ? <CompletedLevelControls level={level} onNext={start} onReplay={replayLevel} /> : <div className="flex gap-2">

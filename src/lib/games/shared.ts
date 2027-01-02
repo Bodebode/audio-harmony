@@ -56,3 +56,15 @@ export function getSwipeDirection(dx: number, dy: number, threshold = 24): Direc
   if (Math.abs(dx) > Math.abs(dy)) return dx > 0 ? "right" : "left";
   return dy > 0 ? "down" : "up";
 }
+
+/** A small neutral zone prevents accidental moves while resting a thumb. */
+export function getThumbstickInput(dx: number, dy: number, radius = 48): Point & { direction: Direction | null } {
+  const distance = Math.hypot(dx, dy);
+  const scale = distance > radius ? radius / distance : 1;
+  return { x: dx * scale, y: dy * scale, direction: distance < 12 ? null : getSwipeDirection(dx, dy, 0) };
+}
+
+/** Block Drop repeats translation, but never spins a held-up block continuously. */
+export function shouldRepeatThumbstick(direction: Direction | null, repeat: boolean): boolean {
+  return repeat && direction !== null && direction !== "up";
+}

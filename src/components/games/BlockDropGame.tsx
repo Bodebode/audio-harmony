@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, ChevronsDown, Pause, Play, RotateCcw, RotateCw } from "lucide-react";
+import { ArrowLeft, ChevronsDown, Pause, Play, RotateCcw, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ARCADE_MAX_LEVEL } from "@/lib/games/shared";
 import {
@@ -21,7 +21,7 @@ import {
   rotateBlockPiece,
   spawnBlockPiece,
 } from "@/lib/games/blockDrop";
-import { GameStats } from "./GameControls";
+import { GameStats, Thumbstick } from "./GameControls";
 import { readGameColors } from "./gameTheme";
 
 type Status = "ready" | "playing" | "paused" | "lost";
@@ -177,12 +177,12 @@ export const BlockDropGame = () => {
           </div>
         </div>
       </div>
-      <div className="flex justify-center gap-2" role="group" aria-label="Block Drop controls">
-        {control("Move left", "left", ArrowLeft)}
-        {control("Turn block", "rotate", RotateCw)}
-        {control("Move right", "right", ArrowRight)}
-        {control("Move down", "down", ArrowDown)}
-        {control("Drop block", "drop", ChevronsDown)}
+      <div className="flex flex-wrap items-center justify-center gap-4" role="group" aria-label="Block Drop controls">
+        <Thumbstick label="Block Drop direction" disabled={status !== "playing"} repeat onDirection={direction => act(direction === "up" ? "rotate" : direction)} />
+        <div className="flex gap-2">
+          {control("Turn block", "rotate", RotateCw)}
+          {control("Drop block", "drop", ChevronsDown)}
+        </div>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-muted-foreground">Arrow keys move, Up turns, Space drops. No sound effects.</p>

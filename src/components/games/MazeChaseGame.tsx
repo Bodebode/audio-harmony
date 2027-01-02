@@ -3,7 +3,7 @@ import { Pause, Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ARCADE_MAX_LEVEL, Direction, getSwipeDirection } from "@/lib/games/shared";
 import { createMazeChase, MAZE_SIZE, MazeActor, setMazeDirection, stepMazeChase } from "@/lib/games/mazeChase";
-import { CompletedLevelControls, DirectionPad, GameStats, getKeyDirection } from "./GameControls";
+import { CompletedLevelControls, Thumbstick, GameStats, getKeyDirection } from "./GameControls";
 import { readGameColors } from "./gameTheme";
 
 type Status = "ready" | "playing" | "paused" | "level-clear" | "lost" | "won";
@@ -191,10 +191,10 @@ export const MazeChaseGame = () => {
         }}
       />
       {status !== "lost" && status !== "won" && status !== "level-clear" && (
-        <DirectionPad onDirection={steer} label="Maze Chase direction" />
+        <Thumbstick onDirection={steer} label="Maze Chase direction" />
       )}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-muted-foreground">Swipe, use the arrows, or tap the buttons. No sound effects.</p>
+        <p className="text-xs text-muted-foreground">Swipe, use the arrows, or slide the thumbstick. No sound effects.</p>
         {status === "level-clear" || status === "won" ? <CompletedLevelControls level={level} onNext={start} onReplay={replayLevel} /> : <div className="flex gap-2">
           <Button variant="outline" size="sm" onClick={reset}><RotateCcw className="h-4 w-4" /> Reset</Button>
           <Button size="sm" onClick={() => status === "playing" ? setStatus("paused") : start()}>
