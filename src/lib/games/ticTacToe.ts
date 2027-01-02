@@ -3,6 +3,9 @@ export type TicTacToeCell = TicTacToeMark | null;
 export type TicTacToeBoard = TicTacToeCell[];
 export type TicTacToeDifficulty = "easy" | "medium" | "hard" | number;
 
+export const TIC_TAC_TOE_SIZE = 5;
+export const TIC_TAC_TOE_WIN_LENGTH = 4;
+
 /** Levels run 1–7; the older names map onto the matching strength. */
 export function getTicTacToeLevel(difficulty: TicTacToeDifficulty): number {
   if (difficulty === "easy") return 2;
@@ -11,49 +14,100 @@ export function getTicTacToeLevel(difficulty: TicTacToeDifficulty): number {
   return Math.max(1, Math.min(7, Math.floor(difficulty)));
 }
 
-export const TIC_TAC_TOE_LINES = [
-  [0, 1, 2], [3, 4, 5], [6, 7, 8],
-  [0, 3, 6], [1, 4, 7], [2, 5, 8],
-  [0, 4, 8], [2, 4, 6],
-] as const;
+function buildLines(): number[][] {
+  const lines: number[][] = [];
+  const directions = [[0, 1], [1, 0], [1, 1], [1, -1]];
+
+  for (let row = 0; row < TIC_TAC_TOE_SIZE; row += 1) {
+    for (let column = 0; column < TIC_TAC_TOE_SIZE; column += 1) {
+      for (const [rowStep, columnStep] of directions) {
+        const endRow = row + rowStep * (TIC_TAC_TOE_WIN_LENGTH - 1);
+        const endColumn = column + columnStep * (TIC_TAC_TOE_WIN_LENGTH - 1);
+        if (endRow < 0 || endRow >= TIC_TAC_TOE_SIZE || endColumn < 0 || endColumn >= TIC_TAC_TOE_SIZE) continue;
+        lines.push(Array.from({ length: TIC_TAC_TOE_WIN_LENGTH }, (_, offset) =>
+          (row + rowStep * offset) * TIC_TAC_TOE_SIZE + column + columnStep * offset,
+        ));
+      }
+    }
+  }
+  return lines;
+}
+
+export const TIC_TAC_TOE_LINES = buildLines();
 
 export function createTicTacToeBoard(): TicTacToeBoard {
-  return Array<TicTacToeCell>(9).fill(null);
+  return Array<TicTacToeCell>(TIC_TAC_TOE_SIZE * TIC_TAC_TOE_SIZE).fill(null);
 }
 
 export function getTicTacToeWinner(board: TicTacToeBoard) {
   for (const line of TIC_TAC_TOE_LINES) {
-    const [a, b, c] = line;
-    const mark = board[a];
-    if (mark && mark === board[b] && mark === board[c]) {
+    const mark = board[line[0]];
+    if (mark && line.every(index => board[index] === mark)) {
       return { mark, line: [...line] };
     }
   }
   return null;
 }
 
-function minimaxTicTacToe(
-  board: TicTacToeBoard,
-  depth: number,
-  maximizing: boolean,
-  computer: TicTacToeMark,
-  maxDepth = 9,
-): number {
-  const opponent: TicTacToeMark = computer === "O" ? "X" : "O";
-  const winner = getTicTacToeWinner(board);
-  if (winner?.mark === computer) return 10 - depth;
-  if (winner?.mark === opponent) return depth - 10;
-  if (board.every(cell => cell !== null) || depth >= maxDepth) return 0;
+function getAvailable(board: TicTacToeBoard): number[] {
+  return board.map((cell, index) => cell ? -1 : index).filter(index => index >= 0);
+}
 
-  let best = maximizing ? Number.NEGATIVE_INFINITY : Number.POSITIVE_INFINITY;
-  for (let index = 0; index < board.length; index += 1) {
-    if (board[index] !== null) continue;
-    board[index] = maximizing ? computer : opponent;
-    const score = minimaxTicTacToe(board, depth + 1, !maximizing, computer, maxDepth);
-    board[index] = null;
-    best = maximizing ? Math.max(best, score) : Math.min(best, score);
+function findWinningMoves(board: TicTacToeBoard, mark: TicTacToeMark): number[] {
+  return getAvailable(board).filter(index => {
+    const next = [...board];
+    next[index] = mark;
+    return getTicTacToeWinner(next)?.mark === mark;
+  });
+}
+
+const LINE_SCORES = [0, 2, 14, 80, 10000];
+
+function evaluateBoard(board: TicTacToeBoard, computer: TicTacToeMark): number {
+  const opponent: TicTacToeMark = computer === "O" ? "X" : "O";
+  let score = 0;
+  for (const line of TIC_TAC_TOE_LINES) {
+    const own = line.filter(index => board[index] === computer).length;
+    const other = line.filter(index => board[index] === opponent).length;
+    if (own > 0 && other > 0) continue;
+    if (own > 0) score += LINE_SCORES[own];
+    if (other > 0) score -= LINE_SCORES[other];
   }
-  return best;
+  return score;
+}
+
+function chooseStrategicMove(board: TicTacToeBoard, computer: TicTacToeMark, level: number): number | null {
+  const opponent: TicTacToeMark = computer === "O" ? "X" : "O";
+  const available = getAvailable(board);
+  const scored = available.map(index => {
+    const next = [...board];
+    next[index] = computer;
+    let score = evaluateBoard(next, computer);
+    if (index === Math.floor(board.length / 2)) score += 8;
+
+    if (level >= 5) {
+      const ownThreats = findWinningMoves(next, computer).length;
+      const opponentThreats = findWinningMoves(next, opponent).length;
+      score += ownThreats * 180;
+      score -= opponentThreats * 500;
+      if (level >= 6 && ownThreats > 1) score += 600;
+    }
+
+    if (level >= 7) {
+      // Look one reply ahead without searching the whole 25-cell game tree.
+      let weakestReply = 0;
+      for (const reply of getAvailable(next)) {
+        const afterReply = [...next];
+        afterReply[reply] = opponent;
+        weakestReply = Math.min(weakestReply, evaluateBoard(afterReply, computer));
+      }
+      score += weakestReply * 0.35;
+    }
+    return { index, score };
+  });
+
+  scored.sort((a, b) => b.score - a.score || a.index - b.index);
+  return scored[0]?.index ?? null;
 }
 
 export function chooseTicTacToeMove(
@@ -61,49 +115,27 @@ export function chooseTicTacToeMove(
   computer: TicTacToeMark = "O",
   difficulty: TicTacToeDifficulty = "medium",
 ): number | null {
-  const available = board.map((cell, index) => cell ? -1 : index).filter(index => index >= 0);
+  const available = getAvailable(board);
   if (available.length === 0) return null;
 
   const level = getTicTacToeLevel(difficulty);
   const opponent: TicTacToeMark = computer === "O" ? "X" : "O";
-  const findWinningMove = (mark: TicTacToeMark) => available.find(index => {
-    const next = [...board];
-    next[index] = mark;
-    return getTicTacToeWinner(next)?.mark === mark;
-  });
+  const winningMove = findWinningMoves(board, computer)[0];
 
-  if (level >= 2) {
-    const winningMove = findWinningMove(computer);
-    if (winningMove !== undefined) return winningMove;
+  if (level === 1) {
+    return available.find(index => index !== winningMove) ?? available[0];
   }
 
+  if (level >= 2 && winningMove !== undefined) return winningMove;
+
   if (level >= 3) {
-    const blockingMove = findWinningMove(opponent);
+    const blockingMove = findWinningMoves(board, opponent)[0];
     if (blockingMove !== undefined) return blockingMove;
   }
 
-  if (level <= 3) {
-    const filled = board.filter(cell => cell !== null).length;
-    const order = [1, 3, 5, 7, 0, 2, 6, 8, 4].filter(index => available.includes(index));
-    return order[filled % order.length] ?? available[0];
-  }
+  if (level >= 4) return chooseStrategicMove(board, computer, level);
 
-  if (level >= 5) {
-    const maxDepth = level === 5 ? 2 : level === 6 ? 4 : 9;
-    const copy = [...board];
-    let bestMove = available[0];
-    let bestScore = Number.NEGATIVE_INFINITY;
-    for (const index of [4, 0, 2, 6, 8, 1, 3, 5, 7].filter(cell => available.includes(cell))) {
-      copy[index] = computer;
-      const score = minimaxTicTacToe(copy, 0, false, computer, maxDepth);
-      copy[index] = null;
-      if (score > bestScore) {
-        bestScore = score;
-        bestMove = index;
-      }
-    }
-    return bestMove;
-  }
-
-  return [4, 0, 2, 6, 8, 1, 3, 5, 7].find(index => available.includes(index)) ?? null;
+  const centre = Math.floor(board.length / 2);
+  if (available.includes(centre)) return centre;
+  return available[0];
 }

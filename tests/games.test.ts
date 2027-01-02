@@ -19,33 +19,46 @@ import {
   hitBreakerBrick,
 } from '../src/lib/games/brickBreaker';
 
-describe('Tic-Tac-Toe', () => {
-  it('detects a winning line and a draw board', () => {
-    const board = ['X', 'X', 'X', null, 'O', null, 'O', null, null] as const;
-    expect(getTicTacToeWinner([...board])?.line).toEqual([0, 1, 2]);
-    expect(getTicTacToeWinner(['X', 'O', 'X', 'X', 'O', 'O', 'O', 'X', 'X'])).toBeNull();
+describe('Four to Win', () => {
+  it('uses a 5×5 board and detects four in a row', () => {
+    expect(createTicTacToeBoard()).toHaveLength(25);
+    const board = createTicTacToeBoard();
+    board[0] = 'X';
+    board[1] = 'X';
+    board[2] = 'X';
+    board[3] = 'X';
+    expect(getTicTacToeWinner(board)?.line).toEqual([0, 1, 2, 3]);
+  });
+
+  it('recognises a full-board draw without a four-cell line', () => {
+    const board = ['X','X','X','O','X','O','X','O','O','X','O','O','O','X','O','X','X','X','O','O','X','O','X','X','X'];
+    expect(getTicTacToeWinner(board)).toBeNull();
   });
 
   it('takes a win before blocking and blocks a listener win', () => {
-    expect(chooseTicTacToeMove(['O', 'O', null, 'X', 'X', null, null, null, null])).toBe(2);
-    expect(chooseTicTacToeMove(['X', 'X', null, null, 'O', null, null, null, null])).toBe(2);
+    const win = createTicTacToeBoard();
+    win[0] = 'O'; win[1] = 'O'; win[2] = 'O';
+    expect(chooseTicTacToeMove(win)).toBe(3);
+    const threat = createTicTacToeBoard();
+    threat[0] = 'X'; threat[1] = 'X'; threat[2] = 'X';
+    expect(chooseTicTacToeMove(threat)).toBe(3);
   });
 
   it('uses the centre on an empty board and never changes the supplied board', () => {
     const board = createTicTacToeBoard();
-    expect(chooseTicTacToeMove(board)).toBe(4);
+    expect(chooseTicTacToeMove(board)).toBe(12);
     expect(board.every(cell => cell === null)).toBe(true);
-    expect(chooseTicTacToeMove(Array(9).fill('X'))).toBeNull();
+    expect(chooseTicTacToeMove(Array(25).fill('X'))).toBeNull();
   });
 
-  it('plays optimally on hard difficulty and leaves openings on easy difficulty', () => {
-    // Opposite-corner fork trap: X at 0 and 8, O at 4. Hard must play an edge (1, 3, 5, or 7) to avoid a fork.
-    const forkBoard = ['X', null, null, null, 'O', null, null, null, 'X'];
-    expect([1, 3, 5, 7]).toContain(chooseTicTacToeMove(forkBoard, 'O', 'hard'));
+  it('leaves openings on easy difficulty and plays tactically on hard difficulty', () => {
+    const easyBoard = createTicTacToeBoard();
+    easyBoard[0] = 'O'; easyBoard[1] = 'O'; easyBoard[2] = 'O';
+    expect(chooseTicTacToeMove(easyBoard, 'O', 1)).not.toBe(3);
 
-    // Easy does not block an immediate player win on 2 when 1 is open
-    const easyBoard = ['X', 'X', null, null, null, null, null, null, null];
-    expect(chooseTicTacToeMove(easyBoard, 'O', 'easy')).not.toBe(2);
+    const hardBoard = createTicTacToeBoard();
+    hardBoard[0] = 'X'; hardBoard[1] = 'X'; hardBoard[2] = 'X';
+    expect(chooseTicTacToeMove(hardBoard, 'O', 'hard')).toBe(3);
   });
 });
 

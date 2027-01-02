@@ -69,7 +69,7 @@ export const TicTacToeGame = () => {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <LevelPicker level={difficulty} onChange={selectDifficulty} label="Tic-Tac-Toe level" />
+        <LevelPicker level={difficulty} onChange={selectDifficulty} label="Four to Win level" />
         <div className="flex items-center gap-3 text-xs text-muted-foreground">
           <span>Level <strong className="text-foreground">{difficulty}/7</strong></span>
           <span>Wins <strong className="text-foreground">{wins}</strong></span>
@@ -82,16 +82,16 @@ export const TicTacToeGame = () => {
           <RotateCcw className="h-4 w-4" /> New game
         </Button>
       </div>
-      <div className="mx-auto grid max-w-[320px] grid-cols-3 gap-2" role="grid" aria-label="Tic-Tac-Toe board">
+      <div className="mx-auto grid w-full max-w-[420px] grid-cols-5 gap-2" role="grid" aria-label="Four to Win board">
         {board.map((cell, index) => (
           <button
             key={index}
             type="button"
             role="gridcell"
-            aria-label={`Row ${Math.floor(index / 3) + 1}, column ${(index % 3) + 1}${cell ? `, ${cell}` : ", empty"}`}
+            aria-label={`Row ${Math.floor(index / 5) + 1}, column ${(index % 5) + 1}${cell ? `, ${cell}` : ", empty"}`}
             disabled={Boolean(cell) || turn !== "X" || Boolean(winner) || isDraw}
             onClick={() => play(index)}
-            className={`aspect-square rounded-xl border text-5xl font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default disabled:opacity-100 ${
+            className={`aspect-square rounded-lg border text-3xl font-bold sm:rounded-xl sm:text-4xl transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-default disabled:opacity-100 ${
               winner?.line.some(cell => cell === index)
                 ? "border-primary bg-primary/20 text-primary"
                 : "border-border bg-secondary text-foreground hover:border-primary hover:bg-primary/10"
@@ -101,7 +101,7 @@ export const TicTacToeGame = () => {
           </button>
         ))}
       </div>
-      <p className="text-center text-xs text-muted-foreground">Make three in a row before the computer does.</p>
+      <p className="text-center text-xs text-muted-foreground">Make four in a row before the computer does.</p>
     </div>
   );
 };

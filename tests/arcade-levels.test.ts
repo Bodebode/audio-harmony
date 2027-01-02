@@ -29,15 +29,16 @@ describe('Seven arcade levels', () => {
     expect(SUDOKU_HOLES_BY_LEVEL).toHaveLength(7);
   });
 
-  it('gives Tic-Tac-Toe seven strengths, from missing wins to perfect play', () => {
-    const winAvailable = ['O', 'O', null, 'X', 'X', null, null, null, null];
-    expect(chooseTicTacToeMove(winAvailable, 'O', 1)).not.toBe(2);
-    expect(chooseTicTacToeMove(winAvailable, 'O', 2)).toBe(2);
-    const threat = ['X', 'X', null, null, null, null, null, null, null];
-    expect(chooseTicTacToeMove(threat, 'O', 2)).not.toBe(2);
-    LEVELS.slice(2).forEach(level => expect(chooseTicTacToeMove(threat, 'O', level)).toBe(2));
-    const fork = ['X', null, null, null, 'O', null, null, null, 'X'];
-    expect([1, 3, 5, 7]).toContain(chooseTicTacToeMove(fork, 'O', 7));
+  it('gives Four to Win seven strengths, from missing wins to tactical play', () => {
+    const winAvailable = Array(25).fill(null);
+    winAvailable[0] = 'O'; winAvailable[1] = 'O'; winAvailable[2] = 'O';
+    expect(chooseTicTacToeMove(winAvailable, 'O', 1)).not.toBe(3);
+    expect(chooseTicTacToeMove(winAvailable, 'O', 2)).toBe(3);
+    const threat = Array(25).fill(null);
+    threat[0] = 'X'; threat[1] = 'X'; threat[2] = 'X';
+    expect(chooseTicTacToeMove(threat, 'O', 2)).not.toBe(3);
+    LEVELS.slice(2).forEach(level => expect(chooseTicTacToeMove(threat, 'O', level)).toBe(3));
+    expect(chooseTicTacToeMove(Array(25).fill(null), 'O', 7)).toBe(12);
   });
 
   it('gives Connect Four seven strengths and always returns a legal column', () => {
