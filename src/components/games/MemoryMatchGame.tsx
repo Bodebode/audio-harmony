@@ -5,7 +5,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { ARCADE_MAX_LEVEL } from "@/lib/games/shared";
 import { createMemoryDeck, getMemoryLevelConfig, isMemoryMatch } from "@/lib/games/memoryMatch";
-import { GameStats, LevelPicker } from "./GameControls";
+import { CompletedLevelControls, GameStats, LevelPicker } from "./GameControls";
 
 const SYMBOLS = [
   { icon: Music, name: "Music note" }, { icon: Mic, name: "Microphone" }, { icon: Headphones, name: "Headphones" },
@@ -63,10 +63,9 @@ export const MemoryMatchGame = () => {
       </div>
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground" aria-live="polite">{statusText}</p>
-        {done && level < ARCADE_MAX_LEVEL
-          ? <Button size="sm" onClick={() => load(level + 1)} className="shrink-0">Next level</Button>
-          : <Button variant="outline" size="sm" onClick={() => load(level)} className="shrink-0"><RotateCcw className="h-4 w-4" /> Shuffle</Button>}
+        {!done && <Button variant="outline" size="sm" onClick={() => load(level)} className="shrink-0"><RotateCcw className="h-4 w-4" /> Shuffle</Button>}
       </div>
+      {done && <CompletedLevelControls level={level} onNext={load} onReplay={() => load(level)} />}
       <div className={`mx-auto grid w-full gap-2 ${COLUMN_CLASSES[columns]}`} aria-label="Memory Match cards">
         {deck.map((card, index) => {
           const isMatched = matched.includes(index);

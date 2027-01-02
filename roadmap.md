@@ -77,3 +77,7 @@
 - [x] Raise Android version code to 7 and version name to 1.1.2 in the repository, with the release test updated.
 - [x] Owner uploaded and submitted the 7 (1.1.2) bundle to Google Play Production on Dec 30, 2026 — quick checks running, then review.
 - [ ] Confirm the 7 (1.1.2) release is approved and live, and that Irorun, Igbagbo mi, their covers, and Arcade work on a phone.
+
+# Arcade next-level controls
+- [x] Extend next-level, replay, and final-level controls to Connect Four and the cleared-stage games.
+- [x] Test progression limits and check the controls in desktop and phone-sized previews using completed-stage fixtures; exercise actual Connect Four winning moves and computer replies.

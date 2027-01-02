@@ -24,6 +24,12 @@ export function clampArcadeLevel(level: number): number {
   return Math.max(1, Math.min(ARCADE_MAX_LEVEL, Math.floor(level)));
 }
 
+/** Completed stages advance; the final stage offers a rematch, never level eight. */
+export function getArcadeNextLevel(level: number, completed: boolean): number | null {
+  const current = clampArcadeLevel(level);
+  return completed && current < ARCADE_MAX_LEVEL ? current + 1 : null;
+}
+
 /** Small deterministic generator so levels and tests can be repeated exactly. */
 export function createSeededRandom(seed: number): () => number {
   let value = seed >>> 0;

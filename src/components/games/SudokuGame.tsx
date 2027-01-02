@@ -3,7 +3,7 @@ import { Eraser, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ARCADE_MAX_LEVEL } from "@/lib/games/shared";
 import { createSudokuPuzzle } from "@/lib/games/sudoku";
-import { GameStats, LevelPicker } from "./GameControls";
+import { CompletedLevelControls, GameStats, LevelPicker } from "./GameControls";
 
 export const SudokuGame = () => {
   const [game, setGame] = useState(() => createSudokuPuzzle(1));
@@ -48,10 +48,9 @@ export const SudokuGame = () => {
       </div>
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground" aria-live="polite">{statusText}</p>
-        {solved && level < ARCADE_MAX_LEVEL
-          ? <Button size="sm" onClick={() => load(level + 1)} className="shrink-0">Next level</Button>
-          : <Button variant="outline" size="sm" onClick={() => load(level)} className="shrink-0"><RotateCcw className="h-4 w-4" /> New puzzle</Button>}
+        {!solved && <Button variant="outline" size="sm" onClick={() => load(level)} className="shrink-0"><RotateCcw className="h-4 w-4" /> New puzzle</Button>}
       </div>
+      {solved && <CompletedLevelControls level={level} onNext={load} onReplay={() => load(level)} />}
       <div className="mx-auto grid w-full max-w-[400px] grid-cols-9 overflow-hidden rounded-xl border-2 border-foreground/40" role="grid" aria-label="Sudoku board">
         {values.map((value, index) => {
           const row = Math.floor(index / 9);

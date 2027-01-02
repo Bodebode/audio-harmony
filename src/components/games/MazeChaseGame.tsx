@@ -3,7 +3,7 @@ import { Pause, Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ARCADE_MAX_LEVEL, Direction, getSwipeDirection } from "@/lib/games/shared";
 import { createMazeChase, MAZE_SIZE, MazeActor, setMazeDirection, stepMazeChase } from "@/lib/games/mazeChase";
-import { DirectionPad, GameStats, getKeyDirection } from "./GameControls";
+import { CompletedLevelControls, DirectionPad, GameStats, getKeyDirection } from "./GameControls";
 import { readGameColors } from "./gameTheme";
 
 type Status = "ready" | "playing" | "paused" | "level-clear" | "lost" | "won";
@@ -133,9 +133,14 @@ export const MazeChaseGame = () => {
     setStatus("ready");
   };
 
+  const replayLevel = () => {
+    load(level, false);
+    setStatus("ready");
+  };
+
   const start = () => {
     if (status === "level-clear") load(level + 1, true);
-    else if (status === "lost" || status === "won") load(1, false);
+    else if (status === "lost" || status === "won") load(level, false);
     setStatus("playing");
     wrapperRef.current?.focus();
   };
@@ -190,13 +195,13 @@ export const MazeChaseGame = () => {
       )}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-muted-foreground">Swipe, use the arrows, or tap the buttons. No sound effects.</p>
-        <div className="flex gap-2">
+        {status === "level-clear" || status === "won" ? <CompletedLevelControls level={level} onNext={start} onReplay={replayLevel} /> : <div className="flex gap-2">
           <Button variant="outline" size="sm" onClick={reset}><RotateCcw className="h-4 w-4" /> Reset</Button>
           <Button size="sm" onClick={() => status === "playing" ? setStatus("paused") : start()}>
             {status === "playing" ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-            {status === "playing" ? "Pause" : status === "paused" ? "Resume" : status === "level-clear" ? "Next level" : status === "lost" || status === "won" ? "Play again" : "Start"}
+            {status === "playing" ? "Pause" : status === "paused" ? "Resume" : status === "lost" ? "Try again" : "Start"}
           </Button>
-        </div>
+        </div>}
       </div>
     </div>
   );

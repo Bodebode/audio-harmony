@@ -12,6 +12,7 @@ import {
   hitBreakerBrick,
 } from "@/lib/games/brickBreaker";
 import { ARCADE_MAX_LEVEL } from "@/lib/games/shared";
+import { CompletedLevelControls } from "./GameControls";
 
 type GameStatus = "ready" | "playing" | "paused" | "level-clear" | "lost" | "won";
 interface Ball { x: number; y: number; vx: number; vy: number; radius: number }
@@ -108,13 +109,21 @@ export const BrickBreakerGame = () => {
     setStatus("playing");
   };
 
+  const replayLevel = () => {
+    gameRef.current = createGame(level);
+    livesRef.current = 3;
+    setLives(3);
+    setScore(0);
+    setStatus("ready");
+  };
+
   const start = () => {
     if (status === "level-clear") {
       startNextLevel();
       return;
     }
     if (status === "lost" || status === "won") {
-      reset();
+      replayLevel();
     }
     setStatus("playing");
   };
@@ -244,13 +253,13 @@ export const BrickBreakerGame = () => {
       />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-muted-foreground">Move with touch, mouse, or arrow keys. No sound effects.</p>
-        <div className="flex gap-2">
+        {status === "level-clear" || status === "won" ? <CompletedLevelControls level={level} onNext={startNextLevel} onReplay={replayLevel} /> : <div className="flex gap-2">
           <Button variant="outline" size="sm" onClick={reset}><RotateCcw className="h-4 w-4" /> Reset</Button>
           <Button size="sm" onClick={() => status === "playing" ? setStatus("paused") : start()}>
             {status === "playing" ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-            {status === "playing" ? "Pause" : status === "paused" ? "Resume" : status === "level-clear" ? "Next level" : status === "lost" || status === "won" ? "Play again" : "Start"}
+            {status === "playing" ? "Pause" : status === "paused" ? "Resume" : status === "lost" ? "Try again" : "Start"}
           </Button>
-        </div>
+        </div>}
       </div>
     </div>
   );

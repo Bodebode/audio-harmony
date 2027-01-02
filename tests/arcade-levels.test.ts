@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { ARCADE_MAX_LEVEL, createSeededRandom, getSwipeDirection } from '../src/lib/games/shared';
+import { ARCADE_MAX_LEVEL, createSeededRandom, getArcadeNextLevel, getSwipeDirection } from '../src/lib/games/shared';
 import { TIC_TAC_TOE_STAGES, chooseTicTacToeMove } from '../src/lib/games/ticTacToe';
 import { chooseConnectFourMove, createConnectFourBoard } from '../src/lib/games/connectFour';
 import { createSnakeGame, getSnakeLevelConfig, queueSnakeDirection, SNAKE_SIZE, stepSnake } from '../src/lib/games/snake';
@@ -19,6 +19,17 @@ import {
 const LEVELS = [1, 2, 3, 4, 5, 6, 7];
 
 describe('Seven arcade levels', () => {
+  it('advances completed stages one level at a time', () => {
+    for (const level of [1, 2, 3, 4, 5, 6]) expect(getArcadeNextLevel(level, true)).toBe(level + 1);
+  });
+
+  it('does not advance unfinished or failed stages', () => {
+    for (const level of LEVELS) expect(getArcadeNextLevel(level, false)).toBeNull();
+  });
+
+  it('offers a final-level rematch instead of an eighth level', () => {
+    expect(getArcadeNextLevel(7, true)).toBeNull();
+  });
   it('caps every game at 7 levels', () => {
     expect(ARCADE_MAX_LEVEL).toBe(7);
     expect(getSnakeLevelConfig(12).level).toBe(7);

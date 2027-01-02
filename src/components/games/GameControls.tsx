@@ -1,8 +1,27 @@
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ARCADE_MAX_LEVEL, Direction } from "@/lib/games/shared";
+import { ARCADE_MAX_LEVEL, Direction, getArcadeNextLevel } from "@/lib/games/shared";
 
 const LEVELS = Array.from({ length: ARCADE_MAX_LEVEL }, (_, index) => index + 1);
+
+export const CompletedLevelControls = ({ level, onNext, onReplay }: {
+  level: number; onNext: (level: number) => void; onReplay: () => void;
+}) => {
+  const next = getArcadeNextLevel(level, true);
+  return (
+    <div className="space-y-2">
+      <div className="flex flex-wrap justify-end gap-2">
+        {next !== null && <Button variant="outline" size="sm" onClick={onReplay}><RotateCcw className="h-4 w-4" /> Replay level</Button>}
+        <Button size="sm" onClick={() => next === null ? onReplay() : onNext(next)}>
+          <ArrowRight className="h-4 w-4" /> {next === null ? "Next game" : "Next level"}
+        </Button>
+      </div>
+      <p className="text-xs text-muted-foreground" aria-live="polite">
+        {next === null ? "You've reached the final level. Play another game at level 7." : `Next up: Level ${next}`}
+      </p>
+    </div>
+  );
+};
 
 export const LevelPicker = ({ level, onChange, label }: { level: number; onChange: (level: number) => void; label: string }) => (
   <div className="flex items-center gap-1" role="group" aria-label={label}>

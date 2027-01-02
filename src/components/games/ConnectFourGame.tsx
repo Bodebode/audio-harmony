@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { LevelPicker } from "./GameControls";
+import { CompletedLevelControls, LevelPicker } from "./GameControls";
 import {
   chooseConnectFourMove,
   CONNECT_FOUR_COLUMNS,
@@ -79,12 +79,13 @@ export const ConnectFourGame = () => {
           <span>Streak <strong className="text-foreground">{streak}</strong></span>
         </div>
       </div>
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground" aria-live="polite">{status}</p>
-        <Button variant="outline" size="sm" onClick={reset} className="shrink-0">
+        {!winner && !isDraw && <Button variant="outline" size="sm" onClick={reset} className="shrink-0">
           <RotateCcw className="h-4 w-4" /> New game
-        </Button>
+        </Button>}
       </div>
+      {(Boolean(winner) || isDraw) && <CompletedLevelControls level={difficulty} onNext={selectDifficulty} onReplay={reset} />}
       <div className="mx-auto max-w-[560px] rounded-2xl border border-border bg-secondary p-2 sm:p-3" aria-label="Connect Four board">
         <div className="grid grid-cols-7 gap-1 sm:gap-2">
           {Array.from({ length: CONNECT_FOUR_COLUMNS }, (_, column) => (
