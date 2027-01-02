@@ -11,8 +11,9 @@ import {
   getPaddleBounceVelocity,
   hitBreakerBrick,
 } from "@/lib/games/brickBreaker";
+import { ARCADE_MAX_LEVEL } from "@/lib/games/shared";
 
-type GameStatus = "ready" | "playing" | "paused" | "level-clear" | "lost";
+type GameStatus = "ready" | "playing" | "paused" | "level-clear" | "lost" | "won";
 interface Ball { x: number; y: number; vx: number; vy: number; radius: number }
 interface GameState { level: number; ball: Ball; paddleX: number; paddleWidth: number; ballSpeed: number; bricks: BreakerBrick[] }
 
@@ -112,7 +113,7 @@ export const BrickBreakerGame = () => {
       startNextLevel();
       return;
     }
-    if (status === "lost") {
+    if (status === "lost" || status === "won") {
       reset();
     }
     setStatus("playing");
@@ -159,7 +160,7 @@ export const BrickBreakerGame = () => {
         const points = hitBreakerBrick(brick);
         ball.vy = -ball.vy;
         setScore(current => current + points);
-        if (game.bricks.every(item => !item.alive)) setStatus("level-clear");
+        if (game.bricks.every(item => !item.alive)) setStatus(game.level >= ARCADE_MAX_LEVEL ? "won" : "level-clear");
         break;
       }
 
@@ -210,6 +211,7 @@ export const BrickBreakerGame = () => {
     : status === "playing" ? (level > 1 ? `Level ${level} — bordered bricks take extra hits.` : "Clear every brick.")
     : status === "paused" ? "Game paused."
     : status === "level-clear" ? `Level ${level} cleared! Ready for Level ${level + 1}.`
+    : status === "won" ? "You cleared all 7 levels!"
     : `Game over on Level ${level} — try again.`;
 
   return (
@@ -217,7 +219,7 @@ export const BrickBreakerGame = () => {
       <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
         <p className="text-muted-foreground" aria-live="polite">{statusText}</p>
         <div className="flex shrink-0 gap-3 text-xs text-muted-foreground">
-          <span>Level <strong className="text-foreground">{level}</strong></span>
+          <span>Level <strong className="text-foreground">{level}/{ARCADE_MAX_LEVEL}</strong></span>
           <span>Score <strong className="text-foreground">{score}</strong></span>
           <span>Lives <strong className="text-foreground">{lives}</strong></span>
         </div>
@@ -246,7 +248,7 @@ export const BrickBreakerGame = () => {
           <Button variant="outline" size="sm" onClick={reset}><RotateCcw className="h-4 w-4" /> Reset</Button>
           <Button size="sm" onClick={() => status === "playing" ? setStatus("paused") : start()}>
             {status === "playing" ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-            {status === "playing" ? "Pause" : status === "paused" ? "Resume" : status === "level-clear" ? "Next level" : status === "lost" ? "Play again" : "Start"}
+            {status === "playing" ? "Pause" : status === "paused" ? "Resume" : status === "level-clear" ? "Next level" : status === "lost" || status === "won" ? "Play again" : "Start"}
           </Button>
         </div>
       </div>

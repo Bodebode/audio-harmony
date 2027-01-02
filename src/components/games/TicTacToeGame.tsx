@@ -1,24 +1,18 @@
 import { useEffect, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { LevelPicker } from "./GameControls";
 import {
   chooseTicTacToeMove,
   createTicTacToeBoard,
   getTicTacToeWinner,
   TicTacToeBoard,
-  TicTacToeDifficulty,
 } from "@/lib/games/ticTacToe";
-
-const DIFFICULTIES: { id: TicTacToeDifficulty; label: string }[] = [
-  { id: "easy", label: "Easy" },
-  { id: "medium", label: "Medium" },
-  { id: "hard", label: "Hard" },
-];
 
 export const TicTacToeGame = () => {
   const [board, setBoard] = useState<TicTacToeBoard>(createTicTacToeBoard);
   const [turn, setTurn] = useState<"X" | "O">("X");
-  const [difficulty, setDifficulty] = useState<TicTacToeDifficulty>("medium");
+  const [difficulty, setDifficulty] = useState(4);
   const [wins, setWins] = useState(0);
   const [streak, setStreak] = useState(0);
   const winner = getTicTacToeWinner(board);
@@ -62,7 +56,7 @@ export const TicTacToeGame = () => {
     setTurn("X");
   };
 
-  const selectDifficulty = (next: TicTacToeDifficulty) => {
+  const selectDifficulty = (next: number) => {
     setDifficulty(next);
     setBoard(createTicTacToeBoard());
     setTurn("X");
@@ -75,22 +69,9 @@ export const TicTacToeGame = () => {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-1" role="group" aria-label="Tic-Tac-Toe difficulty">
-          {DIFFICULTIES.map(option => (
-            <Button
-              key={option.id}
-              type="button"
-              size="sm"
-              variant={difficulty === option.id ? "default" : "outline"}
-              aria-pressed={difficulty === option.id}
-              onClick={() => selectDifficulty(option.id)}
-            >
-              {option.label}
-            </Button>
-          ))}
-        </div>
+        <LevelPicker level={difficulty} onChange={selectDifficulty} label="Tic-Tac-Toe level" />
         <div className="flex items-center gap-3 text-xs text-muted-foreground">
-          <span>Level <strong className="capitalize text-foreground">{difficulty}</strong></span>
+          <span>Level <strong className="text-foreground">{difficulty}/7</strong></span>
           <span>Wins <strong className="text-foreground">{wins}</strong></span>
           <span>Streak <strong className="text-foreground">{streak}</strong></span>
         </div>

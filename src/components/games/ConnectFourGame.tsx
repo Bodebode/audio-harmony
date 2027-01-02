@@ -1,27 +1,21 @@
 import { useEffect, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { LevelPicker } from "./GameControls";
 import {
   chooseConnectFourMove,
   CONNECT_FOUR_COLUMNS,
   ConnectFourBoard,
-  ConnectFourDifficulty,
   createConnectFourBoard,
   dropConnectFourDisc,
   getConnectFourWinningCells,
   isConnectFourBoardFull,
 } from "@/lib/games/connectFour";
 
-const DIFFICULTIES: { id: ConnectFourDifficulty; label: string }[] = [
-  { id: "easy", label: "Easy" },
-  { id: "medium", label: "Medium" },
-  { id: "hard", label: "Hard" },
-];
-
 export const ConnectFourGame = () => {
   const [board, setBoard] = useState<ConnectFourBoard>(createConnectFourBoard);
   const [turn, setTurn] = useState<1 | 2>(1);
-  const [difficulty, setDifficulty] = useState<ConnectFourDifficulty>("medium");
+  const [difficulty, setDifficulty] = useState(4);
   const [wins, setWins] = useState(0);
   const [streak, setStreak] = useState(0);
   const humanWin = getConnectFourWinningCells(board, 1);
@@ -65,7 +59,7 @@ export const ConnectFourGame = () => {
     setTurn(1);
   };
 
-  const selectDifficulty = (next: ConnectFourDifficulty) => {
+  const selectDifficulty = (next: number) => {
     setDifficulty(next);
     setBoard(createConnectFourBoard());
     setTurn(1);
@@ -78,22 +72,9 @@ export const ConnectFourGame = () => {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-1" role="group" aria-label="Connect Four difficulty">
-          {DIFFICULTIES.map(option => (
-            <Button
-              key={option.id}
-              type="button"
-              size="sm"
-              variant={difficulty === option.id ? "default" : "outline"}
-              aria-pressed={difficulty === option.id}
-              onClick={() => selectDifficulty(option.id)}
-            >
-              {option.label}
-            </Button>
-          ))}
-        </div>
+        <LevelPicker level={difficulty} onChange={selectDifficulty} label="Connect Four level" />
         <div className="flex items-center gap-3 text-xs text-muted-foreground">
-          <span>Level <strong className="capitalize text-foreground">{difficulty}</strong></span>
+          <span>Level <strong className="text-foreground">{difficulty}/7</strong></span>
           <span>Wins <strong className="text-foreground">{wins}</strong></span>
           <span>Streak <strong className="text-foreground">{streak}</strong></span>
         </div>

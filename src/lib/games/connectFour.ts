@@ -4,7 +4,15 @@ export type ConnectFourPlayer = 1 | 2;
 export type ConnectFourCell = ConnectFourPlayer | null;
 export type ConnectFourBoard = ConnectFourCell[][];
 export type BoardPosition = { row: number; column: number };
-export type ConnectFourDifficulty = "easy" | "medium" | "hard";
+export type ConnectFourDifficulty = "easy" | "medium" | "hard" | number;
+
+/** Levels run 1–7; the older names map onto the matching strength. */
+export function getConnectFourLevel(difficulty: ConnectFourDifficulty): number {
+  if (difficulty === "easy") return 2;
+  if (difficulty === "medium") return 4;
+  if (difficulty === "hard") return 6;
+  return Math.max(1, Math.min(7, Math.floor(difficulty)));
+}
 
 export function createConnectFourBoard(): ConnectFourBoard {
   return Array.from({ length: CONNECT_FOUR_ROWS }, () =>
@@ -139,37 +147,36 @@ export function chooseConnectFourMove(
 ): number | null {
   const valid = getValidConnectFourColumns(board);
   if (valid.length === 0) return null;
+  const level = getConnectFourLevel(difficulty);
   const opponent: ConnectFourPlayer = computer === 1 ? 2 : 1;
+  const findWinningColumn = (player: ConnectFourPlayer) => valid.find(column => {
+    const move = dropConnectFourDisc(board, column, player);
+    return Boolean(move && getConnectFourWinningCells(move.board, player).length > 0);
+  });
 
-  for (const column of valid) {
-    const move = dropConnectFourDisc(board, column, computer);
-    if (move && getConnectFourWinningCells(move.board, computer).length > 0) return column;
+  if (level >= 2) {
+    const winningColumn = findWinningColumn(computer);
+    if (winningColumn !== undefined) return winningColumn;
   }
 
-  if (difficulty === "easy") {
+  if (level >= 3) {
+    const blockingColumn = findWinningColumn(opponent);
+    if (blockingColumn !== undefined) return blockingColumn;
+  }
+
+  if (level <= 3) {
     const filled = board.flat().filter(cell => cell !== null).length;
     const outerOrder = [0, 6, 1, 5, 2, 4, 3].filter(column => valid.includes(column));
     return outerOrder[filled % outerOrder.length] ?? valid[0];
   }
 
-  for (const column of valid) {
-    const move = dropConnectFourDisc(board, column, opponent);
-    if (move && getConnectFourWinningCells(move.board, opponent).length > 0) return column;
-  }
-
-  if (difficulty === "hard") {
-    return valid.reduce((best, column) => {
-      const move = dropConnectFourDisc(board, column, computer);
-      if (!move) return best;
-      const score = minimaxConnectFour(move.board, 3, Number.NEGATIVE_INFINITY, Number.POSITIVE_INFINITY, false, computer);
-      return score > best.score ? { column, score } : best;
-    }, { column: valid[0], score: Number.NEGATIVE_INFINITY }).column;
-  }
-
+  const lookAhead = level === 5 ? 2 : level === 6 ? 3 : level >= 7 ? 4 : 0;
   return valid.reduce((best, column) => {
     const move = dropConnectFourDisc(board, column, computer);
     if (!move) return best;
-    const score = scoreConnectFourBoard(move.board, computer);
+    const score = lookAhead > 0
+      ? minimaxConnectFour(move.board, lookAhead, Number.NEGATIVE_INFINITY, Number.POSITIVE_INFINITY, false, computer)
+      : scoreConnectFourBoard(move.board, computer);
     return score > best.score ? { column, score } : best;
   }, { column: valid[0], score: Number.NEGATIVE_INFINITY }).column;
 }
