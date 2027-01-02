@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Blocks, Brain, Gamepad2, Ghost, Grid3X3, Hash, Layers, Music, Play, Puzzle, VolumeX, Worm } from "lucide-react";
+import { Blocks, Brain, Gamepad2, Ghost, Grid3X3, Layers, Music, Play, Puzzle, VolumeX, Worm } from "lucide-react";
 import { SidebarProvider } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/Sidebar";
 import { Header } from "@/components/Header";
@@ -11,7 +11,6 @@ import { TicTacToeGame } from "@/components/games/TicTacToeGame";
 import { MazeChaseGame } from "@/components/games/MazeChaseGame";
 import { SnakeGame } from "@/components/games/SnakeGame";
 import { BlockDropGame } from "@/components/games/BlockDropGame";
-import { Twenty48Game } from "@/components/games/Twenty48Game";
 import { SudokuGame } from "@/components/games/SudokuGame";
 import { MemoryMatchGame } from "@/components/games/MemoryMatchGame";
 import { ArcadeMusicPlayer } from "@/components/games/ArcadeMusicPlayer";
@@ -19,15 +18,14 @@ import { PressPopGame } from "@/components/games/PressPopGame";
 import { useAudio } from "@/contexts/AudioContext";
 import { songs } from "@/data/songs";
 
-type GameId = "press-pop" | "maze-chase" | "brick-breaker" | "snake" | "block-drop" | "2048" | "memory-match" | "sudoku" | "connect-four" | "tic-tac-toe";
+type GameId = "press-pop" | "maze-chase" | "brick-breaker" | "snake" | "block-drop" | "memory-match" | "sudoku" | "connect-four" | "tic-tac-toe";
 
 const gameTabs = [
-  { id: "press-pop" as GameId, title: "Majestic Press Pop", icon: Music, description: "Catch, split, and multiply golden balls in three different play styles." },
   { id: "maze-chase" as GameId, title: "Maze Chase", icon: Ghost, description: "Collect every note and stay ahead of the chasers." },
   { id: "brick-breaker" as GameId, title: "Brick Breaker", icon: Layers, description: "Bounce, aim, and clear the wall." },
   { id: "snake" as GameId, title: "Snake", icon: Worm, description: "Collect notes and grow without crashing." },
   { id: "block-drop" as GameId, title: "Block Drop", icon: Blocks, description: "Stack falling blocks and clear full rows." },
-  { id: "2048" as GameId, title: "2048", icon: Hash, description: "Slide and join matching tiles." },
+  { id: "press-pop" as GameId, title: "Majestic Press Pop", icon: Music, description: "Catch, split, and multiply golden balls in three different play styles." },
   { id: "memory-match" as GameId, title: "Memory Match", icon: Brain, description: "Find every matching pair." },
   { id: "sudoku" as GameId, title: "Sudoku", icon: Puzzle, description: "Fill the grid with 1 to 9." },
   { id: "connect-four" as GameId, title: "Connect Four", icon: Gamepad2, description: "Connect four discs before the computer." },
@@ -109,7 +107,6 @@ const Arcade = () => {
                   {activeGame === "brick-breaker" && <BrickBreakerGame />}
                   {activeGame === "snake" && <SnakeGame />}
                   {activeGame === "block-drop" && <BlockDropGame />}
-                  {activeGame === "2048" && <Twenty48Game />}
                   {activeGame === "memory-match" && <MemoryMatchGame />}
                   {activeGame === "sudoku" && <SudokuGame />}
                   {activeGame === "connect-four" && <ConnectFourGame />}
