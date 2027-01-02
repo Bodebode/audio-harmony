@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { Slider } from '@/components/ui/slider';
 import { createPressGame, movePressBumper, PRESS_TARGETS, PressMode, stepPressGame } from '@/lib/games/pressPop';
+import { playArcadeHaptic } from '@/lib/games/haptics';
 import { CompletedLevelControls, GameStats, LevelPicker, MovementControls, getKeyDirection } from './GameControls';
 
 const MODES: { id: PressMode; name: string; instructions: string }[] = [
@@ -54,9 +55,15 @@ export const PressPopGame = () => {
     if (status !== 'playing') return;
     let frame = 0, last = performance.now();
     const loop = (now: number) => {
+      const previousBalls = game.current.balls.length;
       stepPressGame(game.current, (now - last) / 1000, pressing.current, speed); last = now;
+      const split = game.current.balls.length > previousBalls;
       setView({ ...game.current, balls: [...game.current.balls] });
-      if (game.current.status !== 'playing') { release(); setStatus(game.current.status); return; }
+      if (game.current.status !== 'playing') {
+        playArcadeHaptic(game.current.status === 'won' ? 'success' : 'loss');
+        release(); setStatus(game.current.status); return;
+      }
+      if (split) playArcadeHaptic('bump');
       frame = requestAnimationFrame(loop);
     };
     frame = requestAnimationFrame(loop);

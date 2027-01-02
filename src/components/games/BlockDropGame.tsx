@@ -21,6 +21,7 @@ import {
   rotateBlockPiece,
   spawnBlockPiece,
 } from "@/lib/games/blockDrop";
+import { playArcadeHaptic } from "@/lib/games/haptics";
 import { GameStats, MovementControls } from "./GameControls";
 import { readGameColors } from "./gameTheme";
 
@@ -74,6 +75,7 @@ export const BlockDropGame = () => {
 
   const settle = useCallback(() => {
     const game = gameRef.current;
+    const previousLevel = getBlockDropLevel(game.lines);
     const result = clearBlockLines(lockBlockPiece(game.board, game.piece));
     game.board = result.board;
     game.score += getBlockDropLineScore(result.cleared, getBlockDropLevel(game.lines));
@@ -82,7 +84,12 @@ export const BlockDropGame = () => {
     setLines(game.lines);
     setScore(game.score);
     setNextType(game.bag[0]);
-    if (blockPieceCollides(game.board, game.piece)) setStatus("lost");
+    if (blockPieceCollides(game.board, game.piece)) {
+      setStatus("lost");
+      playArcadeHaptic("loss");
+    } else {
+      playArcadeHaptic(getBlockDropLevel(game.lines) > previousLevel ? "success" : "bump");
+    }
   }, []);
 
   const act = useCallback((action: "left" | "right" | "rotate" | "down" | "drop") => {

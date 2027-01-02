@@ -90,3 +90,8 @@
 - [x] Add three selectable play styles and seven levels with replay/next-level controls.
 - [x] Add thumbstick/slideable cross-pad choices to four movement games.
 - [x] Test game rules, touch controls, and desktop/phone layouts.
+
+# Arcade vibrations
+- [x] Add opt-in Arcade vibrations with Gentle/Strong choices and a test control.
+- [x] Add light action taps, medium impact bumps, loss pulses, and celebration patterns without vibrating on movement.
+- [x] Test settings, feedback patterns, game integration, and desktop/phone layouts.

@@ -15,6 +15,7 @@ import { SudokuGame } from "@/components/games/SudokuGame";
 import { MemoryMatchGame } from "@/components/games/MemoryMatchGame";
 import { ArcadeMusicPlayer } from "@/components/games/ArcadeMusicPlayer";
 import { PressPopGame } from "@/components/games/PressPopGame";
+import { ArcadeVibrationSettings } from "@/components/games/ArcadeVibrationSettings";
 import { useAudio } from "@/contexts/AudioContext";
 import { songs } from "@/data/songs";
 
@@ -70,6 +71,7 @@ const Arcade = () => {
             </Card>
 
             <ArcadeMusicPlayer />
+            <ArcadeVibrationSettings />
 
             <div className="grid grid-cols-3 gap-2" role="tablist" aria-label="Choose an arcade game">
               {gameTabs.map(game => {

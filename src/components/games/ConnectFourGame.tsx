@@ -11,6 +11,7 @@ import {
   getConnectFourWinningCells,
   isConnectFourBoardFull,
 } from "@/lib/games/connectFour";
+import { playArcadeHaptic } from "@/lib/games/haptics";
 
 export const ConnectFourGame = () => {
   const [board, setBoard] = useState<ConnectFourBoard>(createConnectFourBoard);
@@ -28,8 +29,10 @@ export const ConnectFourGame = () => {
     if (winner === 1) {
       setWins(current => current + 1);
       setStreak(current => current + 1);
+      playArcadeHaptic("success");
     } else if (winner === 2) {
       setStreak(0);
+      playArcadeHaptic("loss");
     }
   }, [winner]);
 
@@ -50,6 +53,7 @@ export const ConnectFourGame = () => {
     if (turn !== 1 || winner || isDraw) return;
     const move = dropConnectFourDisc(board, column, 1);
     if (!move) return;
+    if (getConnectFourWinningCells(move.board, 1).length === 0) playArcadeHaptic("tick");
     setBoard(move.board);
     setTurn(2);
   };

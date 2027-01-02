@@ -12,6 +12,7 @@ import {
   hitBreakerBrick,
 } from "@/lib/games/brickBreaker";
 import { ARCADE_MAX_LEVEL } from "@/lib/games/shared";
+import { playArcadeHaptic } from "@/lib/games/haptics";
 import { CompletedLevelControls } from "./GameControls";
 
 type GameStatus = "ready" | "playing" | "paused" | "level-clear" | "lost" | "won";
@@ -169,7 +170,10 @@ export const BrickBreakerGame = () => {
         const points = hitBreakerBrick(brick);
         ball.vy = -ball.vy;
         setScore(current => current + points);
-        if (game.bricks.every(item => !item.alive)) setStatus(game.level >= ARCADE_MAX_LEVEL ? "won" : "level-clear");
+        const cleared = game.bricks.every(item => !item.alive);
+        if (cleared) playArcadeHaptic("success");
+        else if (!brick.alive) playArcadeHaptic("bump");
+        if (cleared) setStatus(game.level >= ARCADE_MAX_LEVEL ? "won" : "level-clear");
         break;
       }
 
@@ -177,6 +181,7 @@ export const BrickBreakerGame = () => {
         const remaining = livesRef.current - 1;
         livesRef.current = remaining;
         setLives(remaining);
+        playArcadeHaptic("loss");
         resetBall();
         setStatus(remaining > 0 ? "ready" : "lost");
       }

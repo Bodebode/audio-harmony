@@ -3,6 +3,7 @@ import { Pause, Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ARCADE_MAX_LEVEL, Direction, getSwipeDirection } from "@/lib/games/shared";
 import { createMazeChase, MAZE_SIZE, MazeActor, setMazeDirection, stepMazeChase } from "@/lib/games/mazeChase";
+import { playArcadeHaptic } from "@/lib/games/haptics";
 import { CompletedLevelControls, MovementControls, GameStats, getKeyDirection } from "./GameControls";
 import { readGameColors } from "./gameTheme";
 
@@ -97,7 +98,9 @@ export const MazeChaseGame = () => {
       const game = gameRef.current;
       while (waited >= BEAT_MS && game.status === "playing") {
         waited -= BEAT_MS;
-        stepMazeChase(game);
+        const result = stepMazeChase(game);
+        if (result === "caught" || result === "over") playArcadeHaptic("loss");
+        if (result === "level-clear") playArcadeHaptic("success");
         setScore(game.score);
         setLives(game.lives);
       }

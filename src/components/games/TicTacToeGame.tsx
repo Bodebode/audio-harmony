@@ -15,6 +15,7 @@ import {
   getTicTacToeStage,
   playTicTacToeMark,
 } from "@/lib/games/ticTacToe";
+import { playArcadeHaptic } from "@/lib/games/haptics";
 
 const HUMAN: TicTacToeMark = "X";
 const COMPUTER: TicTacToeMark = "O";
@@ -65,10 +66,12 @@ export const TicTacToeGame = () => {
     if (decidedMark === HUMAN) {
       setWins(current => current + 1);
       setStreak(current => current + 1);
+      playArcadeHaptic("success");
     } else if (decidedMark === COMPUTER) {
       setStreak(0);
+      playArcadeHaptic(passAndPlay ? "success" : "loss");
     }
-  }, [decided, decidedMark]);
+  }, [decided, decidedMark, passAndPlay]);
 
   useEffect(() => {
     if (!thinking) return;
@@ -129,10 +132,14 @@ export const TicTacToeGame = () => {
       if (match.board[index] !== (match.turn === HUMAN ? COMPUTER : HUMAN)) return;
       setMatch(breakTicTacToeMark(match, index) ?? match);
       setBreakMode(false);
+      playArcadeHaptic("bump");
       return;
     }
     if (match.board[index] !== null || stage.blocked.includes(index)) return;
-    setMatch(playTicTacToeMark(match, index) ?? match);
+    const next = playTicTacToeMark(match, index);
+    if (!next) return;
+    if (getTicTacToeOutcome(next.board, next.stage).status === "playing") playArcadeHaptic("tick");
+    setMatch(next);
   };
 
   const status = outcome.status === "win"

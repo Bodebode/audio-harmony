@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Eraser, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ARCADE_MAX_LEVEL } from "@/lib/games/shared";
 import { createSudokuPuzzle } from "@/lib/games/sudoku";
+import { playArcadeHaptic } from "@/lib/games/haptics";
 import { CompletedLevelControls, GameStats, LevelPicker } from "./GameControls";
 
 export const SudokuGame = () => {
@@ -13,6 +14,10 @@ export const SudokuGame = () => {
   const level = game.level;
   const solved = values.every((value, index) => value === game.solution[index]);
   const left = values.filter((value, index) => value !== game.solution[index]).length;
+
+  useEffect(() => {
+    if (solved) playArcadeHaptic("success");
+  }, [solved]);
 
   const load = (nextLevel: number) => {
     const next = createSudokuPuzzle(nextLevel);

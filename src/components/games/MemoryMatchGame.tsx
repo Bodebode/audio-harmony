@@ -5,6 +5,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { ARCADE_MAX_LEVEL } from "@/lib/games/shared";
 import { createMemoryDeck, getMemoryLevelConfig, isMemoryMatch } from "@/lib/games/memoryMatch";
+import { playArcadeHaptic } from "@/lib/games/haptics";
 import { CompletedLevelControls, GameStats, LevelPicker } from "./GameControls";
 
 const SYMBOLS = [
@@ -29,13 +30,14 @@ export const MemoryMatchGame = () => {
     if (open.length !== 2) return;
     const [first, second] = open;
     if (isMemoryMatch(deck, first, second)) {
+      playArcadeHaptic(matched.length + 2 === deck.length ? "success" : "tick");
       setMatched(current => [...current, first, second]);
       setOpen([]);
       return;
     }
     const timer = window.setTimeout(() => setOpen([]), 850);
     return () => window.clearTimeout(timer);
-  }, [open, deck]);
+  }, [open, deck, matched.length]);
 
   const load = (nextLevel: number) => {
     setLevel(nextLevel);

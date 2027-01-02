@@ -3,6 +3,7 @@ import { Pause, Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ARCADE_MAX_LEVEL, Direction, getSwipeDirection } from "@/lib/games/shared";
 import { createSnakeGame, queueSnakeDirection, SNAKE_SIZE, stepSnake } from "@/lib/games/snake";
+import { playArcadeHaptic } from "@/lib/games/haptics";
 import { CompletedLevelControls, MovementControls, GameStats, getKeyDirection } from "./GameControls";
 import { readGameColors } from "./gameTheme";
 
@@ -49,8 +50,14 @@ export const SnakeGame = () => {
         setScore(current => current + 10 * game.level);
         setEaten(game.eaten);
       }
-      if (result === "dead") setStatus("lost");
-      if (result === "level-clear") setStatus(game.level >= ARCADE_MAX_LEVEL ? "won" : "level-clear");
+      if (result === "dead") {
+        playArcadeHaptic("loss");
+        setStatus("lost");
+      }
+      if (result === "level-clear") {
+        playArcadeHaptic("success");
+        setStatus(game.level >= ARCADE_MAX_LEVEL ? "won" : "level-clear");
+      }
       draw();
     }, gameRef.current.tickMs);
     return () => window.clearInterval(timer);
