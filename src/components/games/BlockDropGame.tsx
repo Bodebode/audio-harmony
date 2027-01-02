@@ -22,7 +22,7 @@ import {
   spawnBlockPiece,
 } from "@/lib/games/blockDrop";
 import { playArcadeHaptic } from "@/lib/games/haptics";
-import { GameStats, MovementControls } from "./GameControls";
+import { GameStats, GameSwipeSurface, MovementControls } from "./GameControls";
 import { readGameColors } from "./gameTheme";
 
 type Status = "ready" | "playing" | "paused" | "lost";
@@ -166,13 +166,21 @@ export const BlockDropGame = () => {
         <GameStats items={[{ label: "Level", value: `${level}/${ARCADE_MAX_LEVEL}` }, { label: "Rows", value: lines }, { label: "Score", value: score }]} />
       </div>
       <div className="flex items-start justify-center gap-4">
-        <canvas
-          ref={canvasRef}
-          width={WIDTH}
-          height={HEIGHT}
-          aria-label="Block Drop game board. Use the buttons or arrow keys to move and turn the falling blocks."
-          className="w-full max-w-[240px] rounded-xl border border-border"
-        />
+        <GameSwipeSurface
+          label="Block Drop"
+          disabled={status !== "playing"}
+          repeatDown
+          onDirection={direction => act(direction === "up" ? "rotate" : direction)}
+          className="w-full max-w-[240px]"
+        >
+          <canvas
+            ref={canvasRef}
+            width={WIDTH}
+            height={HEIGHT}
+            aria-label="Block Drop game board. Swipe left or right to move, up to turn, or down to speed up the drop."
+            className="block w-full rounded-xl border border-border"
+          />
+        </GameSwipeSurface>
         <div className="space-y-2 text-xs text-muted-foreground">
           <p>Next</p>
           <div className="grid w-16 grid-cols-4 gap-0.5" aria-label="Next block">
@@ -192,7 +200,7 @@ export const BlockDropGame = () => {
         </div>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-muted-foreground">Arrow keys move, Up turns, Space drops. No sound effects.</p>
+        <p className="text-xs text-muted-foreground">Swipe on the board: left/right move, up turns, down speeds up. Arrow keys and Space also work. No sound effects.</p>
         <div className="flex gap-2">
           <Button variant="outline" size="sm" onClick={reset}><RotateCcw className="h-4 w-4" /> Reset</Button>
           <Button size="sm" onClick={() => status === "playing" ? setStatus("paused") : start()}>

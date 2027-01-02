@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { type PointerEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
-import { ARCADE_MAX_LEVEL, Direction, getArcadeNextLevel, getThumbstickInput, shouldRepeatThumbstick } from "@/lib/games/shared";
+import { ARCADE_MAX_LEVEL, Direction, getArcadeNextLevel, getSwipeDirection, getThumbstickInput, shouldRepeatThumbstick } from "@/lib/games/shared";
 
 const LEVELS = Array.from({ length: ARCADE_MAX_LEVEL }, (_, index) => index + 1);
 
@@ -51,6 +51,105 @@ export const GameStats = ({ items }: { items: { label: string; value: string | n
     ))}
   </div>
 );
+
+/** Directional gestures on a game board, with optional held soft-drop repetition. */
+export const GameSwipeSurface = ({ children, onDirection, label, disabled = false, repeatDown = false, className = "" }: {
+  children: ReactNode;
+  onDirection: (direction: Direction) => void;
+  label: string;
+  disabled?: boolean;
+  repeatDown?: boolean;
+  className?: string;
+}) => {
+  const surface = useRef<HTMLDivElement>(null);
+  const start = useRef<{ x: number; y: number } | null>(null);
+  const pointer = useRef<number | null>(null);
+  const lastDirection = useRef<Direction | null>(null);
+  const repeatTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const callback = useRef(onDirection);
+  callback.current = onDirection;
+  const [direction, setDirection] = useState<Direction | null>(null);
+
+  const stopRepeat = () => {
+    if (repeatTimer.current !== null) clearTimeout(repeatTimer.current);
+    repeatTimer.current = null;
+  };
+  const reset = () => {
+    stopRepeat();
+    start.current = null;
+    lastDirection.current = null;
+    const id = pointer.current;
+    pointer.current = null;
+    if (id !== null && surface.current?.hasPointerCapture(id)) surface.current.releasePointerCapture(id);
+    setDirection(null);
+  };
+  const update = (event: PointerEvent<HTMLDivElement>) => {
+    if (disabled || pointer.current !== event.pointerId || !start.current) return;
+    const dx = event.clientX - start.current.x;
+    const dy = event.clientY - start.current.y;
+    const next = getSwipeDirection(dx, dy);
+    if (!next) {
+      if (Math.hypot(dx, dy) < 12) {
+        stopRepeat();
+        lastDirection.current = null;
+        setDirection(null);
+      }
+      return;
+    }
+    if (next === lastDirection.current) return;
+    stopRepeat();
+    lastDirection.current = next;
+    setDirection(next);
+    callback.current(next);
+    if (repeatDown && next === "down") {
+      const tick = () => {
+        callback.current("down");
+        repeatTimer.current = setTimeout(tick, 120);
+      };
+      repeatTimer.current = setTimeout(tick, 220);
+    }
+  };
+
+  useEffect(() => {
+    if (disabled) reset();
+  }, [disabled]);
+  useEffect(() => {
+    const hide = () => { if (document.hidden) reset(); };
+    window.addEventListener("blur", reset);
+    document.addEventListener("visibilitychange", hide);
+    return () => {
+      stopRepeat();
+      window.removeEventListener("blur", reset);
+      document.removeEventListener("visibilitychange", hide);
+    };
+  }, []);
+
+  return (
+    <div
+      ref={surface}
+      role="group"
+      aria-label={`${label} swipe area`}
+      data-swipe-direction={direction ?? "neutral"}
+      className={`select-none ${className}`}
+      style={{ touchAction: "none" }}
+      onPointerDown={event => {
+        if (disabled || pointer.current !== null || event.button !== 0) return;
+        event.preventDefault();
+        pointer.current = event.pointerId;
+        start.current = { x: event.clientX, y: event.clientY };
+        lastDirection.current = null;
+        setDirection(null);
+        event.currentTarget.setPointerCapture(event.pointerId);
+      }}
+      onPointerMove={update}
+      onPointerUp={event => { update(event); reset(); }}
+      onPointerCancel={() => reset()}
+      onLostPointerCapture={() => reset()}
+    >
+      {children}
+    </div>
+  );
+};
 
 export const MovementControls = (props: { onDirection: (direction: Direction) => void; label: string; disabled?: boolean; repeat?: boolean; repeatUp?: boolean }) => {
   const [style, setStyle] = useState("thumbstick");

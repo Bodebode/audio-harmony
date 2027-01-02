@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ARCADE_MAX_LEVEL, Direction, getSwipeDirection } from "@/lib/games/shared";
+import { ARCADE_MAX_LEVEL, Direction } from "@/lib/games/shared";
 import { createSnakeGame, queueSnakeDirection, SNAKE_SIZE, stepSnake } from "@/lib/games/snake";
 import { playArcadeHaptic } from "@/lib/games/haptics";
-import { CompletedLevelControls, MovementControls, GameStats, getKeyDirection } from "./GameControls";
+import { CompletedLevelControls, GameSwipeSurface, MovementControls, GameStats, getKeyDirection } from "./GameControls";
 import { readGameColors } from "./gameTheme";
 
 type Status = "ready" | "playing" | "paused" | "level-clear" | "lost" | "won";
@@ -15,7 +15,6 @@ export const SnakeGame = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const gameRef = useRef(createSnakeGame(1));
-  const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const [status, setStatus] = useState<Status>("ready");
   const [level, setLevel] = useState(1);
   const [score, setScore] = useState(0);
@@ -123,25 +122,23 @@ export const SnakeGame = () => {
         <p className="text-muted-foreground" aria-live="polite">{statusText}</p>
         <GameStats items={[{ label: "Level", value: `${level}/${ARCADE_MAX_LEVEL}` }, { label: "Notes", value: `${eaten}/${gameRef.current.target}` }, { label: "Score", value: score }]} />
       </div>
-      <canvas
-        ref={canvasRef}
-        width={BOARD}
-        height={BOARD}
-        aria-label="Snake game board. Swipe or use the arrow keys to steer."
-        className="mx-auto block w-full max-w-[432px] rounded-xl border border-border"
-        style={{ touchAction: "none" }}
-        onPointerDown={event => { swipeStart.current = { x: event.clientX, y: event.clientY }; }}
-        onPointerUp={event => {
-          const from = swipeStart.current;
-          swipeStart.current = null;
-          if (!from) return;
-          const direction = getSwipeDirection(event.clientX - from.x, event.clientY - from.y);
-          if (direction) steer(direction);
-        }}
-      />
+      <GameSwipeSurface
+        label="Snake"
+        disabled={status === "lost" || status === "won" || status === "level-clear"}
+        onDirection={steer}
+        className="mx-auto w-full max-w-[432px]"
+      >
+        <canvas
+          ref={canvasRef}
+          width={BOARD}
+          height={BOARD}
+          aria-label="Snake game board. Swipe in any direction or use the arrow keys to steer."
+          className="block w-full rounded-xl border border-border"
+        />
+      </GameSwipeSurface>
       <MovementControls disabled={status === "lost" || status === "won" || status === "level-clear"} onDirection={steer} label="Snake direction" />
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-muted-foreground">Avoid the walls, blocks, and your own tail. No sound effects.</p>
+        <p className="text-xs text-muted-foreground">Swipe on the board to steer. Avoid the walls, blocks, and your own tail. No sound effects.</p>
         {status === "level-clear" || status === "won" ? <CompletedLevelControls level={level} onNext={start} onReplay={replayLevel} /> : <div className="flex gap-2">
           <Button variant="outline" size="sm" onClick={reset}><RotateCcw className="h-4 w-4" /> Reset</Button>
           <Button size="sm" onClick={() => status === "playing" ? setStatus("paused") : start()}>

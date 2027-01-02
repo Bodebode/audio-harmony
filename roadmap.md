@@ -95,3 +95,8 @@
 - [x] Add opt-in Arcade vibrations with Gentle/Strong choices and a test control.
 - [x] Add light action taps, medium impact bumps, loss pulses, and celebration patterns without vibrating on movement.
 - [x] Test settings, feedback patterns, game integration, and desktop/phone layouts.
+
+# Arcade board swipes
+- [x] Add responsive directional swipes directly on Block Drop, Maze Chase, and Snake play areas.
+- [x] Give Block Drop swipe left/right movement, swipe-up rotation, and held swipe-down soft drops while retaining its other controls.
+- [x] Test live gesture response, release/cancellation, and desktop/phone layouts.
