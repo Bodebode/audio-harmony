@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { ARCADE_MAX_LEVEL, createSeededRandom, getSwipeDirection } from '../src/lib/games/shared';
-import { chooseTicTacToeMove } from '../src/lib/games/ticTacToe';
+import { TIC_TAC_TOE_STAGES, chooseTicTacToeMove } from '../src/lib/games/ticTacToe';
 import { chooseConnectFourMove, createConnectFourBoard } from '../src/lib/games/connectFour';
 import { createSnakeGame, getSnakeLevelConfig, queueSnakeDirection, SNAKE_SIZE, stepSnake } from '../src/lib/games/snake';
 import {
@@ -39,6 +39,14 @@ describe('Seven arcade levels', () => {
     expect(chooseTicTacToeMove(threat, 'O', 2)).not.toBe(3);
     LEVELS.slice(2).forEach(level => expect(chooseTicTacToeMove(threat, 'O', level)).toBe(3));
     expect(chooseTicTacToeMove(Array(25).fill(null), 'O', 7)).toBe(12);
+  });
+
+  it('gives Four to Win a new board twist on each of its seven levels', () => {
+    expect(TIC_TAC_TOE_STAGES).toHaveLength(7);
+    expect(TIC_TAC_TOE_STAGES.map(stage => stage.size)).toEqual([5, 5, 5, 5, 6, 6, 6]);
+    expect(TIC_TAC_TOE_STAGES.filter(stage => stage.wild.length > 0).map(stage => stage.level)).toEqual([3, 6, 7]);
+    expect(TIC_TAC_TOE_STAGES.filter(stage => stage.blocked.length > 0).map(stage => stage.level)).toEqual([4, 6, 7]);
+    expect(TIC_TAC_TOE_STAGES.filter(stage => stage.fading).map(stage => stage.level)).toEqual([7]);
   });
 
   it('gives Connect Four seven strengths and always returns a legal column', () => {

@@ -1,8 +1,17 @@
 import { describe, expect, it } from 'bun:test';
 import {
+  TicTacToeBoard,
+  breakTicTacToeMark,
   chooseTicTacToeMove,
   createTicTacToeBoard,
+  createTicTacToeGame,
+  getFadingIndices,
+  getTicTacToeNearWins,
+  getTicTacToeOutcome,
+  getTicTacToeStage,
   getTicTacToeWinner,
+  isTicTacToeBoardFull,
+  playTicTacToeMark,
 } from '../src/lib/games/ticTacToe';
 import {
   chooseConnectFourMove,
@@ -30,9 +39,79 @@ describe('Four to Win', () => {
     expect(getTicTacToeWinner(board)?.line).toEqual([0, 1, 2, 3]);
   });
 
-  it('recognises a full-board draw without a four-cell line', () => {
-    const board = ['X','X','X','O','X','O','X','O','O','X','O','O','O','X','O','X','X','X','O','O','X','O','X','X','X'];
-    expect(getTicTacToeWinner(board)).toBeNull();
+  it('lets a wild square complete a line for either player', () => {
+    const wildStage = getTicTacToeStage(3);
+    expect(wildStage.wild).toEqual([12]);
+
+    const xBoard = createTicTacToeBoard();
+    xBoard[2] = 'X'; xBoard[7] = 'X'; xBoard[17] = 'X';
+    expect(getTicTacToeWinner(xBoard, wildStage)?.mark).toBe('X');
+    expect(getTicTacToeWinner(xBoard, getTicTacToeStage(2))).toBeNull();
+
+    const oBoard = createTicTacToeBoard();
+    oBoard[10] = 'O'; oBoard[11] = 'O'; oBoard[13] = 'O';
+    expect(getTicTacToeWinner(oBoard, wildStage)?.mark).toBe('O');
+  });
+
+  it('keeps stone squares unplayable and still counts them as filled', () => {
+    const stage = getTicTacToeStage(4);
+    expect(stage.blocked).toHaveLength(4);
+    const match = createTicTacToeGame(4, 'X');
+    stage.blocked.forEach(index => expect(playTicTacToeMark(match, index)).toBeNull());
+    expect(playTicTacToeMark(match, 0)?.board[0]).toBe('X');
+
+    const filled = createTicTacToeBoard();
+    filled.forEach((_, index) => { if (!stage.blocked.includes(index)) filled[index] = index % 2 ? 'O' : 'X'; });
+    expect(isTicTacToeBoardFull(filled, stage)).toBe(true);
+  });
+
+  it('drops a player\'s oldest mark once they have five with fading on', () => {
+    const moves = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+
+    let fading = createTicTacToeGame(2, 'X', true);
+    moves.forEach(index => { fading = playTicTacToeMark(fading, index)!; });
+    expect(fading.board[0]).toBeNull();
+    expect(fading.board[1]).toBeNull();
+    expect(fading.order.X).toEqual([2, 4, 6, 8, 10]);
+    expect(fading.order.O).toEqual([3, 5, 7, 9, 11]);
+    expect(getFadingIndices(fading).sort((a, b) => a - b)).toEqual([2, 3]);
+
+    let plain = createTicTacToeGame(2, 'X', false);
+    moves.forEach(index => { plain = playTicTacToeMark(plain, index)!; });
+    expect(plain.board[0]).toBe('X');
+    expect(getFadingIndices(plain)).toEqual([]);
+  });
+
+  it('lets each side break one opponent mark without losing the turn', () => {
+    let match = createTicTacToeGame(1, 'X');
+    match = playTicTacToeMark(match, 0)!;
+    match = playTicTacToeMark(match, 6)!;
+
+    const broken = breakTicTacToeMark(match, 6)!;
+    expect(broken.board[6]).toBeNull();
+    expect(broken.turn).toBe('X');
+    expect(broken.breaksLeft.X).toBe(0);
+    expect(breakTicTacToeMark(broken, 0)).toBeNull();
+    expect(breakTicTacToeMark(match, 0)).toBeNull();
+  });
+
+  it('settles a filled board on near wins instead of a draw', () => {
+    const stage = getTicTacToeStage(2);
+    const board = 'XXOXXXOOOXOXXXOOXOXOXXXOO'.split('') as TicTacToeBoard;
+    expect(getTicTacToeWinner(board, stage)).toBeNull();
+    expect(getTicTacToeNearWins(board, stage, 'X')).toBe(12);
+    expect(getTicTacToeNearWins(board, stage, 'O')).toBe(4);
+
+    const outcome = getTicTacToeOutcome(board, stage);
+    expect(outcome.status).toBe('points');
+    if (outcome.status === 'points') {
+      expect(outcome.mark).toBe('X');
+      expect(outcome.scores).toEqual({ X: 12, O: 4 });
+    }
+  });
+
+  it('keeps playing while the board still has room', () => {
+    expect(getTicTacToeOutcome(createTicTacToeBoard(), getTicTacToeStage(2)).status).toBe('playing');
   });
 
   it('takes a win before blocking and blocks a listener win', () => {

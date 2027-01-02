@@ -29,7 +29,7 @@ const gameTabs = [
   { id: "memory-match" as GameId, title: "Memory Match", icon: Brain, description: "Find every matching pair." },
   { id: "sudoku" as GameId, title: "Sudoku", icon: Puzzle, description: "Fill the grid with 1 to 9." },
   { id: "connect-four" as GameId, title: "Connect Four", icon: Gamepad2, description: "Connect four discs before the computer." },
-  { id: "tic-tac-toe" as GameId, title: "Four to Win", icon: Grid3X3, description: "Four in a row wins on a 5×5 board." },
+  { id: "tic-tac-toe" as GameId, title: "Four to Win", icon: Grid3X3, description: "Four in a row wins, with a new board twist on every level." },
 ];
 
 const Arcade = () => {
