@@ -51,7 +51,7 @@ const Arcade = () => {
                 <div className="rounded-xl bg-primary/15 p-2 text-primary"><Gamepad2 className="h-6 w-6" /></div>
                 <h1 className="text-3xl font-bold text-foreground">AlkePlay Arcade</h1>
               </div>
-              <p className="text-muted-foreground">Nine quiet games, each with 7 levels, for your listening time. No account needed.</p>
+              <p className="text-muted-foreground">Quiet games for your listening time.</p>
             </section>
 
             <Card className="glass-card border-primary/20">
