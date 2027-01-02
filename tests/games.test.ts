@@ -7,6 +7,7 @@ import {
   createTicTacToeGame,
   getFadingIndices,
   getTicTacToeNearWins,
+  getTicTacToeNextLevel,
   getTicTacToeOutcome,
   getTicTacToeStage,
   getTicTacToeWinner,
@@ -29,6 +30,20 @@ import {
 } from '../src/lib/games/brickBreaker';
 
 describe('Four to Win', () => {
+  it('offers the next level after either player wins, not during play', () => {
+    expect(getTicTacToeNextLevel(2, { status: 'playing' })).toBeNull();
+    for (const mark of ['X', 'O'] as const) {
+      expect(getTicTacToeNextLevel(2, { status: 'win', mark, line: [0, 1, 2, 3] })).toBe(3);
+      expect(getTicTacToeNextLevel(6, { status: 'points', mark, scores: { X: 5, O: 3 } })).toBe(7);
+    }
+    expect(getTicTacToeNextLevel(2, { status: 'draw' })).toBe(3);
+  });
+
+  it('never offers an eighth level after the final game', () => {
+    expect(getTicTacToeNextLevel(7, { status: 'win', mark: 'X', line: [0, 1, 2, 3] })).toBeNull();
+    expect(getTicTacToeNextLevel(7, { status: 'win', mark: 'O', line: [0, 1, 2, 3] })).toBeNull();
+  });
+
   it('uses a 5×5 board and detects four in a row', () => {
     expect(createTicTacToeBoard()).toHaveLength(25);
     const board = createTicTacToeBoard();

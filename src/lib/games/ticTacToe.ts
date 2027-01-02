@@ -58,6 +58,12 @@ export function getTicTacToeStage(level: number): TicTacToeStage {
   return TIC_TAC_TOE_STAGES[clamped - 1];
 }
 
+/** Either winner (or count-back/draw) can advance, but never beyond the final stage. */
+export function getTicTacToeNextLevel(level: number, outcome: TicTacToeOutcome): number | null {
+  const current = getTicTacToeStage(level).level;
+  return outcome.status !== "playing" && current < TIC_TAC_TOE_STAGES.length ? current + 1 : null;
+}
+
 export function getTicTacToeLines(size: number): number[][] {
   const cached = LINES_BY_SIZE.get(size);
   if (cached) return cached;

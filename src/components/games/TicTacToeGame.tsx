@@ -1,5 +1,5 @@
 import { ReactNode, useEffect, useState } from "react";
-import { RotateCcw, Scissors, Sparkles, Users } from "lucide-react";
+import { ArrowRight, RotateCcw, Scissors, Sparkles, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LevelPicker } from "./GameControls";
 import {
@@ -10,6 +10,7 @@ import {
   chooseTicTacToeMove,
   createTicTacToeGame,
   getFadingIndices,
+  getTicTacToeNextLevel,
   getTicTacToeOutcome,
   getTicTacToeStage,
   playTicTacToeMark,
@@ -57,6 +58,7 @@ export const TicTacToeGame = () => {
 
   const decidedMark = outcome.status === "win" || outcome.status === "points" ? outcome.mark : null;
   const decided = outcome.status !== "playing";
+  const nextLevel = getTicTacToeNextLevel(level, outcome);
 
   useEffect(() => {
     if (!decided) return;
@@ -111,6 +113,14 @@ export const TicTacToeGame = () => {
     const next = starter === HUMAN ? COMPUTER : HUMAN;
     setStarter(next);
     startMatch(level, next, fading);
+  };
+
+  const advanceLevel = () => {
+    if (nextLevel === null) return;
+    const nextStarter = starter === HUMAN ? COMPUTER : HUMAN;
+    setLevel(nextLevel);
+    setStarter(nextStarter);
+    startMatch(nextLevel, nextStarter, fadingOverride ?? getTicTacToeStage(nextLevel).fading);
   };
 
   const play = (index: number) => {
@@ -196,9 +206,9 @@ export const TicTacToeGame = () => {
         </div>
       </div>
 
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground" aria-live="polite">{status}</p>
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button
             variant={breakMode ? "default" : "outline"}
             size="sm"
@@ -209,10 +219,20 @@ export const TicTacToeGame = () => {
             <Scissors className="h-4 w-4" /> Break {breaksLeft}
           </Button>
           <Button variant="outline" size="sm" onClick={newGame} className="shrink-0">
-            <RotateCcw className="h-4 w-4" /> New game
+            <RotateCcw className="h-4 w-4" /> {decided ? (nextLevel === null ? "Next game" : "Replay level") : "New game"}
           </Button>
+          {nextLevel !== null && (
+            <Button size="sm" onClick={advanceLevel} className="shrink-0">
+              <ArrowRight className="h-4 w-4" /> Next level
+            </Button>
+          )}
         </div>
       </div>
+      {decided && (
+        <p className="text-xs text-muted-foreground">
+          {nextLevel !== null ? `Next up: Level ${nextLevel} · ${getTicTacToeStage(nextLevel).name}` : "You've reached the final level. Play another game at level 7."}
+        </p>
+      )}
 
       <div
         className="mx-auto grid w-full gap-1.5 sm:gap-2"
