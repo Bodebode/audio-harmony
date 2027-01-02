@@ -85,3 +85,8 @@
 # Arcade thumbstick controls
 - [x] Add shared thumbstick to Maze Chase, Snake, Block Drop, and 2048 with safe release and keyboard support.
 - [x] Test direction selection, holding, release, cancellation, and phone-sized layout.
+
+# Majestic Press Pop and control choices
+- [x] Add three selectable play styles and seven levels with replay/next-level controls.
+- [x] Add thumbstick/slideable cross-pad choices to four movement games.
+- [x] Test game rules, touch controls, and desktop/phone layouts.

@@ -21,7 +21,7 @@ import {
   rotateBlockPiece,
   spawnBlockPiece,
 } from "@/lib/games/blockDrop";
-import { GameStats, Thumbstick } from "./GameControls";
+import { GameStats, MovementControls } from "./GameControls";
 import { readGameColors } from "./gameTheme";
 
 type Status = "ready" | "playing" | "paused" | "lost";
@@ -178,7 +178,7 @@ export const BlockDropGame = () => {
         </div>
       </div>
       <div className="flex flex-wrap items-center justify-center gap-4" role="group" aria-label="Block Drop controls">
-        <Thumbstick label="Block Drop direction" disabled={status !== "playing"} repeat onDirection={direction => act(direction === "up" ? "rotate" : direction)} />
+        <MovementControls label="Block Drop direction" disabled={status !== "playing"} repeat onDirection={direction => act(direction === "up" ? "rotate" : direction)} />
         <div className="flex gap-2">
           {control("Turn block", "rotate", RotateCw)}
           {control("Drop block", "drop", ChevronsDown)}

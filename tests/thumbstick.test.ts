@@ -2,6 +2,10 @@ import { describe, expect, it } from 'bun:test';
 import { getThumbstickInput, shouldRepeatThumbstick } from '../src/lib/games/shared';
 
 describe('Thumbstick movement', () => {
+  it('repeats bumper steering in all four directions, including up', () => {
+    for (const direction of ['left', 'right', 'up', 'down'] as const) expect(shouldRepeatThumbstick(direction, true, true)).toBe(true);
+    expect(shouldRepeatThumbstick(null, true, true)).toBe(false);
+  });
   it('keeps a resting thumb neutral', () => {
     expect(getThumbstickInput(0, 0).direction).toBeNull();
     expect(getThumbstickInput(7, 7).direction).toBeNull();

@@ -65,6 +65,6 @@ export function getThumbstickInput(dx: number, dy: number, radius = 48): Point &
 }
 
 /** Block Drop repeats translation, but never spins a held-up block continuously. */
-export function shouldRepeatThumbstick(direction: Direction | null, repeat: boolean): boolean {
-  return repeat && direction !== null && direction !== "up";
+export function shouldRepeatThumbstick(direction: Direction | null, repeat: boolean, repeatUp = false): boolean {
+  return repeat && direction !== null && (repeatUp || direction !== "up");
 }

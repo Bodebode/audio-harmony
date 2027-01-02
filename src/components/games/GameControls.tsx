@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { ARCADE_MAX_LEVEL, Direction, getArcadeNextLevel, getThumbstickInput, shouldRepeatThumbstick } from "@/lib/games/shared";
 
 const LEVELS = Array.from({ length: ARCADE_MAX_LEVEL }, (_, index) => index + 1);
@@ -51,8 +52,19 @@ export const GameStats = ({ items }: { items: { label: string; value: string | n
   </div>
 );
 
-export const Thumbstick = ({ onDirection, label, disabled = false, repeat = false }: {
-  onDirection: (direction: Direction) => void; label: string; disabled?: boolean; repeat?: boolean;
+export const MovementControls = (props: { onDirection: (direction: Direction) => void; label: string; disabled?: boolean; repeat?: boolean; repeatUp?: boolean }) => {
+  const [style, setStyle] = useState("thumbstick");
+  return <div className="space-y-3">
+    <ToggleGroup type="single" value={style} onValueChange={value => value && setStyle(value)} variant="outline" aria-label={`${props.label} control style`}>
+      <ToggleGroupItem value="thumbstick">Thumbstick</ToggleGroupItem>
+      <ToggleGroupItem value="cross">Slideable cross pad</ToggleGroupItem>
+    </ToggleGroup>
+    <Thumbstick key={style} {...props} cross={style === "cross"} />
+  </div>;
+};
+
+export const Thumbstick = ({ onDirection, label, disabled = false, repeat = false, cross = false, repeatUp = false }: {
+  onDirection: (direction: Direction) => void; label: string; disabled?: boolean; repeat?: boolean; cross?: boolean; repeatUp?: boolean;
 }) => {
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [direction, setDirection] = useState<Direction | null>(null);
@@ -83,7 +95,7 @@ export const Thumbstick = ({ onDirection, label, disabled = false, repeat = fals
     setDirection(next);
     if (!next) return;
     callback.current(next);
-    if (shouldRepeatThumbstick(next, repeat)) {
+    if (shouldRepeatThumbstick(next, repeat, repeatUp)) {
       const tick = () => {
         callback.current(next);
         timer.current = setTimeout(tick, 140);
@@ -110,11 +122,11 @@ export const Thumbstick = ({ onDirection, label, disabled = false, repeat = fals
       <div
         ref={pad}
         role="group"
-        aria-label={`${label} thumbstick`}
+        aria-label={`${label} ${cross ? "cross pad" : "thumbstick"}`}
         aria-disabled={disabled}
         tabIndex={disabled ? -1 : 0}
         data-direction={direction ?? "neutral"}
-        className={`relative h-40 w-40 select-none rounded-full border-2 border-border bg-secondary shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${disabled ? "opacity-40" : "cursor-grab active:cursor-grabbing"}`}
+        className={`relative h-40 w-40 select-none ${cross ? "rounded-xl" : "rounded-full"} border-2 border-border bg-secondary shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${disabled ? "opacity-40" : "cursor-grab active:cursor-grabbing"}`}
         style={{ touchAction: "none" }}
         onPointerDown={event => {
           if (disabled || pointer.current !== null || event.button !== 0) return;
@@ -147,15 +159,16 @@ export const Thumbstick = ({ onDirection, label, disabled = false, repeat = fals
           }
         }}
       >
+        {cross && <span aria-hidden="true" className="pointer-events-none absolute inset-2 bg-primary/15" style={{ clipPath: "polygon(33% 0,67% 0,67% 33%,100% 33%,100% 67%,67% 67%,67% 100%,33% 100%,33% 67%,0 67%,0 33%,33% 33%)" }} />}
         <ArrowUp aria-hidden="true" className="absolute left-1/2 top-2 h-5 w-5 -translate-x-1/2 text-muted-foreground" />
         <ArrowDown aria-hidden="true" className="absolute bottom-2 left-1/2 h-5 w-5 -translate-x-1/2 text-muted-foreground" />
         <ArrowLeft aria-hidden="true" className="absolute left-2 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
         <ArrowRight aria-hidden="true" className="absolute right-2 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
-        <span aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 flex h-14 w-14 items-center justify-center rounded-full border-2 border-primary/50 bg-primary text-primary-foreground shadow-lg" style={{ transform: `translate(calc(-50% + ${position.x}px), calc(-50% + ${position.y}px))`, transition: pointer.current === null ? "transform 120ms ease-out" : "none" }}>
+        <span aria-hidden="true" className={`pointer-events-none absolute left-1/2 top-1/2 flex h-14 w-14 items-center justify-center ${cross ? "rounded-xl" : "rounded-full"} border-2 border-primary/50 bg-primary text-primary-foreground shadow-lg`} style={{ transform: `translate(calc(-50% + ${cross && (direction === "up" || direction === "down") ? 0 : position.x}px), calc(-50% + ${cross && (direction === "left" || direction === "right") ? 0 : position.y}px))`, transition: pointer.current === null ? "transform 120ms ease-out" : "none" }}>
           <span className="h-3 w-3 rounded-full bg-primary-foreground/60" />
         </span>
       </div>
-      <p className="text-center text-xs text-muted-foreground">{repeat ? "Slide and hold to move. Up turns the block." : label === "2048 direction" ? "Slide for one move. Return to centre to slide again." : "Hold and slide your thumb to steer."}</p>
+      <p className="text-center text-xs text-muted-foreground">{repeat && !repeatUp ? "Slide and hold to move. Up turns the block." : label === "2048 direction" ? "Slide for one move. Return to centre to slide again." : "Hold and slide your thumb to steer."}</p>
     </div>
   );
 };

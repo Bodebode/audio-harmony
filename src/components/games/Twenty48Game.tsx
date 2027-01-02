@@ -12,7 +12,7 @@ import {
   moveTwenty48,
   TWENTY48_TARGETS,
 } from "@/lib/games/twenty48";
-import { Thumbstick, GameStats, getKeyDirection } from "./GameControls";
+import { MovementControls, GameStats, getKeyDirection } from "./GameControls";
 
 export const Twenty48Game = () => {
   const [board, setBoard] = useState(() => createTwenty48Board());
@@ -89,9 +89,9 @@ export const Twenty48Game = () => {
           );
         })}
       </div>
-      <Thumbstick disabled={stuck} onDirection={move} label="2048 direction" />
+      <MovementControls disabled={stuck} onDirection={move} label="2048 direction" />
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-muted-foreground">Swipe the board, use the arrows, or slide the thumbstick. No sound effects.</p>
+        <p className="text-xs text-muted-foreground">Swipe the board, use the arrows, or slide your chosen control. No sound effects.</p>
         <Button variant="outline" size="sm" onClick={reset}><RotateCcw className="h-4 w-4" /> New game</Button>
       </div>
     </div>

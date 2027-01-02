@@ -15,12 +15,14 @@ import { Twenty48Game } from "@/components/games/Twenty48Game";
 import { SudokuGame } from "@/components/games/SudokuGame";
 import { MemoryMatchGame } from "@/components/games/MemoryMatchGame";
 import { ArcadeMusicPlayer } from "@/components/games/ArcadeMusicPlayer";
+import { PressPopGame } from "@/components/games/PressPopGame";
 import { useAudio } from "@/contexts/AudioContext";
 import { songs } from "@/data/songs";
 
-type GameId = "maze-chase" | "brick-breaker" | "snake" | "block-drop" | "2048" | "memory-match" | "sudoku" | "connect-four" | "tic-tac-toe";
+type GameId = "press-pop" | "maze-chase" | "brick-breaker" | "snake" | "block-drop" | "2048" | "memory-match" | "sudoku" | "connect-four" | "tic-tac-toe";
 
 const gameTabs = [
+  { id: "press-pop" as GameId, title: "Majestic Press Pop", icon: Music, description: "Catch, split, and multiply golden balls in three different play styles." },
   { id: "maze-chase" as GameId, title: "Maze Chase", icon: Ghost, description: "Collect every note and stay ahead of the chasers." },
   { id: "brick-breaker" as GameId, title: "Brick Breaker", icon: Layers, description: "Bounce, aim, and clear the wall." },
   { id: "snake" as GameId, title: "Snake", icon: Worm, description: "Collect notes and grow without crashing." },
@@ -102,6 +104,7 @@ const Arcade = () => {
                   <p className="text-sm text-muted-foreground">{selectedGame.description}</p>
                 </div>
                 <div role="tabpanel" id={`game-panel-${activeGame}`} aria-labelledby={`game-tab-${activeGame}`}>
+                  {activeGame === "press-pop" && <PressPopGame />}
                   {activeGame === "maze-chase" && <MazeChaseGame />}
                   {activeGame === "brick-breaker" && <BrickBreakerGame />}
                   {activeGame === "snake" && <SnakeGame />}
